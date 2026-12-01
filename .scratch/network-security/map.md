@@ -76,6 +76,7 @@ e il lavoro è in push sul repo.
 - [TACACS+ e RADIUS: AAA per gli apparati di rete](../../content/post/tacacs-radius-aaa-network-devices/index.md): differenze TACACS+/RADIUS, offuscamento MD5 con KaTeX, Blast-RADIUS (CVE-2024-3596), fallback locale e accounting dei comandi, lab con soluzione (2026-11-26). Cover copiata da un altro post: `rsvg-convert` non disponibile nell'ambiente di questa sessione.
 - [TLS 1.3 0-RTT e replay](../../content/post/tls-0rtt-replay-attacks/index.md): early data, assenza di forward secrecy e replay, anti-replay di RFC 8446, Bloom filter con KaTeX, header Early-Data e 425 Too Early (RFC 8470), nginx e lab con soluzione (2026-11-27).
 - [Kerberos](../../content/post/kerberos-network-authentication/index.md): AS-REQ/TGT, TGS-REQ/Service Ticket, pre-autenticazione (RFC 6113), kerberoasting e AS-REP roasting, enctype AES vs RC4, hardening del KDC MIT e lab con soluzione (2026-11-30). Cover copiata da un altro post: `rsvg-convert` non disponibile nell'ambiente di questa sessione. Cover copiata da un altro post: `rsvg-convert` non disponibile nell'ambiente di questa sessione.
+- [NetFlow e IPFIX](../../content/post/netflow-ipfix-flow-analysis/index.md): flow record, exporter/collector, campionamento con KaTeX, softflowd + nfdump per scan, beaconing ed esfiltrazione, config IOS-XE e nftables per il collector, lab con soluzione (2026-12-01). Cover copiata da un altro post: `rsvg-convert` non disponibile nell'ambiente di questa sessione.
 
 ## Not yet specified
 
