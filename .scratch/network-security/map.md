@@ -78,6 +78,7 @@ e il lavoro è in push sul repo.
 - [Kerberos](../../content/post/kerberos-network-authentication/index.md): AS-REQ/TGT, TGS-REQ/Service Ticket, pre-autenticazione (RFC 6113), kerberoasting e AS-REP roasting, enctype AES vs RC4, hardening del KDC MIT e lab con soluzione (2026-11-30). Cover copiata da un altro post: `rsvg-convert` non disponibile nell'ambiente di questa sessione. Cover copiata da un altro post: `rsvg-convert` non disponibile nell'ambiente di questa sessione.
 - [NetFlow e IPFIX](../../content/post/netflow-ipfix-flow-analysis/index.md): flow record, exporter/collector, campionamento con KaTeX, softflowd + nfdump per scan, beaconing ed esfiltrazione, config IOS-XE e nftables per il collector, lab con soluzione (2026-12-01). Cover copiata da un altro post: `rsvg-convert` non disponibile nell'ambiente di questa sessione.
 - [DNS RPZ e sinkholing](../../content/post/dns-rpz-sinkholing/index.md): Response Policy Zone, azioni NXDOMAIN/NODATA/passthru/sinkhole, BIND e Unbound (`respip`), propagazione con KaTeX, limiti (IP letterali, DoH) e nftables resolver-only, lab con soluzione (2026-12-02). Cover copiata da un altro post (`rsvg-convert` assente).
+- [NTLM relay e SMB signing](../../content/post/ntlm-relay-smb-signing/index.md): relay dell'autenticazione NTLM, HMAC con KaTeX, ntlmrelayx, SMB signing (Samba/Windows), LDAP signing e channel binding, EPA, riduzione di NTLM verso Kerberos, nftables e lab con soluzione (2026-12-03). Cover copiata da un altro post (`rsvg-convert` assente).
 
 ## Not yet specified
 
