@@ -79,6 +79,7 @@ e il lavoro è in push sul repo.
 - [NetFlow e IPFIX](../../content/post/netflow-ipfix-flow-analysis/index.md): flow record, exporter/collector, campionamento con KaTeX, softflowd + nfdump per scan, beaconing ed esfiltrazione, config IOS-XE e nftables per il collector, lab con soluzione (2026-12-01). Cover copiata da un altro post: `rsvg-convert` non disponibile nell'ambiente di questa sessione.
 - [DNS RPZ e sinkholing](../../content/post/dns-rpz-sinkholing/index.md): Response Policy Zone, azioni NXDOMAIN/NODATA/passthru/sinkhole, BIND e Unbound (`respip`), propagazione con KaTeX, limiti (IP letterali, DoH) e nftables resolver-only, lab con soluzione (2026-12-02). Cover copiata da un altro post (`rsvg-convert` assente).
 - [NTLM relay e SMB signing](../../content/post/ntlm-relay-smb-signing/index.md): relay dell'autenticazione NTLM, HMAC con KaTeX, ntlmrelayx, SMB signing (Samba/Windows), LDAP signing e channel binding, EPA, riduzione di NTLM verso Kerberos, nftables e lab con soluzione (2026-12-03). Cover copiata da un altro post (`rsvg-convert` assente).
+- [Evil twin e rogue AP](../../content/post/evil-twin-rogue-ap-detection/index.md): SSID/RSSI come fiducia, path loss con KaTeX, deauth forgiata e clone con hostapd, EAP-TLS con CA fissata, 802.11w (PMF), WIDS con Kismet e lab con soluzione (2026-12-04). Cover copiata da un altro post (`rsvg-convert` assente).
 
 ## Not yet specified
 
