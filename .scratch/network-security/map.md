@@ -81,6 +81,7 @@ e il lavoro è in push sul repo.
 - [NTLM relay e SMB signing](../../content/post/ntlm-relay-smb-signing/index.md): relay dell'autenticazione NTLM, HMAC con KaTeX, ntlmrelayx, SMB signing (Samba/Windows), LDAP signing e channel binding, EPA, riduzione di NTLM verso Kerberos, nftables e lab con soluzione (2026-12-03). Cover copiata da un altro post (`rsvg-convert` assente).
 - [Evil twin e rogue AP](../../content/post/evil-twin-rogue-ap-detection/index.md): SSID/RSSI come fiducia, path loss con KaTeX, deauth forgiata e clone con hostapd, EAP-TLS con CA fissata, 802.11w (PMF), WIDS con Kismet e lab con soluzione (2026-12-04). Cover copiata da un altro post (`rsvg-convert` assente).
 - [Cyber Kill Chain applicata alla rete](../../content/post/cyber-kill-chain-network-defense/index.md): le sette fasi Lockheed Martin mappate su controlli di rete reali (reconnaissance, delivery, C2, actions on objectives), regola Suricata per beaconing, egress default-deny con nftables, lab su log Zeek con soluzione (2026-12-07). Cover copiata da un altro post (`rsvg-convert` assente).
+- [HTTP/2 Rapid Reset](../../content/post/http2-rapid-reset/index.md): CVE-2023-44487, ciclo HEADERS/RST_STREAM che aggira MAX_CONCURRENT_STREAMS, costo con KaTeX, mitigazioni per tasso di reset in NGINX/Envoy/gRPC-Go, lab con h2load e soluzione (2026-12-08). Cover copiata da un altro post (`rsvg-convert` assente).
 
 ## Not yet specified
 
