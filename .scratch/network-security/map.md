@@ -83,6 +83,7 @@ e il lavoro è in push sul repo.
 - [Cyber Kill Chain applicata alla rete](../../content/post/cyber-kill-chain-network-defense/index.md): le sette fasi Lockheed Martin mappate su controlli di rete reali (reconnaissance, delivery, C2, actions on objectives), regola Suricata per beaconing, egress default-deny con nftables, lab su log Zeek con soluzione (2026-12-07). Cover copiata da un altro post (`rsvg-convert` assente).
 - [HTTP/2 Rapid Reset](../../content/post/http2-rapid-reset/index.md): CVE-2023-44487, ciclo HEADERS/RST_STREAM che aggira MAX_CONCURRENT_STREAMS, costo con KaTeX, mitigazioni per tasso di reset in NGINX/Envoy/gRPC-Go, lab con h2load e soluzione (2026-12-08). Cover copiata da un altro post (`rsvg-convert` assente).
 - [Slowloris e slow HTTP](../../content/post/slowloris-slow-http-attacks/index.md): esaurimento dei slot di connessione con Slowloris/R.U.D.Y./Slow Read, tasso minimo di connessioni con KaTeX, `mod_reqtimeout` e `client_header_timeout`, `limit_conn`/nftables, lab con `slowhttptest` e soluzione (2026-12-09). Cover copiata da un altro post (`rsvg-convert` assente).
+- [TLS fingerprinting con JA3 e JA4](../../content/post/tls-fingerprinting-ja3-ja4/index.md): ClientHello in chiaro, JA3 (MD5) e permutazione delle estensioni con KaTeX, JA4 normalizzato, imitazione con utls/curl-impersonate, tshark, Zeek e Suricata, lab con soluzione (2026-12-10). Cover copiata da un altro post (`rsvg-convert` assente).
 
 ## Not yet specified
 
