@@ -85,6 +85,7 @@ e il lavoro è in push sul repo.
 - [Slowloris e slow HTTP](../../content/post/slowloris-slow-http-attacks/index.md): esaurimento dei slot di connessione con Slowloris/R.U.D.Y./Slow Read, tasso minimo di connessioni con KaTeX, `mod_reqtimeout` e `client_header_timeout`, `limit_conn`/nftables, lab con `slowhttptest` e soluzione (2026-12-09). Cover copiata da un altro post (`rsvg-convert` assente).
 - [TLS fingerprinting con JA3 e JA4](../../content/post/tls-fingerprinting-ja3-ja4/index.md): ClientHello in chiaro, JA3 (MD5) e permutazione delle estensioni con KaTeX, JA4 normalizzato, imitazione con utls/curl-impersonate, tshark, Zeek e Suricata, lab con soluzione (2026-12-10). Cover copiata da un altro post (`rsvg-convert` assente).
 - [Tunnel GRE e IP-in-IP](../../content/post/gre-ipip-tunnel-security/index.md): incapsulamento senza autenticazione, iniezione con outer spoofato (scapy), MTU con KaTeX, tunnel di fallback del kernel, IPsec transport mode con strongSwan, nftables e sysctl, lab con soluzione (2026-12-11). Cover copiata da un altro post (`rsvg-convert` assente).
+- [LLDP e CDP](../../content/post/lldp-cdp-discovery-protocol-security/index.md): neighbor discovery in chiaro, ricognizione passiva, frame forgiati con scapy, TTL e saturazione della tabella con KaTeX, VoIP hopping, disattivazione su porte utente IOS e `lldpd` rx-only, lab con soluzione (2026-12-14). Cover copiata da un altro post (`rsvg-convert` assente); URL esterni non verificabili da questa sessione (host bloccati), scelti tra fonti note.
 
 ## Not yet specified
 
