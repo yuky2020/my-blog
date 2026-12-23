@@ -57,8 +57,8 @@ def dots():
     return "\n".join(out)
 
 
-def svg(title, kicker, glyph):
-    lines = textwrap.wrap(title, 24)[:4]
+def svg(title, kicker, glyph, wrap=24):
+    lines = textwrap.wrap(title, wrap)[:4]
     size = 84 if len(lines) <= 2 else 68
     y0 = 450 - (len(lines) - 1) * size * 0.6
     tspans = "".join(
@@ -85,9 +85,10 @@ def main():
     p.add_argument("title")
     p.add_argument("--kicker", default="Network Security")
     p.add_argument("--glyph", default="shield", choices=GLYPHS)
+    p.add_argument("--wrap", type=int, default=24, help="caratteri per riga; ridurre se il titolo tocca l'icona")
     a = p.parse_args()
     subprocess.run(["rsvg-convert", "-w", str(W), "-h", str(H), "-o", a.out],
-                   input=svg(a.title, a.kicker, a.glyph).encode(), check=True)
+                   input=svg(a.title, a.kicker, a.glyph, a.wrap).encode(), check=True)
 
 
 if __name__ == "__main__":

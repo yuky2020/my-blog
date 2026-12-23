@@ -25,3 +25,12 @@ come sponsorizzazione forzata, non in ogni articolo. Non citarlo in argomenti do
 rilevante (es. port scanning, ICMP, STP). Non duplicare i post `sase`, `sase-e-zero-trust`,
 `wireguard-vpn` già esistenti: OpenSASE si cita come esempio/implementazione, non come nuovo
 argomento a sé.
+
+## Aggiornamento 2026-12-23
+
+L'utente ha chiesto una serie dedicata: vedi [la mappa](../../opensase/map.md). Quindi:
+
+- OpenSASE non è più "pre-alpha": la 1.1.0 è uscita il 2026-12-23.
+- Ora è anche un argomento a sé, ma solo nella serie dedicata.
+- Negli articoli Network Security resta la regola di prima: citarlo in breve e solo se pertinente. Se
+  esiste un capitolo della serie sul tema, linkare quello.
