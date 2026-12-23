@@ -210,6 +210,6 @@ Se rinnovate certificati in automatico, tre domande bastano per trovare questi p
 2. Un certificato superato può ottenerne uno nuovo? Fino a quando?
 3. Che cosa succede alle connessioni aperte prima del rinnovo?
 
-Le dieci falle di quel giorno sono tutte chiuse, e i test sono rimasti nella suite. Nel prossimo capitolo
-si esce dal laboratorio: una rete d'albergo che blocca UDP, e un tunnel che deve funzionare lo stesso.
+Le dieci falle di quel giorno sono tutte chiuse, e i test sono rimasti nella suite. Nel
+[prossimo capitolo]({{< relref "post/opensase-wireguard-tls-443" >}}) si esce dal laboratorio: una rete d'albergo che blocca UDP, e un tunnel che deve funzionare lo stesso.
 La mappa completa è nella [pagina della serie]({{< relref "post/opensase-la-serie" >}}).

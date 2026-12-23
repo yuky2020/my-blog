@@ -22,7 +22,7 @@ Richiesta dell'utente (2026-12-23): una serie dedicata a OpenSASE, con articoli 
 - [x] 00 opensase-la-serie
 - [x] 01 opensase-wireguard-post-quantum: ADR-0002, `pkg/pqsession`
 - [x] 02 opensase-certificato-rubato: sectest-2026-11-20 (ST-01, ST-02, ST-10)
-- [ ] 03 WireGuard su TLS 443: ADR-0056, `internal/wgtls`
+- [x] 03 opensase-wireguard-tls-443: ADR-0056, `internal/wgtls`, `mobile/fallback.go`
 - [ ] 04 Kill switch: ADR-0032, ADR-0054, codice nftables e WFP
 - [ ] 05 ZTNA senza porte aperte: ADR-0013, ADR-0049
 - [ ] 06 Confini tra tenant: ADR-0063, ADR-0031 (guardia OIDC), ADR-0016
