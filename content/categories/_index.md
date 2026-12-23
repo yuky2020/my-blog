@@ -1,6 +1,6 @@
 ---
 title: Categorie
-description: "Le sei aree del blog: reti, sicurezza, cloud, DevOps, crittografia e making."
+description: "Reti, sicurezza, cloud, DevOps, crittografia, making e i vecchi appunti universitari."
 menu:
     main:
         weight: 2

@@ -1,7 +1,5 @@
-# Uncomment this file to enable multilanguage site support
-
-[en]
-languageName = "English"
+[it]
+languageName = "Italiano"
 languagedirection = "ltr"
-title = "My personal blog"
+title = "Matteo Bianchi"
 weight = 1

@@ -1,0 +1,9 @@
+# Le serie in home. "disegno" è un file di static/art (scripts/make-art.py).
+- { titolo: "Network Security", slug: network-security-roadmap, quanti: "Roadmap", disegno: cavo, colore: "#8be9fd", testo: "Dal cavo in su: attacchi di livello 2, firewall, IDS, DNS, VPN e un homelab per provarli." }
+- { titolo: "Zero Trust", slug: zero-trust-la-serie, quanti: "20 capitoli", disegno: varco, colore: "#bd93f9", testo: "Oltre il perimetro: identità, policy, microsegmentazione, ZTNA e mTLS." }
+- { titolo: "Crittografia applicata", slug: crittografia-applicata-la-serie, quanti: "10 capitoli", disegno: chiave, colore: "#f1fa8c", testo: "AEAD, hashing, password, firme, PKI e post-quantum." }
+- { titolo: "Linux hardening", slug: linux-hardening-la-serie, quanti: "24 capitoli", disegno: pinguino, colore: "#50fa7b", testo: "Permessi, SSH, systemd, nftables, SELinux, auditd e LUKS, con comandi reali." }
+- { titolo: "DevSecOps", slug: devsecops-la-serie, quanti: "30 capitoli", disegno: ingranaggi, colore: "#ffb86c", testo: "Supply chain, SBOM, pipeline CI/CD e runtime Kubernetes." }
+- { titolo: "Sicurezza cloud", slug: sicurezza-cloud-la-serie, quanti: "20 capitoli", disegno: nuvola, colore: "#8be9fd", testo: "Responsabilità condivisa, IAM, rete, detection e risposta agli incidenti." }
+- { titolo: "Modifiche iPod", slug: modifiche-ipod-la-serie, quanti: "12 capitoli", disegno: ipod, colore: "#ff79c6", testo: "Un iPod del 2007 rimesso a nuovo: batteria, memoria flash, Rockbox e line-out." }
+- { titolo: "Stampa 3D", slug: stampa-3d-la-serie, quanti: "10 capitoli", disegno: vaso, colore: "#bd93f9", testo: "Dallo slicing al primo layer, fino a calibrazione, supporti e design." }
