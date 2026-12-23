@@ -121,7 +121,7 @@ dt{color:var(--quieto)}
 .testo>pre{position:relative}.testo>*+pre{margin-top:1.4em}.testo>:first-child{margin-top:0!important}
 .testo pre.mermaid{background:radial-gradient(color-mix(in srgb,var(--testo) 11%,transparent) 1px,transparent 1.4px) 0 0/22px 22px,var(--schema);border:1px solid var(--filo);border-radius:14px;padding:28px 20px;overflow-x:auto;color:var(--testo);text-align:center;font-family:"Fira Sans",sans-serif}.testo pre.mermaid:not([data-processed]){color:transparent}
 .mermaid svg{max-width:100%;height:auto}
-.mermaid svg{display:block;margin:auto;width:100%}
+.mermaid svg{display:block;overflow:visible!important;margin:auto;width:100%}
 .og{display:block;width:68px;height:68px;margin:2px auto 7px;background:center/contain no-repeat}
 .mermaid .node rect,.mermaid rect.actor{rx:14px;ry:14px;filter:drop-shadow(0 5px 9px rgb(0 0 0/.2))}
 .mermaid .node polygon,.mermaid .node path{filter:drop-shadow(0 5px 9px rgb(0 0 0/.16))}

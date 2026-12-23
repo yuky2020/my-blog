@@ -119,13 +119,16 @@ const comuni = { fontSize: "16px" };
 const scuri = { ...comuni, darkMode: true, background: "#2d303e", primaryColor: "#3d4157", primaryTextColor: "#f8f8f2", primaryBorderColor: "#6b7299", lineColor: "#a9b2d0", secondaryColor: "#3b3f54", tertiaryColor: "#2d303e", textColor: "#f8f8f2", noteBkgColor: "#4a4a3c", noteTextColor: "#f8f8f2", noteBorderColor: "#f1fa8c", edgeLabelBackground: "#2d303e", clusterBkg: "#343849", clusterBorder: "#6272a4", actorBkg: "#3d4157", actorBorder: "#6b7299", actorTextColor: "#f8f8f2", actorLineColor: "#6b7299", signalColor: "#8be9fd", signalTextColor: "#f8f8f2", labelBoxBkgColor: "#44475a", labelBoxBorderColor: "#bd93f9", labelTextColor: "#f8f8f2", loopTextColor: "#f8f8f2", activationBkgColor: "#bd93f9", activationBorderColor: "#bd93f9" };
 const chiari = { ...comuni, background: "#f1f2f6", primaryColor: "#ffffff", primaryTextColor: "#21222c", primaryBorderColor: "#b9bfd6", lineColor: "#565b78", secondaryColor: "#e2f5fa", tertiaryColor: "#f6f6fa", textColor: "#21222c", noteBkgColor: "#fff9d6", noteTextColor: "#21222c", noteBorderColor: "#cdbf5a", edgeLabelBackground: "#f1f2f6", clusterBkg: "#e6e8f0", clusterBorder: "#a4a9c4", actorBkg: "#ffffff", actorBorder: "#b9bfd6", actorTextColor: "#21222c", actorLineColor: "#a4a9c4", signalColor: "#046a91", signalTextColor: "#21222c", labelBoxBkgColor: "#ffffff", labelBoxBorderColor: "#7a4fd0", labelTextColor: "#21222c", loopTextColor: "#21222c", activationBkgColor: "#7a4fd0", activationBorderColor: "#7a4fd0" };
 
-const nodi = [...document.querySelectorAll("pre.mermaid")].map((n) => [n, n.textContent]);
+const nodi = [...document.querySelectorAll("pre.mermaid")].map((n) => [n, 
+  // "-.negato.->" perderebbe la o finale (mermaid la legge come punta della freccia): si mettono le virgolette.
+  n.textContent.replace(/-\.(?!-)[ \t]*([^"\s][^"\n]*?)[ \t]*\.->/g, '-. "$1" .->')]);
 const VERSO = /^(\s*(?:flowchart|graph)\s+)(?:LR|RL|TB|TD|BT)\b/;
 let giro = 0;
 const rendi = async (testo) => {
   const { svg } = await mermaid.render(`d${++giro}`, testo);
   const c = document.createElement("div"); c.innerHTML = svg;
   const s = c.firstElementChild; attori(s); titoli(s);
+  s.querySelectorAll("g.edgeLabels").forEach((g) => g.parentNode.append(g));
   // Etichette di una riga: un arrotondamento non deve mandare a capo l'ultima lettera.
   s.querySelectorAll("foreignObject").forEach((f) => { if (+f.getAttribute("height") < 30 && f.firstElementChild) f.firstElementChild.style.whiteSpace = "nowrap"; });
   const [, , w, h] = s.getAttribute("viewBox").split(" ").map(Number);
