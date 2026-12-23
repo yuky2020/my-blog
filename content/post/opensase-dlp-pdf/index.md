@@ -2,8 +2,8 @@
 title: "Cercare un IBAN dentro un PDF"
 description: "Il testo di un PDF non è testo: è compresso, spezzato e a volte scritto in un alfabeto tutto suo. Come il DLP di OpenSASE lo ricompone, e come evita di farsi esplodere in mano un file."
 slug: "opensase-dlp-pdf"
-date: 2026-12-23T13:15:00+01:00
-lastmod: 2026-12-23T13:15:00+01:00
+date: 2026-12-23T13:13:00+01:00
+lastmod: 2026-12-23T13:13:00+01:00
 categories:
     - Security
 tags:

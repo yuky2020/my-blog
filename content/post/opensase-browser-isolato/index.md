@@ -2,8 +2,8 @@
 title: "Un browser che gira altrove: l'isolamento a pixel"
 description: "Un sito sospetto si apre su un server usa e getta e all'utente arriva solo un video. Come funziona l'isolamento del browser in OpenSASE, quanto costa e perché all'inizio era stato rimandato."
 slug: "opensase-browser-isolato"
-date: 2026-12-23T13:16:00+01:00
-lastmod: 2026-12-23T13:16:00+01:00
+date: 2026-12-23T13:15:00+01:00
+lastmod: 2026-12-23T13:15:00+01:00
 categories:
     - Security
 tags:

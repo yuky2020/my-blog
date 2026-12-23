@@ -2,8 +2,8 @@
 title: "Pubblicare un'app interna senza aprire una porta"
 description: "Un'applicazione interna raggiungibile da fuori, con zero porte in ingresso. Come il Connector di OpenSASE chiama l'Edge, scambia i ruoli di HTTP/2 e non si fida di nessuno."
 slug: "opensase-connector-ztna"
-date: 2026-12-23T13:19:00+01:00
-lastmod: 2026-12-23T13:19:00+01:00
+date: 2026-12-23T13:07:00+01:00
+lastmod: 2026-12-23T13:07:00+01:00
 categories:
     - Networking
     - Security

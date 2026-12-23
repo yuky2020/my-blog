@@ -2,8 +2,8 @@
 title: "Il segreto cifrato che era ancora sul disco"
 description: "Avete aggiornato la riga: ora contiene il testo cifrato. Ma SQLite non cancella, sposta. Come OpenSASE protegge le credenziali nel database e perché UPDATE non basta."
 slug: "opensase-segreti-sul-disco"
-date: 2026-12-23T13:19:00+01:00
-lastmod: 2026-12-23T13:19:00+01:00
+date: 2026-12-23T13:21:00+01:00
+lastmod: 2026-12-23T13:21:00+01:00
 categories:
     - Security
     - Cryptography

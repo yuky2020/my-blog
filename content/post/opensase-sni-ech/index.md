@@ -2,8 +2,8 @@
 title: "Leggere il nome del sito senza decifrare, e cosa cambia con ECH"
 description: "Il traffico è cifrato, ma il primo messaggio dice ancora dove state andando. Come OpenSASE legge SNI in TCP e in QUIC, perché decide prima dell'ultimo pezzo e cosa succede con ECH."
 slug: "opensase-sni-ech"
-date: 2026-12-23T13:14:00+01:00
-lastmod: 2026-12-23T13:14:00+01:00
+date: 2026-12-23T13:11:00+01:00
+lastmod: 2026-12-23T13:11:00+01:00
 categories:
     - Networking
     - Security
