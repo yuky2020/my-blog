@@ -26,8 +26,10 @@ Richiesta dell'utente (2026-12-23): una serie dedicata a OpenSASE, con articoli 
 - [x] 04 opensase-kill-switch: ADR-0032, ADR-0054, codice nftables e WFP
 - [x] 05 opensase-connector-ztna: ADR-0013, ADR-0049
 - [x] 06 opensase-confini-tenant: ADR-0063, ADR-0031 (guardia OIDC), ADR-0016
-- [ ] 07 SNI ed ECH: ADR-0017, ADR-0030
-- [ ] 08 DLP nei PDF: ADR-0021, ADR-0026, ADR-0029
-- [ ] 09 Browser isolato: ADR-0057, ADR-0059
-- [ ] 10 Audit concatenato: ADR-0028
-- [ ] 11 Storie di release: CHANGELOG 1.0.1, ADR-0038
+- [x] 07 opensase-sni-ech: ADR-0017, ADR-0030
+- [x] 08 opensase-dlp-pdf: ADR-0021, ADR-0026, ADR-0029
+- [x] 09 opensase-browser-isolato: ADR-0057, ADR-0059
+- [x] 10 opensase-audit-concatenato: ADR-0028
+- [x] 11 opensase-solo-da-root: CHANGELOG 1.0.1, ADR-0038
+- [x] 12 opensase-segreti-sul-disco: ADR-0062, commit f6b83f2
+- [x] 13 opensase-corsa-lockout: ADR-0061, PR 167

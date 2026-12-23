@@ -223,5 +223,5 @@ pena cercarla nei propri sistemi. Webhook, anteprime dei link, importazioni da U
 volta che un utente fornisce un indirizzo e il server lo usa, la domanda è di chi sia la rete da cui parte
 la connessione.
 
-Nel prossimo capitolo si torna sul traffico: come fa l'Edge a sapere quale sito state visitando, se è tutto
+Nel [prossimo capitolo]({{< relref "post/opensase-sni-ech" >}}) si torna sul traffico: come fa l'Edge a sapere quale sito state visitando, se è tutto
 cifrato? La mappa completa è nella [pagina della serie]({{< relref "post/opensase-la-serie" >}}).
