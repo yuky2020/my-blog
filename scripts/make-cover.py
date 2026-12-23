@@ -1,18 +1,28 @@
 #!/usr/bin/env python3
-"""Genera le cover della serie Network Security (SVG -> PNG 1600x900, serve rsvg-convert).
+"""Genera le cover degli articoli nei colori Dracula del tema (SVG -> PNG 1600x900).
+
+Serve rsvg-convert; con --art serve anche ImageMagick. Font: Fira Sans Condensed e JetBrains Mono,
+con DejaVu come riserva.
 
 Uso:
     scripts/make-cover.py OUT.png "Titolo" [--kicker "Network Security · 03"] [--glyph shield]
+    scripts/make-cover.py OUT.png "Titolo" --kicker "OpenSASE · 01" --art chiave --colour giallo
+
+--art usa un disegno di static/art al posto del glifo.
 """
 import argparse
+import base64
+import pathlib
 import subprocess
 import textwrap
 from xml.sax.saxutils import escape
 
 W, H = 1600, 900
-BG, BG2 = "#0b1220", "#132036"
-ACCENT = "#e63946"
-FG, MUTED = "#f1f5f9", "#94a3b8"
+BG, BG2 = "#1e1f29", "#282a36"
+FG, MUTED = "#f8f8f2", "#a9b2d0"
+COLOURS = {"ciano": "#8be9fd", "viola": "#bd93f9", "verde": "#50fa7b", "giallo": "#f1fa8c",
+           "arancio": "#ffb86c", "rosa": "#ff79c6"}
+ART = pathlib.Path(__file__).resolve().parent.parent / "static" / "art"
 
 GLYPHS = {
     # Contorni semplici disegnati in un box 240x240, tracciati con l'accento.
@@ -57,25 +67,37 @@ def dots():
     return "\n".join(out)
 
 
-def svg(title, kicker, glyph, wrap=24):
+def picture(glyph, art, accent):
+    if not art:
+        return (f'<g transform="translate(1180 330) scale(1.3)" fill="none" stroke="{accent}" stroke-width="8" '
+                f'stroke-linejoin="round" stroke-linecap="round"><path d="{GLYPHS[glyph]}"/></g>')
+    png = subprocess.run(["magick", str(ART / f"{art}.webp"), "-fill", accent, "-colorize", "100", "png:-"],
+                         capture_output=True, check=True).stdout
+    # Il cavo e il disegno grande della home escono dal bordo destro; gli altri stanno dentro.
+    x, y, w, h = {"eroe": (820, 0, 1440, 900), "cavo": (920, 110, 680, 680)}.get(art, (900, 120, 660, 660))
+    flip = f' transform="translate({2 * x + w} 0) scale(-1 1)"' if art == "cavo" else ""
+    return (f'<image x="{x}" y="{y}" width="{w}" height="{h}"{flip} '
+            f'href="data:image/png;base64,{base64.b64encode(png).decode()}"/>')
+
+
+def svg(title, kicker, glyph, wrap=24, art=None, accent=COLOURS["ciano"]):
     lines = textwrap.wrap(title, wrap)[:4]
-    size = 84 if len(lines) <= 2 else 68
-    y0 = 450 - (len(lines) - 1) * size * 0.6
+    size = 108 if len(lines) <= 3 else 92
+    y0 = 480 - (len(lines) - 1) * size * 0.5
     tspans = "".join(
-        f'<tspan x="120" y="{y0 + i * size * 1.15:.0f}">{escape(l)}</tspan>' for i, l in enumerate(lines)
+        f'<tspan x="120" y="{y0 + i * size * 1.08:.0f}">{escape(l)}</tspan>' for i, l in enumerate(lines)
     )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
 <stop offset="0" stop-color="{BG}"/><stop offset="1" stop-color="{BG2}"/></linearGradient></defs>
 <rect width="{W}" height="{H}" fill="url(#g)"/>
-{dots()}
-<g transform="translate(1180 330) scale(1.3)" fill="none" stroke="{ACCENT}" stroke-width="8"
-   stroke-linejoin="round" stroke-linecap="round"><path d="{GLYPHS[glyph]}"/></g>
-<rect x="120" y="150" width="90" height="8" fill="{ACCENT}"/>
-<text x="120" y="215" fill="{MUTED}" font-family="DejaVu Sans Mono, monospace" font-size="30"
+{"" if art else dots()}
+{picture(glyph, art, accent)}
+<rect x="120" y="150" width="90" height="8" fill="{accent}"/>
+<text x="120" y="215" fill="{MUTED}" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="30"
       letter-spacing="4">{escape(kicker.upper())}</text>
-<text fill="{FG}" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="{size}">{tspans}</text>
-<text x="120" y="800" fill="{MUTED}" font-family="DejaVu Sans Mono, monospace" font-size="26">matteobianchi.eu</text>
+<text fill="{FG}" font-family="Fira Sans Condensed, DejaVu Sans Condensed, sans-serif" font-weight="300" font-size="{size}">{tspans}</text>
+<text x="120" y="800" fill="{MUTED}" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="26">matteobianchi.eu</text>
 </svg>"""
 
 
@@ -85,10 +107,12 @@ def main():
     p.add_argument("title")
     p.add_argument("--kicker", default="Network Security")
     p.add_argument("--glyph", default="shield", choices=GLYPHS)
+    p.add_argument("--art", choices=sorted(f.stem for f in ART.glob("*.webp")), help="disegno al posto del glifo")
+    p.add_argument("--colour", default="ciano", choices=COLOURS)
     p.add_argument("--wrap", type=int, default=24, help="caratteri per riga; ridurre se il titolo tocca l'icona")
     a = p.parse_args()
     subprocess.run(["rsvg-convert", "-w", str(W), "-h", str(H), "-o", a.out],
-                   input=svg(a.title, a.kicker, a.glyph, a.wrap).encode(), check=True)
+                   input=svg(a.title, a.kicker, a.glyph, a.wrap, a.art, COLOURS[a.colour]).encode(), check=True)
 
 
 if __name__ == "__main__":

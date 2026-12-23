@@ -59,7 +59,7 @@ sequenceDiagram
     participant W as mta-sts.example.com (HTTPS)
     participant M as mx1.example.com
     S->>D: TXT _mta-sts.example.com
-    D-->>S: "v=STSv1; id=20261027T0900"
+    D-->>S: "v=STSv1#59; id=20261027T0900"
     S->>W: GET /.well-known/mta-sts.txt
     W-->>S: mode: enforce, mx, max_age
     Note over S: policy in cache per max_age secondi

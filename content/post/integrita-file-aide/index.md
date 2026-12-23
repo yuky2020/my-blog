@@ -44,7 +44,7 @@ percorso di sistema — viene segnalato.
 
 ```mermaid
 flowchart LR
-    B[Baseline:<br/>hash dei file "sani"] --> C{Confronto<br/>periodico}
+    B["Baseline:<br/>hash dei file sani"] --> C{Confronto<br/>periodico}
     S[Stato attuale<br/>dei file] --> C
     C -->|identici| OK[Nessun allarme]
     C -->|differenze| AL[Report: cosa è<br/>cambiato/aggiunto/rimosso]

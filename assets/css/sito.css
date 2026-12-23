@@ -5,9 +5,9 @@
 @font-face{font-family:"Fira Cond";src:url(/fonts/FiraSansCondensed-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(/fonts/JetBrainsMono-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 
-:root{--scuro:#282a36;--notte:#1e1f29;--linea:#44475a;--chiaro:#f8f8f2;--ciano:#8be9fd;--viola:#bd93f9;--rosa:#ff79c6;
+:root{--schema:#f1f2f6;--scuro:#282a36;--notte:#1e1f29;--linea:#44475a;--chiaro:#f8f8f2;--ciano:#8be9fd;--viola:#bd93f9;--rosa:#ff79c6;
 --fondo:#fbfbf7;--piano:#ecedf1;--testo:#21222c;--quieto:#565b78;--filo:#d3d5de;--accento:#046a91;color-scheme:light}
-[data-tema=dark]{--fondo:#282a36;--piano:#343746;--testo:#f8f8f2;--quieto:#b0b6d3;--filo:#44475a;--accento:#8be9fd;color-scheme:dark}
+[data-tema=dark]{--schema:#2d303e;--fondo:#282a36;--piano:#343746;--testo:#f8f8f2;--quieto:#b0b6d3;--filo:#44475a;--accento:#8be9fd;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--fondo);color:var(--testo);font:400 17px/1.65 "Fira Sans",system-ui,sans-serif;overflow-wrap:break-word}
@@ -119,8 +119,17 @@ dt{color:var(--quieto)}
 .highlight .chroma{overflow-x:auto}.highlight table{border-spacing:0;width:100%}.highlight td{padding:0;vertical-align:top}.highlight td:first-child{width:1%}.highlight td:first-child pre{padding-right:0;overflow:hidden}.highlight td:first-child:last-child pre{padding-right:20px;overflow-x:auto}
 .copia{position:absolute;top:8px;right:8px;padding:4px 10px;border:1px solid var(--linea);border-radius:6px;background:var(--scuro);color:var(--chiaro);font:400 13px/1.4 "Fira Sans",sans-serif;cursor:pointer;opacity:0}.testo pre:hover>.copia,.highlight:hover .copia,.copia:focus{opacity:1}
 .testo>pre{position:relative}.testo>*+pre{margin-top:1.4em}.testo>:first-child{margin-top:0!important}
-.testo pre.mermaid{background:var(--piano);color:var(--testo);text-align:center;font-family:"Fira Sans",sans-serif}.testo pre.mermaid:not([data-processed]){color:transparent}
+.testo pre.mermaid{background:radial-gradient(color-mix(in srgb,var(--testo) 11%,transparent) 1px,transparent 1.4px) 0 0/22px 22px,var(--schema);border:1px solid var(--filo);border-radius:14px;padding:28px 20px;overflow-x:auto;color:var(--testo);text-align:center;font-family:"Fira Sans",sans-serif}.testo pre.mermaid:not([data-processed]){color:transparent}
 .mermaid svg{max-width:100%;height:auto}
+.mermaid svg{display:block;overflow:visible!important;margin:auto;width:100%}
+.og{display:block;width:68px;height:68px;margin:2px auto 7px;background:center/contain no-repeat}
+.mermaid .node rect,.mermaid rect.actor{rx:14px;ry:14px;filter:drop-shadow(0 5px 9px rgb(0 0 0/.2))}
+.mermaid .node polygon,.mermaid .node path{filter:drop-shadow(0 5px 9px rgb(0 0 0/.16))}
+.mermaid .cluster rect{rx:18px;ry:18px;stroke-dasharray:5 5}
+.mermaid foreignObject{overflow:visible;overflow-wrap:normal}
+.mermaid .flowchart-link{stroke-width:2.2px!important;stroke-linecap:round}
+.mermaid rect.note{rx:9px;ry:9px}
+.mermaid .messageLine0,.mermaid .messageLine1{stroke-width:2px!important}
 .scorri{overflow-x:auto}.scorri table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5}.scorri :is(th,td){padding:10px 14px 10px 0;border-bottom:1px solid var(--filo);text-align:left;vertical-align:top}.scorri th{font-weight:600}
 .testo details{padding:14px 20px;border-radius:10px;background:var(--piano)}.testo summary{cursor:pointer;font-weight:600}.testo details[open] summary{margin-bottom:10px}
 .testo .fonti{list-style:none;padding:0;border-top:1px solid var(--filo)}.fonti li{margin:0!important;padding:12px 0;border-bottom:1px solid var(--filo)}.fonti span{display:block;font-size:15.5px;color:var(--quieto)}
