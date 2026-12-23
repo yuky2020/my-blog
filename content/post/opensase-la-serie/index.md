@@ -68,10 +68,10 @@ Un **tenant** è un'organizzazione ospitata sull'installazione, con utenti, rego
 - 01 — [WireGuard post-quantum senza toccare WireGuard]({{< relref "post/opensase-wireguard-post-quantum" >}})
 - 02 — [Il certificato rubato che si rinnovava da solo]({{< relref "post/opensase-certificato-rubato" >}})
 - 03 — [Quando l'hotel blocca UDP: WireGuard dentro TLS sulla 443]({{< relref "post/opensase-wireguard-tls-443" >}})
+- 04 — [Kill switch: i secondi in cui il tunnel non c'è]({{< relref "post/opensase-kill-switch" >}})
 
 **In arrivo**
 
-- 04 — Kill switch: cosa succede nei secondi in cui il tunnel non c'è
 - 05 — Pubblicare un'app interna senza aprire una porta
 - 06 — Un amministratore, la rete di qualcun altro: i confini tra tenant
 - 07 — Leggere il nome del sito senza decifrare, e cosa cambia con ECH

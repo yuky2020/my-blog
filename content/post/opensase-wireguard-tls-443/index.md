@@ -257,5 +257,5 @@ Il trasporto sta in due byte di intestazione. Il lavoro vero è stato decidere: 
 tornare, e come distinguere una rete che blocca da una che semplicemente tace.
 
 Tra un trasporto e l'altro, però, passano dei secondi in cui il tunnel non c'è. Dove va il traffico in
-quel momento? Se ne occupa il kill switch, nel prossimo capitolo. La mappa completa è nella
+quel momento? Se ne occupa il [kill switch]({{< relref "post/opensase-kill-switch" >}}), nel prossimo capitolo. La mappa completa è nella
 [pagina della serie]({{< relref "post/opensase-la-serie" >}}).
