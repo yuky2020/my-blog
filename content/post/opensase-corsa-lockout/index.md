@@ -199,5 +199,6 @@ riga nello stesso momento. Vale per le password, per i codici sconto e per l'ult
 concerto.
 
 Con questo si chiude il primo giro di *Dentro OpenSASE*: dal tunnel al browser, passando per i confini e gli
-errori. Il progetto va avanti, e i prossimi bug avranno il loro capitolo. La mappa completa è nella
+errori. Il secondo comincia dal [prossimo
+capitolo]({{< relref "post/opensase-regole-non-linguaggio" >}}): una regola scritta male che nessuno segnala. La mappa completa è nella
 [pagina della serie]({{< relref "post/opensase-la-serie" >}}).
