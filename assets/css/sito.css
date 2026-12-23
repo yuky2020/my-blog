@@ -153,6 +153,13 @@ dt{color:var(--quieto)}
 .con-indice .testo{grid-column:1;grid-row:2}
 .con-indice .indice{grid-column:2;grid-row:2;align-self:start;position:sticky;top:92px;max-height:calc(100vh - 120px);overflow:auto;background:none;padding:0;border-radius:0}
 }
+/* Se le schede sono 4n+1, la prima occupa tutta la riga: nessuna resta orfana in fondo. */
+.serie>.scheda:first-child:nth-last-child(4n+1){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:48px}
+.serie>.scheda:first-child:nth-last-child(4n+1) .tavola{grid-row:1/-1;aspect-ratio:2/1}
+.serie>.scheda:first-child:nth-last-child(4n+1) h3{grid-row:2;grid-column:2;font-size:2.6rem}
+.serie>.scheda:first-child:nth-last-child(4n+1) p{grid-row:3;grid-column:2;font-size:1.15rem}
+.serie>.scheda:first-child:nth-last-child(4n+1) .quanti{grid-row:4;grid-column:2}
+@media(max-width:700px){.serie>.scheda:first-child:nth-last-child(4n+1){display:block}}
 @media(max-width:1000px){.serie{grid-template-columns:repeat(2,1fr)}.vetrina-griglia{grid-template-columns:1fr;gap:48px}.aree-grandi{grid-template-columns:repeat(2,1fr)}.presentazione{grid-template-columns:240px 1fr;gap:40px}.piede-griglia{grid-template-columns:repeat(3,1fr)}.piede-nome{grid-column:1/-1}}
 @media(max-width:760px){
 .apri{display:grid}.testata-riga{height:60px;gap:8px}
