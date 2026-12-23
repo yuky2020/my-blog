@@ -6,12 +6,12 @@
 <meta name="description" content="{{ $d }}">
 {{ with .Keywords }}<meta name="keywords" content="{{ delimit . ", " }}">{{ end }}
 <link rel="canonical" href="{{ .Permalink }}">
-<script>(function(){var t=null;try{t=localStorage.getItem("tema")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.tema=t})()</script>
-<link rel="preload" href="/fonts/FiraSansCondensed-Light.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var t=null;try{t=localStorage.getItem("tema")}catch(e){}if(!t)t="dark";document.documentElement.dataset.tema=t})()</script>
+<link rel="preload" href="/fonts/JetBrainsMono-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 {{- $css := slice (resources.Get "css/sito.css") (resources.Get "css/codice.css") | resources.Concat "sito.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#1e1f29">
+<meta name="theme-color" content="#0a0b12">
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:title" content="{{ .Title | default site.Title }}">
 <meta property="og:description" content="{{ $d }}">
@@ -30,3 +30,7 @@
 {{ end }}
 {{- $js := resources.Get "js/sito.js" | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" defer></script>
+{{- $t := resources.Get "js/terminale.js" | minify | fingerprint }}
+<script src="{{ $t.RelPermalink }}" defer></script>
+{{- if .IsHome }}{{ $c := resources.Get "js/citta.js" | minify | fingerprint }}
+<script src="{{ $c.RelPermalink }}" defer></script>{{ end }}

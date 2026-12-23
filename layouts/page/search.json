@@ -1,5 +1,5 @@
 {{- $r := slice -}}
-{{- range where (where site.RegularPages "Section" "post") "Params.hidden" "!=" true -}}
+{{- range (where (where site.RegularPages "Section" "post") "Params.hidden" "!=" true).ByDate.Reverse -}}
 {{- $r = $r | append (dict "t" .Title "u" .RelPermalink "d" (.Date | time.Format "2 Jan 2006") "a" (index (.Params.categories | default (slice "")) 0) "s" (.Description | default "") "k" (delimit (.Params.tags | default slice) " ") "c" (.Plain | htmlUnescape)) -}}
 {{- end -}}
 {{- $r | jsonify -}}
