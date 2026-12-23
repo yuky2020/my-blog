@@ -63,24 +63,21 @@ Un **tenant** è un'organizzazione ospitata sull'installazione, con utenti, rego
 
 ## I capitoli
 
-**Già online**
-
 - 01 — [WireGuard post-quantum senza toccare WireGuard]({{< relref "post/opensase-wireguard-post-quantum" >}})
 - 02 — [Il certificato rubato che si rinnovava da solo]({{< relref "post/opensase-certificato-rubato" >}})
 - 03 — [Quando l'hotel blocca UDP: WireGuard dentro TLS sulla 443]({{< relref "post/opensase-wireguard-tls-443" >}})
+- 04 — [Kill switch: i secondi in cui il tunnel non c'è]({{< relref "post/opensase-kill-switch" >}})
+- 05 — [Pubblicare un'app interna senza aprire una porta]({{< relref "post/opensase-connector-ztna" >}})
+- 06 — [Un amministratore, la rete di qualcun altro: i confini tra tenant]({{< relref "post/opensase-confini-tenant" >}})
+- 07 — [Leggere il nome del sito senza decifrare, e cosa cambia con ECH]({{< relref "post/opensase-sni-ech" >}})
+- 08 — [Cercare un IBAN dentro un PDF]({{< relref "post/opensase-dlp-pdf" >}})
+- 09 — [Un browser che gira altrove: l'isolamento a pixel]({{< relref "post/opensase-browser-isolato" >}})
+- 10 — [Un registro che si accorge se lo modificate]({{< relref "post/opensase-audit-concatenato" >}})
+- 11 — [La 1.0.0 che funzionava solo da root: storie di release]({{< relref "post/opensase-solo-da-root" >}})
+- 12 — [Il segreto cifrato che era ancora sul disco]({{< relref "post/opensase-segreti-sul-disco" >}})
+- 13 — [Cinque tentativi, duecento risposte: la corsa contro il lockout]({{< relref "post/opensase-corsa-lockout" >}})
 
-**In arrivo**
-
-- 04 — Kill switch: cosa succede nei secondi in cui il tunnel non c'è
-- 05 — Pubblicare un'app interna senza aprire una porta
-- 06 — Un amministratore, la rete di qualcun altro: i confini tra tenant
-- 07 — Leggere il nome del sito senza decifrare, e cosa cambia con ECH
-- 08 — Cercare un IBAN dentro un PDF
-- 09 — Un browser che gira altrove: l'isolamento a pixel
-- 10 — Un registro che si accorge se lo modificate
-- 11 — La 1.0.0 che funzionava solo da root: storie di release
-
-I titoli in arrivo possono cambiare. Se un tema vi interessa più degli altri, scrivetelo nei commenti.
+Il primo giro finisce qui, ma il progetto va avanti. Se un tema vi interessa, scrivetelo nei commenti.
 
 ## Cosa aspettarsi
 
