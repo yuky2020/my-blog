@@ -47,7 +47,7 @@ Le rotte dicono da che parte andare. Non sanno dire "da nessun'altra parte". Per
 
 ## La regola, vista da vicino
 
-Su Linux OpenSASE crea una tabella [nftables]({{< relref "post/nftables-firewall" >}}) tutta sua. Ridotta
+Su Linux OpenSASE crea una tabella [nftables]({{< relref "post/firewall-nftables" >}}) tutta sua. Ridotta
 all'osso:
 
 ```text
