@@ -92,6 +92,7 @@ e il lavoro è in push sul repo.
 - [SIP e VoIP security](../../content/post/sip-voip-security-srtp/index.md): digest MD5 e attacco offline (KaTeX), SIPVicious, toll fraud, nftables e Kamailio anti-flood/enumerazione, SRTP/SDES/DTLS-SRTP (2026-12-18).
 - [UPnP e NAT-PMP](../../content/post/upnp-nat-pmp-port-mapping-risks/index.md): port mapping automatici (SSDP, SOAP AddPortMapping, NAT-PMP/PCP), probabilità di esposizione con KaTeX, `upnpc`/`natpmpc`, CallStranger (CVE-2020-12695), `miniupnpd` con `secure_mode` e allow/deny, nftables su 1900/5351 e lab con soluzione (2026-12-21). Cover copiata da un altro post (`rsvg-convert` assente); build Hugo non verificata (hugo assente); URL esterni non verificabili da questa sessione, scelti tra fonti note.
 - [DNS cache poisoning e attacco Kaminsky](../../content/post/dns-cache-poisoning-kaminsky/index.md): TXID e porta sorgente come segreto di 32 bit, gare ripetibili con nomi inesistenti, probabilità di successo con KaTeX, scapy, randomizzazione, 0x20, DNS cookies, Unbound con validator e nftables, lab con soluzione (2026-12-22). Cover copiata da un altro post (`rsvg-convert` assente); build Hugo non verificata (hugo assente); URL esterni non verificabili da questa sessione, scelti tra fonti note.
+- [BFD sotto attacco](../../content/post/bfd-security-authentication/index.md): rilevamento guasti rapido, macchina a stati e T_detect con KaTeX, pacchetto Down forgiato con scapy, GTSM (RFC 5082) con nftables, autenticazione keyed SHA1, timer e dampening, lab FRRouting (2026-12-23).
 
 ## Not yet specified
 
