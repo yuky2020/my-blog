@@ -162,8 +162,8 @@ dt{color:var(--quieto)}
 @media(max-width:700px){.serie>.scheda:first-child:nth-last-child(4n+1){display:block}}
 @media(max-width:1000px){.serie{grid-template-columns:repeat(2,1fr)}.vetrina-griglia{grid-template-columns:1fr;gap:48px}.aree-grandi{grid-template-columns:repeat(2,1fr)}.presentazione{grid-template-columns:240px 1fr;gap:40px}.piede-griglia{grid-template-columns:repeat(3,1fr)}.piede-nome{grid-column:1/-1}}
 @media(max-width:760px){
-.apri{display:grid}.testata-riga{height:60px;gap:8px}
-.menu{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;padding:8px 24px 20px;background:inherit;border-bottom:1px solid var(--filo)}.menu.aperto{display:flex}
+.apri{display:grid}.testata-riga{height:60px;gap:8px;background:inherit}
+.menu{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;padding:8px 24px 20px;background:inherit;border-bottom:1px solid var(--filo);max-height:calc(100dvh - 60px);overflow-y:auto;box-shadow:0 24px 40px -20px rgb(0 0 0/.45)}.menu.aperto{display:flex}
 .menu a{padding:12px 0;font:300 1.6rem/1.2 "Fira Cond",sans-serif;border-radius:0}.menu a:hover,.menu a[aria-current]{background:none}
 .eroe{min-height:0;align-items:start}.eroe-testo{padding-block:44px 390px}.eroe h1{font-size:clamp(2.9rem,14.4vw,4.6rem)}.eroe-arte{top:auto;bottom:-10px;left:-20px;height:auto;width:max(640px,120%)}.eroe-arte::after{background:linear-gradient(var(--notte),transparent 26%)}
 .presentazione{grid-template-columns:1fr;padding-block:72px;gap:36px}.presentazione img{max-width:260px}
@@ -173,6 +173,6 @@ dl div{grid-template-columns:90px 1fr}
 .anno{grid-template-columns:1fr;gap:14px}.anno h2{position:static}
 .piede-griglia{grid-template-columns:1fr 1fr}.testo h2{font-size:2rem}
 }
-@media(max-width:480px){.largo{width:calc(100% - 40px)}.serie{gap:32px 16px}.scheda h3{font-size:1.45rem}.scheda p{font-size:15.5px}.aree-grandi{grid-template-columns:1fr}}
+@media(max-width:480px){.menu{padding-inline:20px}.largo{width:calc(100% - 40px)}.serie{gap:32px 16px}.scheda h3{font-size:1.45rem}.scheda p{font-size:15.5px}.aree-grandi{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.testata,.piede,.indice,.commenti,.copia{display:none}}
