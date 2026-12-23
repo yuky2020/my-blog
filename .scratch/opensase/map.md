@@ -24,8 +24,8 @@ Richiesta dell'utente (2026-12-23): una serie dedicata a OpenSASE, con articoli 
 - [x] 02 opensase-certificato-rubato: sectest-2026-11-20 (ST-01, ST-02, ST-10)
 - [x] 03 opensase-wireguard-tls-443: ADR-0056, `internal/wgtls`, `mobile/fallback.go`
 - [x] 04 opensase-kill-switch: ADR-0032, ADR-0054, codice nftables e WFP
-- [ ] 05 ZTNA senza porte aperte: ADR-0013, ADR-0049
-- [ ] 06 Confini tra tenant: ADR-0063, ADR-0031 (guardia OIDC), ADR-0016
+- [x] 05 opensase-connector-ztna: ADR-0013, ADR-0049
+- [x] 06 opensase-confini-tenant: ADR-0063, ADR-0031 (guardia OIDC), ADR-0016
 - [ ] 07 SNI ed ECH: ADR-0017, ADR-0030
 - [ ] 08 DLP nei PDF: ADR-0021, ADR-0026, ADR-0029
 - [ ] 09 Browser isolato: ADR-0057, ADR-0059

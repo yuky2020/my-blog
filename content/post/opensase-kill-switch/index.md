@@ -239,6 +239,6 @@ quando muore il programma che le ha scritte. A regime funzionano tutti.
 Vale anche per il vostro firewall. Se lo aggiornate con uno script che prima svuota e poi ricarica, tra i
 due comandi c'è lo stesso buco.
 
-Finora abbiamo protetto chi si collega. Nel prossimo capitolo si passa dall'altra parte: un'applicazione
+Finora abbiamo protetto chi si collega. Nel [prossimo capitolo]({{< relref "post/opensase-connector-ztna" >}}) si passa dall'altra parte: un'applicazione
 interna da pubblicare senza aprire nemmeno una porta. La mappa completa è nella
 [pagina della serie]({{< relref "post/opensase-la-serie" >}}).

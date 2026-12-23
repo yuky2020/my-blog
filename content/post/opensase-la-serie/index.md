@@ -69,11 +69,11 @@ Un **tenant** è un'organizzazione ospitata sull'installazione, con utenti, rego
 - 02 — [Il certificato rubato che si rinnovava da solo]({{< relref "post/opensase-certificato-rubato" >}})
 - 03 — [Quando l'hotel blocca UDP: WireGuard dentro TLS sulla 443]({{< relref "post/opensase-wireguard-tls-443" >}})
 - 04 — [Kill switch: i secondi in cui il tunnel non c'è]({{< relref "post/opensase-kill-switch" >}})
+- 05 — [Pubblicare un'app interna senza aprire una porta]({{< relref "post/opensase-connector-ztna" >}})
+- 06 — [Un amministratore, la rete di qualcun altro: i confini tra tenant]({{< relref "post/opensase-confini-tenant" >}})
 
 **In arrivo**
 
-- 05 — Pubblicare un'app interna senza aprire una porta
-- 06 — Un amministratore, la rete di qualcun altro: i confini tra tenant
 - 07 — Leggere il nome del sito senza decifrare, e cosa cambia con ECH
 - 08 — Cercare un IBAN dentro un PDF
 - 09 — Un browser che gira altrove: l'isolamento a pixel

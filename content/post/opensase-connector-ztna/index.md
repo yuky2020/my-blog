@@ -217,5 +217,5 @@ inventare un protocollo. Ma la parte che conta di più è la lista nel Connector
 da solo che cosa concedere, anche se l'ordine arriva da un alleato.
 
 Quell'alleato, poi, può lavorare per più organizzazioni insieme. Che cosa succede quando l'amministratore
-di una prova a guardare nella rete di un'altra? È il prossimo capitolo. La mappa completa è nella
+di una prova a guardare nella rete di un'altra? È il [prossimo capitolo]({{< relref "post/opensase-confini-tenant" >}}). La mappa completa è nella
 [pagina della serie]({{< relref "post/opensase-la-serie" >}}).
