@@ -2,8 +2,8 @@
 title: "La 1.0.0 che funzionava solo da root: storie di release"
 description: "Tutti i controlli verdi, cinque sistemi provati a mano, e l'app su Linux non si collegava. Tre problemi di rilascio di OpenSASE e che cosa hanno in comune."
 slug: "opensase-solo-da-root"
-date: 2026-12-23T13:18:00+01:00
-lastmod: 2026-12-23T13:18:00+01:00
+date: 2026-12-23T13:19:00+01:00
+lastmod: 2026-12-23T13:19:00+01:00
 categories:
     - DevOps
     - Security

@@ -2,8 +2,8 @@
 title: "Un amministratore, la rete di qualcun altro: i confini tra tenant"
 description: "Un campo di configurazione innocuo può trasformare un server condiviso in una spia. Due falle vere di OpenSASE, dal DNS all'accesso con OIDC, e il modo giusto di controllare un indirizzo."
 slug: "opensase-confini-tenant"
-date: 2026-12-23T13:19:00+01:00
-lastmod: 2026-12-23T13:19:00+01:00
+date: 2026-12-23T13:09:00+01:00
+lastmod: 2026-12-23T13:09:00+01:00
 categories:
     - Security
     - Networking

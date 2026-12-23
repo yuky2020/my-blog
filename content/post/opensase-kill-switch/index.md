@@ -2,8 +2,8 @@
 title: "Kill switch: i secondi in cui il tunnel non c'è"
 description: "Una VPN che cade non avvisa: il traffico esce in chiaro. Come OpenSASE lo blocca con nftables e WFP, il buco trovato durante gli aggiornamenti e la scelta scomoda su Windows."
 slug: "opensase-kill-switch"
-date: 2026-12-23T13:17:00+01:00
-lastmod: 2026-12-23T13:17:00+01:00
+date: 2026-12-23T13:05:00+01:00
+lastmod: 2026-12-23T13:05:00+01:00
 categories:
     - Networking
     - Security
