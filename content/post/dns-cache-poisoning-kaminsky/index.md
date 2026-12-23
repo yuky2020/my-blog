@@ -26,7 +26,7 @@ toc: true
 math: true
 links:
   - title: "RFC 5452 — Measures for Making DNS More Resilient against Forged Answers"
-    description: Le contromisure standard contro lo spoofing: porta casuale, TXID, 0x20 e validazione delle risposte.
+    description: "Le contromisure standard contro lo spoofing: porta casuale, TXID, 0x20 e validazione delle risposte."
     website: https://www.rfc-editor.org/rfc/rfc5452
   - title: "RFC 7873 — Domain Name System (DNS) Cookies"
     description: Meccanismo EDNS(0) di cookie client/server contro spoofing off-path.

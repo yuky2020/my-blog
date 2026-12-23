@@ -25,7 +25,7 @@ toc: true
 math: true
 links:
   - title: "RFC 7296 — Internet Key Exchange Protocol Version 2 (IKEv2)"
-    description: Lo standard IKEv2: scambio di messaggi, cookie anti-DoS, autenticazione.
+    description: "Lo standard IKEv2: scambio di messaggi, cookie anti-DoS, autenticazione."
     website: https://www.rfc-editor.org/rfc/rfc7296
   - title: "RFC 8247 — Algorithm Implementation Requirements and Usage Guidance for IKEv2"
     description: Algoritmi raccomandati e deprecati per IKEv2.

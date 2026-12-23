@@ -24,7 +24,7 @@ toc: true
 math: true
 links:
   - title: "RFC 5635 — Remote Triggered Black Hole Filtering with uRPF"
-    description: Descrive la tecnica RTBH: un next-hop di scarto annunciato via BGP e fatto rispettare da uRPF.
+    description: "Descrive la tecnica RTBH: un next-hop di scarto annunciato via BGP e fatto rispettare da uRPF."
     website: https://www.rfc-editor.org/rfc/rfc5635
   - title: "RFC 7999 — BLACKHOLE BGP Community"
     description: Definisce la community ben nota 65535:666 con cui chiedere al vicino di scartare il traffico verso un prefisso.

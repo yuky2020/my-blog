@@ -23,7 +23,7 @@ toc: true
 math: true
 links:
   - title: "RFC 5880 — Bidirectional Forwarding Detection (BFD)"
-    description: La specifica di base di BFD: macchina a stati, timer, discriminator e meccanismi di autenticazione.
+    description: "La specifica di base di BFD: macchina a stati, timer, discriminator e meccanismi di autenticazione."
     website: https://www.rfc-editor.org/rfc/rfc5880
   - title: "RFC 5881 — BFD for IPv4 and IPv6 (Single Hop)"
     description: Il trasporto di BFD su UDP porta 3784 con TTL 255 per i collegamenti diretti.
