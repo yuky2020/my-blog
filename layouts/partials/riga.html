@@ -1,0 +1,7 @@
+<li class="riga">
+  <a href="{{ .RelPermalink }}">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 Jan 2006" }}</time>
+    <span class="riga-titolo">{{ .Title }}</span>
+    <span class="riga-area">{{ with .Params.categories }}{{ index . 0 }}{{ end }}</span>
+  </a>
+</li>

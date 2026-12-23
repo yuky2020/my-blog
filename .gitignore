@@ -5,3 +5,4 @@ resources
 .claude/
 .hugo_build.lock
 skills-lock.json
+assets/jsconfig.json

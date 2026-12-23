@@ -1,0 +1,5 @@
+{{- $i := .Page.Resources.GetMatch (printf "%s" (.Destination | safeURL)) -}}
+{{- if and $i (ne (path.Ext .Destination) ".svg") -}}
+{{- $w := cond (gt $i.Width 1400) 1400 $i.Width -}}{{- $f := $i -}}{{- if gt $i.Width 1400 }}{{ $f = $i.Resize "1400x" }}{{ end -}}
+<img src="{{ $f.RelPermalink }}" width="{{ $f.Width }}" height="{{ $f.Height }}" alt="{{ .PlainText }}" loading="lazy">
+{{- else -}}<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}" loading="lazy">{{- end -}}

@@ -1,0 +1,26 @@
+<footer class="piede">
+  <div class="largo piede-griglia">
+    <p class="piede-nome">Matteo<br>Bianchi</p>
+    <div>
+      <h2>Serie</h2>
+      <ul><li><a href="/p/opensase-la-serie/">Dentro OpenSASE</a></li>{{ range site.Data.serie }}<li><a href="/p/{{ .slug }}/">{{ .titolo }}</a></li>{{ end }}</ul>
+    </div>
+    <div>
+      <h2>Aree</h2>
+      <ul>{{ range site.Taxonomies.categories.Alphabetical }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a></li>{{ end }}</ul>
+    </div>
+    <div>
+      <h2>Il resto</h2>
+      <ul>
+        <li><a href="/about-me/">Chi sono</a></li>
+        <li><a href="/archives/">Archivio</a></li>
+        {{ with site.GetPage "/page/UNI_Note" }}<li><a href="{{ .RelPermalink }}">Appunti universitari</a></li>{{ end }}
+        <li><a href="/playlist/">Playlist</a></li>
+        <li><a href="/links/">Progetti e link</a></li>
+        <li><a href="/index.xml">Feed RSS</a></li>
+        {{ range site.Menus.social }}<li><a href="{{ .URL }}" rel="me">{{ .Name }}</a></li>{{ end }}
+      </ul>
+    </div>
+  </div>
+  <p class="largo piede-nota">© 2020–{{ now.Year }} Matteo Bianchi. Testi sotto licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">{{ site.Params.license }}</a>, salvo diversa indicazione.</p>
+</footer>

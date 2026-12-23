@@ -22,23 +22,23 @@ I have  included in this  section the various research  and materials about the 
 ## Weekly works
 Here you can find the work of the various week:
 
-[Week1](https://www.matteobianchi.eu/statistics-posts/week_1/)
+[Week1](https://www.matteobianchi.eu/post/week_1/)
 
-[Week2](https://www.matteobianchi.eu/statistics-posts/week_2/)
+[Week2](https://www.matteobianchi.eu/post/week_2/)
 
-[Week3](https://www.matteobianchi.eu/statistics-posts/week_3/)
+[Week3](https://www.matteobianchi.eu/post/week_3/)
 
-[Week4](https://www.matteobianchi.eu/statistics-posts/week_4/)
+[Week4](https://www.matteobianchi.eu/post/week_4/)
 
-[Week5](https://www.matteobianchi.eu/statistics-posts/week_5/)
+[Week5](https://www.matteobianchi.eu/post/week_5/)
 
-[Week6](https://www.matteobianchi.eu/statistics-posts/week_6/)
+[Week6](https://www.matteobianchi.eu/post/week_6/)
 
-[Week7](https://www.matteobianchi.eu/statistics-posts/week_7/)
+[Week7](https://www.matteobianchi.eu/post/week_7/)
 
-[Week8](https://www.matteobianchi.eu/statistics-posts/week_8/)
+[Week8](https://www.matteobianchi.eu/post/week_8/)
 
-[Week9](https://www.matteobianchi.eu/statistics-posts/week_9/)
+[Week9](https://www.matteobianchi.eu/post/week_9/)
 
 ## Final mini thesis
 My final mini-thesis on the CTL can be found at:[CTL-studies](https://drive.google.com/file/d/12qV6LLBKLE-7JHiekNuCATpIOILGJq1H/view?usp=sharing).

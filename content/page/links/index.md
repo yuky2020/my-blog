@@ -1,33 +1,23 @@
 ---
-title: Links
-links:
-  - title: GitHub
-    description: GitHub is the world's largest software development platform.
-    website: https://github.com
-    image: https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png
-menu:
-    main: 
-        weight: 4
-        params:
-            icon: link
-
+title: "Progetti e link"
+slug: "links"
+description: "Il codice che pubblico e i posti dove trovarmi."
 comments: false
----
-
-To use this feature, add `links` section to frontmatter.
-
-This page's frontmatter:
-
-```yaml
+toc: false
 links:
-  - title: GitHub
-    description: GitHub is the world's largest software development platform.
-    website: https://github.com
-    image: https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png
-  - title: TypeScript
-    description: TypeScript is a typed superset of JavaScript that compiles to plain JavaScript.
-    website: https://www.typescriptlang.org
-    image: ts-logo-128.jpg
-```
-
-`image` field accepts both local and external images.
+  - title: "OpenSASE"
+    description: "SASE open source con WireGuard post-quantum, ZTNA e policy per tenant."
+    website: https://github.com/yuky2020/opensase
+  - title: "Documentazione di OpenSASE"
+    description: "Guida, architettura e download."
+    website: https://yuky2020.github.io/opensase/
+  - title: "hyprhome"
+    description: "Desktop Hyprland e Noctalia per Arch e CachyOS."
+    website: https://github.com/yuky2020/hyprhome
+  - title: "cockpit-dracula"
+    description: "Tema Dracula per Cockpit."
+    website: https://github.com/yuky2020/cockpit-dracula
+  - title: "Il codice di questo blog"
+    description: "Testi, tema e script delle illustrazioni."
+    website: https://github.com/yuky2020/my-blog
+---

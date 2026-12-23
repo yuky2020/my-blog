@@ -1,100 +1,63 @@
-{{ define "body-class" }}template-home{{ end }}
-
+{{ define "classe" }}home{{ end }}
 {{ define "main" }}
-    {{- /* Hero di benvenuto: testo modificabile da content/_index.md (params) con fallback. */ -}}
-    {{- $p := .Params -}}
-    <section class="home-hero">
-        <div class="home-hero__inner">
-            <p class="home-hero__eyebrow">{{ default "Networking · Network Security · Crittografia" $p.hero_eyebrow }}</p>
-            <h1 class="home-hero__title">{{ default "Reti, sicurezza e qualche esperimento" $p.hero_title }}</h1>
-            <p class="home-hero__subtitle">{{ default "Appunti e guide pratiche su reti, sicurezza e dintorni: dai fondamenti del routing agli attacchi di livello 2, firewall, TLS, Zero Trust, DevSecOps, crittografia, sicurezza del cloud e stampa 3D. Serie organizzate e laboratori riproducibili." $p.hero_subtitle }}</p>
-            <div class="home-hero__actions">
-                <a class="home-hero__btn home-hero__btn--primary" href="{{ "p/network-security-roadmap/" | relURL }}">Inizia dalla serie Network Security</a>
-                <a class="home-hero__btn" href="{{ "categories/" | relURL }}">Esplora le categorie</a>
-                <a class="home-hero__btn" href="{{ "archives/" | relURL }}">Archivio</a>
-            </div>
-            {{- $totalPosts := len (where site.RegularPages "Section" "post") -}}
-            <ul class="home-hero__stats">
-                <li><strong>{{ $totalPosts }}+</strong><span>articoli</span></li>
-                <li><strong>8</strong><span>serie complete</span></li>
-                <li><strong>∞</strong><span>laboratori</span></li>
-            </ul>
-        </div>
-    </section>
+{{- $post := where (where site.RegularPages "Section" "post") "Params.hidden" "!=" true -}}
+<section class="eroe">
+  <div class="eroe-arte" aria-hidden="true"></div>
+  <div class="largo eroe-testo">
+    <h1>Progetto reti che non&nbsp;si&nbsp;fidano di&nbsp;nessuno</h1>
+    <p>Sono Matteo Bianchi, consulente di cybersecurity a Roma. Qui smonto protocolli, tunnel e vecchi iPod, e scrivo quello che trovo dentro.</p>
+    <p class="azioni"><a class="bottone pieno" href="/p/opensase-la-serie/">Leggi Dentro OpenSASE</a><a class="bottone" href="/about-me/">Chi sono</a></p>
+  </div>
+</section>
 
-    {{- /* NUOVA SEZIONE: le serie tematiche, come percorsi di lettura guidati. */ -}}
-    {{- $series := slice
-        (dict "title" "Network Security" "slug" "network-security-roadmap" "meta" "Roadmap + serie" "glyph" "🛡️" "desc" "Dai fondamenti agli attacchi di livello 2, firewall, IDS/IPS, osservabilità e homelab.")
-        (dict "title" "Dentro OpenSASE" "slug" "opensase-la-serie" "meta" "In corso" "glyph" "🧭" "desc" "Costruire un SASE open source: tunnel post-quantum, ZTNA, confini tra tenant e i bug veri incontrati per strada.")
-        (dict "title" "Zero Trust" "slug" "zero-trust-la-serie" "meta" "20 capitoli" "glyph" "🔐" "desc" "Oltre il perimetro: identità, policy PDP/PEP, microsegmentazione, ZTNA, SASE e mTLS.")
-        (dict "title" "DevSecOps in pratica" "slug" "devsecops-la-serie" "meta" "30 capitoli" "glyph" "⚙️" "desc" "Shift-left, supply chain, SBOM, pipeline CI/CD, runtime Kubernetes e cultura della sicurezza.")
-        (dict "title" "Crittografia applicata" "slug" "crittografia-applicata-la-serie" "meta" "10 capitoli" "glyph" "🔑" "desc" "AEAD, hashing, HMAC, password, chiavi asimmetriche, firme, PKI e post-quantum.")
-        (dict "title" "Stampa 3D in pratica" "slug" "stampa-3d-la-serie" "meta" "10 capitoli" "glyph" "🧩" "desc" "Dalla FDM allo slicing, primo layer, calibrazione, supporti, design e troubleshooting.")
-        (dict "title" "Sicurezza Cloud" "slug" "sicurezza-cloud-la-serie" "meta" "20 capitoli" "glyph" "☁️" "desc" "Responsabilità condivisa, IAM, crittografia, rete, detection, postura, IaC, container, serverless e incident response.")
-        (dict "title" "Linux Hardening in pratica" "slug" "linux-hardening-la-serie" "meta" "24 capitoli" "glyph" "🐧" "desc" "Permessi, sudo, SSH, PAM, sandboxing systemd, nftables, SELinux/AppArmor, auditd, LUKS, kernel e CIS, con comandi reali.")
-        (dict "title" "Modifiche iPod" "slug" "modifiche-ipod-la-serie" "meta" "12 capitoli" "glyph" "🎧" "desc" "Rimettere a nuovo un iPod del 2007: batteria, flash iFlash, Rockbox, line-out audio, click wheel, scocche custom, schermo e Bluetooth.")
-    -}}
-    <div class="home-section-head">
-        <h2 class="home-section-title">Le serie</h2>
-        <p class="home-section-sub">Percorsi di lettura ordinati, dal primo capitolo all'ultimo.</p>
+<section class="largo presentazione">
+  {{- with resources.Get "img/avatar.jpg" }}{{ $f := .Resize "680x q86" }}
+  <img src="{{ $f.RelPermalink }}" width="{{ $f.Width }}" height="{{ $f.Height }}" alt="Ritratto di Matteo Bianchi" loading="lazy">{{ end }}
+  <div>
+    <p class="grande">Di lavoro mi occupo di sicurezza di rete, ambienti industriali e Zero&nbsp;Trust. <span>E scrivo OpenSASE, un progetto open source che mette le stesse idee in codice che chiunque può leggere.</span></p>
+    <dl>
+      <div><dt>Lavoro</dt><dd>Cyber security consultant: reti, OT e Zero Trust</dd></div>
+      <div><dt>Studi</dt><dd>Cybersecurity alla Sapienza, ingegneria informatica a Roma Tre, Erasmus alla Complutense di Madrid</dd></div>
+      <div><dt>Contatti</dt><dd>{{ range $i, $s := site.Menus.social }}{{ if $i }}, {{ end }}<a href="{{ $s.URL }}" rel="me">{{ $s.Name }}</a>{{ end }}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="vetrina">
+  <div class="largo vetrina-griglia">
+    <div>
+      <h2>OpenSASE</h2>
+      <p>Un SASE open source: client, Edge e Connector, con tunnel WireGuard post-quantum e una policy per ogni tenant. Nella serie racconto le scelte, i vicoli ciechi e i bug veri.</p>
+      <ol>
+        {{- range first 4 (where (where $post "Params.tags" "intersect" (slice "OpenSASE")) "Params.slug" "!=" "opensase-la-serie").ByDate.Reverse }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{- end }}
+      </ol>
+      <p class="azioni"><a class="bottone pieno" href="/p/opensase-la-serie/">Tutta la serie</a><a class="bottone" href="https://github.com/yuky2020/opensase">Codice su GitHub</a></p>
     </div>
-    <section class="home-series">
-        {{- range $s := $series -}}
-        {{- $page := site.GetPage (printf "/post/%s" $s.slug) -}}
-        {{- $href := relURL (printf "p/%s/" $s.slug) -}}
-        {{- if $page }}{{ $href = $page.Permalink }}{{ end -}}
-        <a class="series-card" href="{{ $href }}">
-            <span class="series-card__glyph" aria-hidden="true">{{ $s.glyph }}</span>
-            <span class="series-card__meta">{{ $s.meta }}</span>
-            <h3 class="series-card__title">{{ $s.title }}</h3>
-            <p class="series-card__desc">{{ $s.desc }}</p>
-            <span class="series-card__cta">Inizia la serie →</span>
-        </a>
-        {{- end -}}
-    </section>
+    {{- with resources.Get "img/opensase.png" }}{{ $f := .Resize "1280x webp q84" }}
+    <img src="{{ $f.RelPermalink }}" width="{{ $f.Width }}" height="{{ $f.Height }}" alt="La console di amministrazione di OpenSASE" loading="lazy">{{ end }}
+  </div>
+</section>
 
-    {{- /* NUOVA SEZIONE: esplora per area tematica (le 6 categorie pulite). */ -}}
-    {{- $cats := slice
-        (dict "title" "Networking" "slug" "networking" "color" "#1d6fb8")
-        (dict "title" "Security" "slug" "security" "color" "#e63946")
-        (dict "title" "Cloud" "slug" "cloud" "color" "#0a9396")
-        (dict "title" "DevOps" "slug" "devops" "color" "#6a4c93")
-        (dict "title" "Cryptography" "slug" "cryptography" "color" "#ca6702")
-        (dict "title" "Making" "slug" "making" "color" "#2d6a4f")
-    -}}
-    <div class="home-section-head">
-        <h2 class="home-section-title">Esplora per area</h2>
-        <p class="home-section-sub">Tutti gli articoli, raccolti nelle sei aree del blog.</p>
-    </div>
-    <section class="home-cats">
-        {{- range $c := $cats -}}
-        {{- $page := site.GetPage (printf "/categories/%s" $c.slug) -}}
-        {{- $count := 0 -}}
-        {{- with $page }}{{ $count = len .Pages }}{{ end -}}
-        <a class="cat-chip" href="{{ relURL (printf "categories/%s/" $c.slug) }}" style="--chip: {{ $c.color }}">
-            <span class="cat-chip__dot" aria-hidden="true"></span>
-            <span class="cat-chip__name">{{ $c.title }}</span>
-            {{- if $count }}<span class="cat-chip__count">{{ $count }}</span>{{ end -}}
-        </a>
-        {{- end -}}
-    </section>
+<section class="largo blocco" id="serie">
+  <h2 class="titolo">Le serie</h2>
+  <div class="serie">
+    {{- range site.Data.serie }}
+    {{- with site.GetPage (printf "/post/%s" .slug) }}{{ else }}{{ errorf "serie senza pagina: %s" .slug }}{{ end }}
+    <a class="scheda" href="/p/{{ .slug }}/" style="--c:{{ .colore | safeCSS }}">
+      <span class="tavola"><span class="disegno" style="{{ printf "--d:url(/art/%s.webp)" .disegno | safeCSS }}"></span></span>
+      <h3>{{ .titolo }}</h3>
+      <p>{{ .testo }}</p>
+      <span class="quanti">{{ .quanti }}</span>
+    </a>
+    {{- end }}
+  </div>
+</section>
 
-    {{- $paginator := partial "helper/paginator.html" . -}}
-
-    <div class="home-section-head">
-        <h2 class="home-section-title">Ultimi articoli</h2>
-    </div>
-
-    <section class="article-list">
-        {{ range $index, $element := $paginator.Pages }}
-            {{ partial "article-list/default" . }}
-        {{ end }}
-    </section>
-
-    {{- partial "pagination.html" . -}}
-    {{- partial "footer/footer" . -}}
-{{ end }}
-
-{{ define "right-sidebar" }}
-    {{ partial "sidebar/right.html" (dict "Context" . "Scope" "homepage") }}
+<section class="largo blocco">
+  <h2 class="titolo">Ultimi articoli</h2>
+  <ul class="righe">{{ range first 8 $post.ByDate.Reverse }}{{ partial "riga.html" . }}{{ end }}</ul>
+  <p class="azioni"><a class="bottone" href="/archives/">Tutti i {{ len $post }} articoli</a></p>
+</section>
 {{ end }}

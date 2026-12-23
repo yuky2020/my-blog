@@ -1,0 +1,8 @@
+{{ define "main" }}
+<div class="largo elenco">
+  <header class="articolo-testa"><h1>Cerca</h1></header>
+  <form id="cerca" role="search" data-json="{{ with .OutputFormats.Get "json" }}{{ .RelPermalink }}{{ end }}"><input name="keyword" type="search" aria-label="Cosa cerchi" placeholder="nftables, ML-KEM, VLAN…" autocomplete="off" autofocus></form>
+  <p id="esito" role="status"></p>
+  <ul class="righe" id="risultati"></ul>
+</div>
+{{ end }}
