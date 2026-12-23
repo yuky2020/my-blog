@@ -28,18 +28,6 @@
 {{ end }}{{ end }}
 {{ if findRE `\$|\\\(` .Plain 1 }}{{ partial "katex.html" . }}{{ end }}
 {{ if .Store.Get "hasMermaid" }}
-<script type="module">
-import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.2/+esm";
-const nodi=[...document.querySelectorAll("pre.mermaid")].map(n=>[n,n.textContent.replace(/^(\s*(?:style|classDef)\s.*fill:(?!none|transparent).*)$/gm,r=>/[\s,]color:/.test(r)?r:r.replace(/;?\s*$/,",color:#21222c"))]);
-const comuni={fontSize:"16px"};
-const scuri={...comuni,darkMode:true,background:"#343746",primaryColor:"#44475a",primaryTextColor:"#f8f8f2",primaryBorderColor:"#8be9fd",lineColor:"#bd93f9",secondaryColor:"#3b3f54",tertiaryColor:"#2d303e",textColor:"#f8f8f2",noteBkgColor:"#282a36",noteTextColor:"#f1fa8c",noteBorderColor:"#6272a4",edgeLabelBackground:"#343746",clusterBkg:"#2d303e",clusterBorder:"#6272a4",actorBkg:"#44475a",actorBorder:"#8be9fd",actorTextColor:"#f8f8f2",signalColor:"#f8f8f2",signalTextColor:"#f8f8f2",labelBoxBkgColor:"#44475a",labelTextColor:"#f8f8f2",loopTextColor:"#f8f8f2"};
-const chiari={...comuni,background:"#ecedf1",primaryColor:"#ffffff",primaryTextColor:"#21222c",primaryBorderColor:"#046a91",lineColor:"#565b78",secondaryColor:"#e2f5fa",tertiaryColor:"#f6f6fa",textColor:"#21222c",noteBkgColor:"#fdfbd9",noteTextColor:"#21222c",noteBorderColor:"#b9b67c",edgeLabelBackground:"#ecedf1",clusterBkg:"#f6f6fa",clusterBorder:"#a4a9c4"};
-async function disegna(){
-  mermaid.initialize({startOnLoad:false,theme:"base",themeVariables:document.documentElement.dataset.tema==="dark"?scuri:chiari,fontFamily:"Fira Sans, sans-serif"});
-  for(const [n,t] of nodi){n.removeAttribute("data-processed");n.textContent=t}
-  await mermaid.run({nodes:nodi.map(x=>x[0])});
-}
-await document.fonts.ready; disegna(); addEventListener("tema",disegna);
-</script>
+{{ $js := resources.Get "js/diagrammi.js" | minify | fingerprint }}<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
 {{ end }}
 {{ end }}
