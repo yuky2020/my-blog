@@ -2,17 +2,17 @@
 {{ define "main" }}
 {{- $post := where (where site.RegularPages "Section" "post") "Params.hidden" "!=" true -}}
 <section class="eroe">
-  <div class="eroe-arte" aria-hidden="true"></div>
+  <canvas id="citta" class="eroe-arte" data-img="/art/citta.webp" data-zeta="/art/citta-z.webp" aria-hidden="true"></canvas>
   <div class="largo eroe-testo">
     <h1>Progetto reti che non&nbsp;si&nbsp;fidano di&nbsp;nessuno</h1>
     <p>Sono Matteo Bianchi, consulente di cybersecurity a Roma. Qui smonto protocolli, tunnel e vecchi iPod, e scrivo quello che trovo dentro.</p>
-    <p class="azioni"><a class="bottone pieno" href="/p/opensase-la-serie/">Leggi Dentro OpenSASE</a><a class="bottone" href="/about-me/">Chi sono</a></p>
+    <p class="azioni"><a class="bottone pieno" href="/p/opensase-la-serie/">Leggi Dentro OpenSASE</a><button class="bottone" type="button" data-terminale>Apri il terminale <kbd>Ctrl K</kbd></button></p>
   </div>
 </section>
 
 <section class="largo presentazione">
   {{- with resources.Get "img/avatar.jpg" }}{{ $f := .Resize "680x q86" }}
-  <img src="{{ $f.RelPermalink }}" width="{{ $f.Width }}" height="{{ $f.Height }}" alt="Ritratto di Matteo Bianchi" loading="lazy">{{ end }}
+  <span class="ritratto"><img src="{{ $f.RelPermalink }}" width="{{ $f.Width }}" height="{{ $f.Height }}" alt="Ritratto di Matteo Bianchi" loading="lazy"></span>{{ end }}
   <div>
     <p class="grande">Di lavoro mi occupo di sicurezza di rete, ambienti industriali e Zero&nbsp;Trust. <span>E scrivo OpenSASE, un progetto open source che mette le stesse idee in codice che chiunque può leggere.</span></p>
     <dl>
@@ -36,7 +36,7 @@
       <p class="azioni"><a class="bottone pieno" href="/p/opensase-la-serie/">Tutta la serie</a><a class="bottone" href="https://github.com/yuky2020/opensase">Codice su GitHub</a></p>
     </div>
     {{- with resources.Get "img/opensase.png" }}{{ $f := .Resize "1280x webp q84" }}
-    <img src="{{ $f.RelPermalink }}" width="{{ $f.Width }}" height="{{ $f.Height }}" alt="La console di amministrazione di OpenSASE" loading="lazy">{{ end }}
+    <div class="schermo"><img src="{{ $f.RelPermalink }}" width="{{ $f.Width }}" height="{{ $f.Height }}" alt="La console di amministrazione di OpenSASE" loading="lazy"></div>{{ end }}
   </div>
 </section>
 

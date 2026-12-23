@@ -1,4 +1,5 @@
 # Le serie in home. "disegno" è un file di static/art (scripts/make-art.py).
+- { titolo: "Si rompe così", slug: rompere-per-capire-la-serie, quanti: "6 capitoli", disegno: rosone, colore: "#ff79c6", testo: "Sei errori innocui sfruttati fino in fondo, con poche righe di Python da provare in locale." }
 - { titolo: "Network Security", slug: network-security-roadmap, quanti: "Roadmap", disegno: cavo, colore: "#8be9fd", testo: "Dal cavo in su: attacchi di livello 2, firewall, IDS, DNS, VPN e un homelab per provarli." }
 - { titolo: "Zero Trust", slug: zero-trust-la-serie, quanti: "20 capitoli", disegno: varco, colore: "#bd93f9", testo: "Oltre il perimetro: identità, policy, microsegmentazione, ZTNA e mTLS." }
 - { titolo: "Crittografia applicata", slug: crittografia-applicata-la-serie, quanti: "10 capitoli", disegno: chiave, colore: "#f1fa8c", testo: "AEAD, hashing, password, firme, PKI e post-quantum." }
