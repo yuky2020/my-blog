@@ -3,7 +3,7 @@ title: "Ridurre la superficie di rete"
 description: "Un servizio legato a 0.0.0.0 è esposto a tutta la rete; lo stesso servizio su 127.0.0.1 è raggiungibile solo in locale. Scoprire cosa ascolta e dove, legare i servizi interni al solo loopback e capire la differenza è uno degli interventi più efficaci e trascurati. ss, binding degli indirizzi e il senso di 'meno porte aperte'."
 slug: "superficie-di-rete-servizi"
 date: 2026-03-31T09:00:00+02:00
-lastmod: 2026-03-31T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
 tags:
@@ -61,16 +61,20 @@ Un `0.0.0.0` su un servizio che dovrebbe essere interno è il bersaglio da corre
 
 La correzione sta nella configurazione del servizio. Esempi tipici:
 
-```text {hl_lines=[2,5,8]}
+```text {hl_lines=[3,7,10]}
 # PostgreSQL — postgresql.conf
-listen_addresses = 'localhost'      # invece di '*'
+# invece di '*'
+listen_addresses = 'localhost'
 
 # Redis — redis.conf
-bind 127.0.0.1 ::1                   # invece di 0.0.0.0
+# invece di 0.0.0.0
+bind 127.0.0.1 ::1
 
 # un'app che espone una porta di gestione
 # avviala con --host 127.0.0.1 invece di --host 0.0.0.0
 ```
+
+In `redis.conf` il commento deve stare su una riga propria: a fine riga Redis lo legge come un altro indirizzo.
 
 Dopo il riavvio del servizio, `ss -tulpn` deve mostrare `127.0.0.1` al posto di `0.0.0.0`. Se un
 processo esterno deve comunque raggiungerlo, la via corretta non è aprirlo al mondo ma esporlo tramite
@@ -97,6 +101,8 @@ Il modo più onesto di sapere cosa è esposto è guardare *da fuori*, come fareb
 # da un ALTRO host (con autorizzazione!): quali porte vede dall'esterno?
 nmap -Pn -p- nome-o-ip-del-server
 ```
+
+Questo comando guarda solo le porte TCP. Per quelle UDP serve `-sU`, molto più lento.
 
 Ciò che `nmap` vede aperto dall'esterno è la tua vera superficie di rete pubblica. Idealmente coincide
 con la manciata di porte che *intendi* pubblicare, e nient'altro.

@@ -16,6 +16,7 @@ keywords:
     - "correzione errori"
 image: "cover.png"
 toc: true
+esegui: true
 links:
   - title: "QR Code: error correction"
     description: "La spiegazione di DENSO WAVE, che ha inventato il QR."
@@ -47,7 +48,7 @@ Un punto rovinato si riconosce perché **non sta sulla curva degli altri**.
 
 ## Lab
 
-Quattro lettere, quattro punti in più, macchie sempre più grandi. Per ritrovare la curva proviamo tutte le combinazioni: con otto punti si può. Salvate come `macchia.py`:
+Quattro lettere, quattro punti in più, macchie sempre più grandi. Per ritrovare la curva proviamo tutte le combinazioni: con otto punti si può. Premete **Esegui** qui sotto: gira nel vostro browser. Oppure salvate come `macchia.py`:
 
 ```python
 from itertools import combinations
@@ -88,7 +89,7 @@ for rovinati in ([], [1], [1, 6], [0, 1, 6]):
     print(f"macchia su {str(rovinati):10} -> {esito}")
 ```
 
-Eseguitelo con `python3 macchia.py`:
+Il risultato, uguale a quello di `python3 macchia.py`:
 
 ```text
 simboli scritti: [67, 73, 65, 79, 151, 60, 99, 47]

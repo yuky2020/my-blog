@@ -34,7 +34,7 @@ links:
     website: https://www.rfc-editor.org/rfc/rfc9110
   - title: "Unbound — unbound.conf (private-address)"
     description: Documentazione ufficiale delle opzioni private-address e private-domain.
-    website: https://unbound.docs.nlnetlabs.nl/en/latest/manual/unbound/unbound.conf.html
+    website: https://nlnetlabs.nl/documentation/unbound/unbound.conf/
 ---
 
 ## Perché conta

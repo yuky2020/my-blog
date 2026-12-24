@@ -25,7 +25,7 @@ links:
     website: https://www.cncf.io/
   - title: "The DevOps Handbook"
     description: "Il testo di riferimento sulle pratiche DevOps da cui DevSecOps eredita."
-    website: https://itrevolution.com/product/the-devops-handbook/
+    website: https://itrevolution.com/product/the-devops-handbook-second-edition/
 ---
 
 ## Perché conta

@@ -3,7 +3,7 @@ title: "Display e retroilluminazione"
 description: "Lo schermo è la mod più delicata: un cavo flat fragilissimo, un pannello che si crepa se premi nel punto sbagliato, e la retroilluminazione che con gli anni ingiallisce. Quando vale la pena cambiarlo, come riconoscere un display rotto da uno solo spento, e la procedura con le accortezze che evitano di trasformare una riparazione in due."
 slug: "display-e-retroilluminazione"
 date: 2025-10-14T09:00:00+02:00
-lastmod: 2025-10-14T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Making
 tags:
@@ -17,6 +17,10 @@ keywords:
     - sostituire display ipod
 image: "cover.png"
 toc: true
+links:
+  - title: "iFixit — Sostituzione dello schermo dell'iPod Classic"
+    description: "Il percorso completo: retro, disco, frontale e infine il pannello."
+    website: https://www.ifixit.com/Guide/iPod+Classic+Display+Replacement/569
 ---
 
 ## La mod più delicata
@@ -53,11 +57,10 @@ po' stanco, guadagnando tempo prima di mettere mano al ferro.
 Con l'iPod aperto e la batteria scollegata:
 
 ```text {hl_lines=[2,5]}
-1. Il display è sotto la logic board: devi sollevare la board per accedervi.
-   NON tirarla: è ancora legata da cavi: muovila con delicatezza.
-2. Scollega il cavo flat del display (linguetta, mai strappare).
-3. Il pannello è nel suo telaio: estrailo senza premere sulla superficie vetrata.
-4. Monta il nuovo nello stesso verso, ricollega il flat finché è ben inserito.
+1. Togli retro e disco, poi le sei viti che tengono il frontale al telaio di metallo.
+2. Solleva il telaio dal frontale: schermo, board e ghiera vengono via insieme.
+3. Alza la linguetta del flat del display e sfilalo. Poi fai scorrere il pannello fuori dal telaio.
+4. Monta il nuovo nello stesso verso, con la sua piastrina di metallo, e ricollega il flat.
 5. Prima di richiudere, riconnetti la batteria e ACCENDI: verifica immagine e luce.
 ```
 
@@ -66,7 +69,7 @@ chiuso significa riaprire tutto.
 
 ## Il cavo flat: il nemico numero uno
 
-Il cavo del display è il componente più fragile dell'intero iPod. Due regole salvano il lavoro:
+Il cavo del display è tra i componenti più fragili dell'iPod. Due regole salvano il lavoro:
 
 ```text {hl_lines=[1,2]}
 - Non piegarlo ad angolo vivo: le piste interne si spezzano e il pannello resta nero.
@@ -80,7 +83,7 @@ colpa al ricambio.
 ## Conclusione
 
 Lo schermo è la mod da affrontare con più calma: distingui prima un pannello rotto da un semplice cavo
-allentato, solleva la logic board senza strappare, e verifica l'immagine prima di richiudere. Fatta
+allentato, separa il frontale dal telaio senza strappare, e verifica l'immagine prima di richiudere. Fatta
 questa, l'iPod è completo dentro e fuori — resta un'ultima frontiera, tagliare l'ultimo cavo rimasto e
 mandare la musica senza fili: [Bluetooth e audio wireless]({{< relref "post/bluetooth-e-wireless-ipod" >}}),
 capitolo finale.

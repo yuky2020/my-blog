@@ -3,7 +3,7 @@ title: "Boot sicuro e GRUB"
 description: "Chi controlla il processo di avvio controlla la macchina: con accesso fisico (o alla console di una VM) si può entrare in modalità single-user, modificare i parametri del kernel e scavalcare le difese. Password su GRUB, Secure Boot e la catena di fiducia dall'UEFI al kernel. Fin dove arriva questa protezione e fin dove no."
 slug: "boot-e-secure-boot"
 date: 2026-04-14T09:00:00+02:00
-lastmod: 2026-04-14T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
 tags:
@@ -57,12 +57,15 @@ grub-mkpasswd-pbkdf2        # genera un hash: grub.pbkdf2.sha512.10000.XXXX...
 # /etc/grub.d/40_custom
 set superusers="admin"
 password_pbkdf2 admin grub.pbkdf2.sha512.10000.XXXX...
+# ATTENZIONE: così la password serve anche per l'avvio NORMALE. Un server non riparte da solo.
 # per lasciare l'avvio normale senza password ma proteggere l'EDITING:
 #   aggiungi --unrestricted alle voci di menu generate
 ```
 ```bash
 update-grub     # Debian/Ubuntu    (grub2-mkconfig -o /boot/grub2/grub.cfg su RHEL)
 ```
+
+Su RHEL e Fedora è più semplice: `grub2-setpassword` protegge solo le modifiche.
 
 Il bilanciamento tipico: l'avvio normale non chiede password (il server riparte da solo dopo un
 riavvio), ma *modificare* i parametri o entrare in rescue sì.
@@ -88,6 +91,7 @@ kernel custom.
 Protegge: scavalcamento via console/GRUB, bootkit, kernel/bootloader manomessi
 NON protegge da solo: dischi non cifrati estratti e letti su un'altra macchina
   → per quello serve la cifratura del disco (prossimo capitolo)
+  l'initramfs, che di solito NON è firmato (lo è solo dentro una UKI, immagine unica firmata)
 Richiede: accesso fisico/console protetto; su cloud/VM, dipende dalle protezioni del provider
 ```
 

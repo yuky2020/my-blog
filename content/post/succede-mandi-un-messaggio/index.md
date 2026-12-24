@@ -17,6 +17,7 @@ keywords:
     - "forward secrecy"
 image: "cover.png"
 toc: true
+esegui: true
 links:
   - title: "The Double Ratchet Algorithm"
     description: "La specifica pubblicata da Signal."
@@ -47,7 +48,7 @@ Non ci sono frecce all'indietro, ed è tutto lì.
 
 ## Lab
 
-Anna e Bruno si scrivono. Dopo il terzo messaggio qualcuno copia il telefono di Bruno, e ha pure tutto quello che è passato dal server. Il cifrario è un giocattolo: serve a vedere la catena, non a proteggere. Salvate come `cricchetto.py`:
+Anna e Bruno si scrivono. Dopo il terzo messaggio qualcuno copia il telefono di Bruno, e ha pure tutto quello che è passato dal server. Il cifrario è un giocattolo: serve a vedere la catena, non a proteggere. Premete **Esegui** qui sotto: gira nel vostro browser. Oppure salvate come `cricchetto.py`:
 
 ```python
 import hashlib
@@ -91,7 +92,7 @@ for n, cifrato in enumerate(sul_server, 1):
     print(f"  messaggio {n}:", aperto[0].decode() if aperto else "non si apre")
 ```
 
-Eseguitelo con `python3 cricchetto.py`:
+Il risultato, uguale a quello di `python3 cricchetto.py`:
 
 ```text
 server: 59e939210d80427144b3  Bruno: Ci vediamo alle 8

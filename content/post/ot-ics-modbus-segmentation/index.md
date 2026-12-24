@@ -30,10 +30,10 @@ links:
     website: https://doi.org/10.6028/NIST.SP.800-82r3
   - title: "Modbus Application Protocol Specification V1.1b3"
     description: La specifica ufficiale del protocollo, function code inclusi.
-    website: https://www.modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf
+    website: https://www.modbus.org/file/secure/modbusprotocolspecification.pdf
   - title: "Modbus/TCP Security"
     description: La specifica che aggiunge TLS e autorizzazione a Modbus/TCP (porta 802).
-    website: https://modbus.org/docs/MB-TCP-Security-v21_2018-07-24.pdf
+    website: https://www.modbus.org/modbus-specifications
   - title: "Suricata — Modbus keywords"
     description: Le keyword di rilevazione per Modbus nelle regole Suricata.
     website: https://docs.suricata.io/en/latest/rules/modbus-keyword.html

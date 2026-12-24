@@ -3,7 +3,7 @@ title: "Infrastructure as Code sicuro e policy as code"
 description: "Se l'infrastruttura è codice, la sicurezza si sposta a sinistra: puoi scansionare una configurazione per difetti prima ancora che esista, e imporre regole invalicabili come codice. Scanner IaC, policy as code nella pipeline e il vantaggio di prevenire le misconfigurazioni invece di inseguirle. Terraform, OPA e i controlli automatici al deploy."
 slug: "iac-sicuro-policy-as-code"
 date: 2026-09-22T09:00:00+02:00
-lastmod: 2026-09-22T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Cloud
 tags:
@@ -51,7 +51,7 @@ flowchart LR
 
 Nella pipeline, prima di applicare l'infrastruttura, due controlli automatici:
 
-- **Scanner IaC** (Checkov, tfsec, Trivy): cercano difetti *noti* nei template — un bucket senza
+- **Scanner IaC** (Checkov, KICS, Trivy, che ha assorbito tfsec): cercano difetti *noti* nei template — un bucket senza
   cifratura, un security group aperto, il logging mancante — con un catalogo di regole pronte.
 - **Policy as code** (OPA/Rego, Sentinel): impongono le *tue* regole, specifiche della tua
   organizzazione — "nessuna risorsa senza tag di owner", "solo queste region", "mai database pubblici",

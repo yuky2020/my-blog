@@ -3,7 +3,7 @@ title: "Aprire l'iPod senza romperlo"
 description: "L'iPod Classic è tenuto insieme da clip metalliche, non da viti: si apre facendo leva, ed è qui che quasi tutti rovinano la scocca o tagliano il cavo della batteria. La tecnica giusta con i plettri, l'ordine dei gesti, il cavo fragile da non strappare, e come richiuderlo senza i segni."
 slug: "aprire-ipod-teardown"
 date: 2025-08-19T09:00:00+02:00
-lastmod: 2025-08-19T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Making
 tags:
@@ -18,14 +18,14 @@ keywords:
 image: "cover.png"
 toc: true
 links:
-  - title: "iFixit — iPod Classic Teardown"
+  - title: "iFixit — Aprire un iPod Classic"
     description: "Smontaggio passo-passo con foto di ogni clip e connettore."
-    website: https://www.ifixit.com/Teardown/iPod+Classic+Teardown/599
+    website: https://www.ifixit.com/Guide/iPod+Classic+Battery+Replacement/561
 ---
 
 ## Perché questo è il passo che spaventa
 
-Tutte le mod che seguono — batteria, disco, scocca — iniziano aprendo l'iPod. E l'iPod Classic *non ha
+Quasi tutte le mod che seguono iniziano aprendo l'iPod. E l'iPod Classic *non ha
 viti*: le due metà sono tenute da una fila di **clip metalliche** lungo il perimetro. Si aprono solo
 facendo leva, e la tentazione di usare un cacciavite a taglio è esattamente ciò che lascia i segni
 argentati sui bordi e piega la scocca. Fatto bene, invece, non si vede nulla.
@@ -38,7 +38,11 @@ NO  → cacciavite a taglio, coltello, spudger di metallo (segnano l'alluminio l
 utile → un elastico per tenere aperto uno spiraglio mentre lavori sul resto
 ```
 
-I plettri costano pochi euro. È l'unico vero investimento di questo capitolo.
+I plettri costano pochi euro. Sul **Video**, con il frontale in plastica, di solito bastano. Il **Classic** è più
+ostinato: iFixit lo classifica "molto difficile" e usa anche una spatola sottile di metallo, infilata di appena
+3 millimetri. Se ci arrivi, lavora piano: è lì che nascono i segni.
+
+Prima di cominciare, **scarica del tutto la batteria**: se la danneggi per sbaglio, il rischio è molto minore.
 
 ## Dove fare leva (e dove no)
 
@@ -55,24 +59,27 @@ connettore dock: lì non c'è nulla da scardinare). Parti da un lato lungo, vers
 
 ## Il cavo che tutti strappano
 
-Questo è il punto critico. Le due metà **restano unite** da un cavo flat sottile (il nastro che porta
-il segnale al click wheel/connettore). Se spalanchi l'iPod come un libro, lo tendi e lo strappi.
+Questo è il punto critico. Le due metà **restano unite** da **due** cavi flat: quello della **batteria** e quello
+del **jack cuffie** con l'interruttore hold. Batteria e jack stanno infatti sul guscio posteriore. Se spalanchi
+l'iPod di colpo, li tendi e li strappi.
 
 ```text {hl_lines=[2,3]}
-Apri solo di ~30-45°, come un cofano, tenendo la cerniera sul lato superiore.
-Il cavo flat corre in alto: lascia che faccia da cerniera, non tirarlo.
-Per separare del tutto le metà, scollega prima quel connettore (alza la linguetta nera e sfila).
+1. Apri appena, quanto basta per vedere il flat della batteria.
+2. Alza di 1-2 mm la barretta che lo blocca, dritta verso l'alto, e sfila il flat.
+   NON tirare la parte bianca: è il connettore, e si stacca dalla scheda.
+3. Appoggia il retro accanto all'iPod, senza tendere il flat del jack.
+4. Per separare del tutto le metà: solleva il disco, ribalta la linguetta del jack e sfila.
 ```
 
-Memorizza la regola: **apri dal basso, incernierato in alto, mai spalancato**.
+Memorizza la regola: **prima la batteria, poi il jack, mai spalancato**.
 
 ## Dentro: la mappa veloce
 
 Aperto l'iPod, vedi tre cose che toccherai nei prossimi capitoli:
 
-- **La batteria** (busta piatta con cavetto a connettore): la cambi nel [capitolo 3]({{< relref "post/sostituire-batteria-ipod" >}}).
+- **La batteria** (busta piatta, incollata al guscio posteriore): la cambi nel [capitolo 3]({{< relref "post/sostituire-batteria-ipod" >}}).
 - **Il disco** (quadrato metallico, avvolto in gomma antiurto): diventa flash nel [capitolo 4]({{< relref "post/da-hdd-a-storage-flash" >}}).
-- **La logic board** con il cavo del click wheel: la tocchi solo per lo [schermo]({{< relref "post/display-e-retroilluminazione" >}}).
+- **La logic board**, sotto il disco: la tocchi solo per ghiera e [schermo]({{< relref "post/display-e-retroilluminazione" >}}).
 
 Scollega **sempre** la batteria (il suo connettore) prima di maneggiare il resto: evita corti.
 
@@ -81,18 +88,18 @@ Scollega **sempre** la batteria (il suo connettore) prima di maneggiare il resto
 La chiusura è più facile dell'apertura, ma va fatta con metodo:
 
 ```text
-1. Ricollega il cavo flat del click wheel e il connettore della batteria.
+1. Raddrizza le clip piegate, poi ricollega il flat del jack e quello della batteria.
 2. Rimetti il disco/flash nella sua gomma antiurto (ammortizza e tiene fermo).
 3. Allinea le due metà e premi lungo i bordi: le clip rientrano con un "clack".
 4. Parti dagli angoli e procedi verso il centro, premendo deciso ma piatto.
 ```
 
-Se un bordo non chiude, **non forzare dall'esterno**: una clip è piegata o il cavo è pizzicato. Riapri
+Se un bordo non chiude, **non forzare dall'esterno**: una clip è piegata o un cavo è pizzicato. Riapri
 e controlla. Forzare è ciò che crea lo spiraglio permanente.
 
 ## Conclusione
 
-Plettri di plastica, leva sui lati lunghi, apertura a cofano incernierata in alto, e rispetto per il
-cavo flat: con questi quattro accorgimenti l'iPod si apre e si richiude senza lasciare traccia. Ora che
+Batteria scarica, leva sui lati lunghi, metà aperte appena e rispetto per i due cavi flat: con questi quattro
+accorgimenti l'iPod si apre e si richiude con pochi segni, o nessuno. Ora che
 è aperto sul banco, la prima sostituzione che ripaga subito è quella che fa tornare l'autonomia a
 livelli che di fabbrica non ha mai avuto: la [batteria]({{< relref "post/sostituire-batteria-ipod" >}}).

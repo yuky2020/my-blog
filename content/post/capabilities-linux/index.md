@@ -3,7 +3,7 @@ title: "Capabilities: oltre il root tutto-o-niente"
 description: "Storicamente root poteva tutto e un utente normale quasi niente: nessuna via di mezzo. Le capabilities spezzano i poteri di root in tanti permessi distinti, così un programma può ottenere solo quello che gli serve — aprire una porta bassa, per esempio — senza essere root. Come leggerle, assegnarle ai file al posto del SUID e azzerarle nei servizi."
 slug: "capabilities-linux"
 date: 2026-04-28T09:00:00+02:00
-lastmod: 2026-04-28T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
 tags:
@@ -75,10 +75,12 @@ Nel [sandboxing systemd]({{< relref "post/systemd-hardening-servizi" >}}) abbiam
 `CapabilityBoundingSet=`. Qui si chiude il cerchio: si parte da zero e si concede solo lo stretto
 necessario.
 
-```text {hl_lines=[2,3]}
+```text {hl_lines=[3,5]}
 # nella unit del servizio
-CapabilityBoundingSet=CAP_NET_BIND_SERVICE   # il servizio può SOLO aprire porte basse
-AmbientCapabilities=CAP_NET_BIND_SERVICE     # e le riceve all'avvio, senza essere root
+# il servizio può SOLO aprire porte basse
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+# e le riceve all'avvio, senza essere root
+AmbientCapabilities=CAP_NET_BIND_SERVICE
 # tutto il resto dei poteri di root è precluso, anche se gira come root
 ```
 

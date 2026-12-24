@@ -3,7 +3,7 @@ title: "Multi-account e landing zone"
 description: "Mettere tutto in un unico account cloud è comodo finché non diventa ingestibile e pericoloso. Separare per account — produzione, sviluppo, log, sicurezza — crea confini forti di isolamento e di raggio d'esplosione. La landing zone è lo schema che struttura un'organizzazione cloud con guardrail centrali, account per scopo e policy invalicabili."
 slug: "multi-account-landing-zone"
 date: 2026-10-13T09:00:00+02:00
-lastmod: 2026-10-13T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Cloud
 tags:
@@ -33,7 +33,7 @@ ambienti, e quell'account diventa un unico grande spazio dove produzione e speri
 dove un errore o una compromissione in un angolo tocca potenzialmente tutto, e dove i permessi
 diventano un groviglio ingestibile. Separare per **account** (o progetti/subscription) crea i confini
 più forti che il cloud offra: un'identità o una misconfigurazione in un account **non** attraversa il
-confine verso un altro.
+confine verso un altro, a meno che qualcuno non apra apposta un accesso tra i due.
 
 ## L'account come unità di isolamento
 
@@ -70,6 +70,9 @@ Su AWS sono le **SCP (Service Control Policy)**, su GCP le **organization policy
 esplicito]({{< relref "post/iam-identita-e-accessi" >}}) a livello più alto: definiscono il *massimo*
 dei permessi possibili in un account, un tetto che nemmeno un admin locale può sfondare.
 
+Su AWS c'è un'eccezione importante: le SCP **non valgono per l'account di gestione** dell'organizzazione. Per questo lì
+non deve girare nulla, e gli accessi vanno ridotti al minimo.
+
 ## La landing zone
 
 Costruire tutto questo a mano, ripetutamente, è lento e incoerente. La **landing zone** è lo schema
@@ -89,9 +92,9 @@ tag è una <em>convenzione debole</em>. In un account unico, la separazione tra 
 esiste solo finché ogni singola policy IAM la rispetta scrupolosamente: un wildcard scritto male, un
 ruolo troppo largo, una risorsa senza il tag giusto, e il confine evapora — e devi fidarti che migliaia di
 permessi siano tutti corretti, per sempre. Con account separati, produzione e sviluppo non si toccano
-perché <em>non possono</em>: non c'è policy sbagliata che faccia attraversare il confine, l'isolamento è
-strutturale, non convenzionale. Questo semplifica il ragionamento di sicurezza enormemente: "cosa può
-toccare questa compromissione?" ha una risposta certa (questo account), non "dipende da come sono scritti
+di default: per attraversare il confine servono permessi concessi da <em>entrambe</em> le parti, quindi
+un wildcard scritto male da una parte sola non basta. L'isolamento è strutturale, non convenzionale. Questo semplifica il ragionamento di sicurezza enormemente: "cosa può
+toccare questa compromissione?" ha una risposta molto più corta (questo account e i pochi collegamenti espliciti), non "dipende da come sono scritti
 tutti i tag e tutte le policy". Sul lavoro replicato: è proprio ciò che la landing zone automatizza — non
 configuri ogni account a mano, lo generi già conforme da uno schema, e i guardrail centrali valgono per
 tutti in un colpo solo. Gestisci le regole <em>una volta</em> a livello d'organizzazione, non account per

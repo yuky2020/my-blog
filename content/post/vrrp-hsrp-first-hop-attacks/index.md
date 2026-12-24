@@ -34,7 +34,7 @@ links:
     website: https://www.rfc-editor.org/rfc/rfc5082
   - title: "keepalived — keepalived.conf(5)"
     description: Manuale ufficiale della configurazione di keepalived, l'implementazione VRRP più usata su Linux.
-    website: https://www.keepalived.org/manpage.html
+    website: https://keepalived.readthedocs.io/en/latest/
 ---
 
 ## Perché conta

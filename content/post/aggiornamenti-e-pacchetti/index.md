@@ -3,7 +3,7 @@ title: "Aggiornamenti e gestione pacchetti"
 description: "Le vulnerabilità note non corrette sono la causa più banale e più frequente di compromissione. Tenere il sistema aggiornato — idealmente in automatico per le patch di sicurezza — e fidarsi solo di repository firmati è manutenzione di sicurezza di base. unattended-upgrades, dnf-automatic, la verifica GPG dei pacchetti e perché le patch tempestive valgono più di molti controlli sofisticati."
 slug: "aggiornamenti-e-pacchetti"
 date: 2026-04-07T09:00:00+02:00
-lastmod: 2026-04-07T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - DevOps
@@ -56,14 +56,16 @@ Unattended-Upgrade::Automatic-Reboot-Time "03:30";
 
 **Fedora/RHEL** — `dnf-automatic`:
 
-```text {hl_lines=[2,3]}
+```text {hl_lines=[2,4]}
 # /etc/dnf/automatic.conf
 [commands]
-upgrade_type = security      # solo aggiornamenti di sicurezza
-apply_updates = yes          # applicali davvero (non solo scarica)
+# solo aggiornamenti di sicurezza
+upgrade_type = security
+# applicali davvero (non solo scarica)
+apply_updates = yes
 ```
 ```bash
-systemctl enable --now dnf-automatic.timer
+systemctl enable --now dnf-automatic.timer     # con DNF5 (Fedora recenti): dnf5-automatic.timer
 ```
 
 ## La fiducia nei repository: GPG
@@ -73,9 +75,12 @@ Un aggiornamento è sicuro solo se viene da una fonte fidata. I gestori di pacch
 protegge da un mirror compromesso o da un man-in-the-middle che prova a servirti pacchetti manomessi.
 
 ```bash
-apt-key list 2>/dev/null; ls /etc/apt/trusted.gpg.d/   # chiavi fidate (Debian/Ubuntu)
+ls /etc/apt/trusted.gpg.d/ /etc/apt/keyrings/ /usr/share/keyrings/   # chiavi (Debian/Ubuntu)
 rpm -q gpg-pubkey --qf '%{SUMMARY}\n'                  # chiavi fidate (RHEL/Fedora)
 ```
+
+Le vecchie guide usano `apt-key`: è stato rimosso dalle versioni recenti. Oggi la chiave di un repository esterno va in
+`/etc/apt/keyrings/` e si lega a quel solo repository con `signed-by=`, così non può firmare i pacchetti degli altri.
 
 La regola: **non aggiungere repository di terze parti senza la loro chiave GPG**, e diffida di
 istruzioni che disattivano la verifica delle firme (`[trusted=yes]`, `gpgcheck=0`) — stai dicendo al

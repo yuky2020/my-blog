@@ -16,6 +16,7 @@ keywords:
     - "tastiera"
 image: "cover.png"
 toc: true
+esegui: true
 links:
   - title: "How to Write a Spelling Corrector"
     description: "Il classico di Peter Norvig, in poche righe di Python."
@@ -47,7 +48,7 @@ Il secondo è la **frequenza**: tra due parole possibili, meglio quella che si u
 
 ## Lab
 
-Un vocabolario minuscolo, ricavato da poche frasi. Il numero accanto a ogni parola è il voto: più è basso, meglio è. Salvate come `correttore.py`:
+Un vocabolario minuscolo, ricavato da poche frasi. Il numero accanto a ogni parola è il voto: più è basso, meglio è. Premete **Esegui** qui sotto: gira nel vostro browser. Oppure salvate come `correttore.py`:
 
 ```python
 from collections import Counter
@@ -90,7 +91,7 @@ for prima, scritta in (("a", "cssa"), ("che", "cssa"), ("il", "pame"), ("il", "x
     print(f"{prima} {scritta:6} -> {voti[0][1]:6} ", voti)
 ```
 
-Eseguitelo con `python3 correttore.py`:
+Il risultato, uguale a quello di `python3 correttore.py`:
 
 ```text
 a cssa   -> casa    [(-0.8, 'casa'), (1.1, 'cosa')]

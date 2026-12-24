@@ -3,7 +3,7 @@ title: "Logging e journald"
 description: "I log raccontano cosa fa il sistema, ma solo se sono persistenti, protetti e, idealmente, spediti altrove: un attaccante che prende root cancella i log locali per nascondersi. journald, log persistenti, interrogazioni efficaci con journalctl e l'inoltro a un collettore remoto perché le prove sopravvivano a chi vuole cancellarle."
 slug: "logging-journald"
 date: 2026-05-26T09:00:00+02:00
-lastmod: 2026-05-26T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
 tags:
@@ -40,12 +40,15 @@ renderli **persistenti, protetti e fuori portata**.
 Per default alcuni sistemi tengono il journal solo in memoria (si perde al reboot). Si rende
 persistente scrivendolo su disco:
 
-```text {hl_lines=[2,4,5]}
+```text {hl_lines=[2,6,8]}
 # /etc/systemd/journald.conf
 [Journal]
-Storage=persistent          # scrive in /var/log/journal (sopravvive ai riavvii)
-SystemMaxUse=2G             # tetto allo spazio usato
-MaxRetentionSec=1month     # quanto conservare
+# scrive in /var/log/journal (sopravvive ai riavvii)
+Storage=persistent
+# tetto allo spazio usato
+SystemMaxUse=2G
+# quanto conservare
+MaxRetentionSec=1month
 ```
 ```bash
 mkdir -p /var/log/journal && systemctl restart systemd-journald
@@ -55,7 +58,7 @@ journalctl --disk-usage          # quanto occupa il journal
 ## journalctl: interrogare bene
 
 ```bash
-journalctl -u sshd -e                      # log del servizio sshd, dalla fine
+journalctl -u sshd -e                      # log di sshd, dalla fine (Debian/Ubuntu: -u ssh)
 journalctl -p err -b                        # solo errori, dal boot corrente
 journalctl --since "2026-05-26 00:00" --until "2026-05-26 12:00"
 journalctl _UID=1000                        # tutto ciò che riguarda un certo utente

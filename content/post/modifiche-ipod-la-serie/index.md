@@ -3,7 +3,7 @@ title: "Modifiche iPod: la serie"
 description: "Un iPod classico del 2007 oggi si trasforma in un lettore migliore di qualunque cosa esca di fabbrica: terabyte di musica su flash, batteria che dura giorni, firmware libero, audio pulito, Bluetooth. Questa serie in 11 capitoli ti porta dallo smontaggio alla mod più spinta, con i modelli giusti, gli attrezzi e le insidie che fanno fallire il primo tentativo."
 slug: "modifiche-ipod-la-serie"
 date: 2025-08-05T09:00:00+02:00
-lastmod: 2025-08-05T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 weight: 2
 categories:
     - Making
@@ -25,7 +25,7 @@ toc: true
 ## Perché moddare un iPod nel 2025
 
 Apple ha smesso di fare l'iPod. Ma proprio per questo è diventato l'oggetto perfetto da moddare:
-hardware robusto, documentato fino all'ultima vite, ricambi di terze parti per ogni pezzo, e una
+hardware robusto, molto documentato, ricambi di terze parti per ogni pezzo, e una
 community che ha risolto quasi ogni problema. Un **iPod Classic** o un **Video** di quindici anni fa,
 con qualche serata di lavoro, diventa un lettore che fa cose che nessun dispositivo moderno fa più:
 ti dà **l'intera libreria offline** senza abbonamenti, un'uscita audio che molti apprezzano più dello
@@ -38,9 +38,9 @@ riportarlo a vita migliore di quella di fabbrica.
 
 Nessuna mod di questa serie richiede saldatore (tranne una, segnalata). Gli attrezzi base:
 
-- **Plettri di apertura** in plastica/nylon (le spudger di metallo rovinano i bordi)
-- **Cacciavite Phillips #00** e, per alcuni modelli, un **Torx T6**
-- Un posto pulito, luce buona, e pazienza per le clip di plastica
+- **Plettri di apertura** in plastica/nylon (il metallo segna i bordi, ma sul Classic a volte serve una spatola sottile)
+- **Cacciavite Phillips #00**, per ghiera, frontale e schermo
+- Un posto pulito, luce buona, e pazienza per le clip di metallo
 
 Il resto (adattatori, batterie, scocche) lo compri in base alla mod. Ogni capitolo lo dice.
 

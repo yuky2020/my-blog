@@ -3,7 +3,7 @@ title: "Sandboxing dei servizi con systemd"
 description: "systemd può rinchiudere un servizio in una gabbia robusta con poche righe nella unit: filesystem in sola lettura, niente nuovi privilegi, home nascoste, capabilities azzerate, syscall filtrate. È la difesa in profondità più sottovalutata di Linux: se il servizio viene compromesso, l'attaccante trova un recinto, non il sistema. Le direttive che contano, con analyze-security."
 slug: "systemd-hardening-servizi"
 date: 2026-03-10T09:00:00+01:00
-lastmod: 2026-03-10T09:00:00+01:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - DevOps
@@ -50,19 +50,32 @@ systemd-analyze security nginx.service        # dettaglio: quali protezioni manc
 Si aggiungono nel blocco `[Service]`, idealmente via drop-in (`systemctl edit myapp.service`) così non
 tocchi la unit originale.
 
-```text {hl_lines=[3,4,5,8,11]}
+```text {hl_lines=[4,6,8,14,20]}
 # systemctl edit myapp.service  → crea override.conf
 [Service]
-NoNewPrivileges=true          # il processo e i figli NON possono acquisire nuovi privilegi (blocca SUID/escalation)
-ProtectSystem=strict          # tutto il filesystem in sola lettura...
-ReadWritePaths=/var/lib/myapp # ...tranne i percorsi che dichiari esplicitamente
-ProtectHome=true              # /home, /root, /run/user invisibili al servizio
-PrivateTmp=true               # /tmp privato e separato (niente attacchi via file temporanei condivisi)
-PrivateDevices=true           # niente accesso ai device fisici
-CapabilityBoundingSet=        # azzera tutte le capabilities (vedi cap. 16)
-RestrictAddressFamilies=AF_INET AF_INET6   # solo socket di rete IP, niente AF_NETLINK ecc.
-SystemCallFilter=@system-service   # consenti solo le syscall tipiche di un servizio (seccomp)
+# il processo e i figli NON possono acquisire nuovi privilegi (blocca SUID/escalation)
+NoNewPrivileges=true
+# tutto il filesystem in sola lettura...
+ProtectSystem=strict
+# ...tranne i percorsi che dichiari esplicitamente
+ReadWritePaths=/var/lib/myapp
+# /home, /root, /run/user invisibili al servizio
+ProtectHome=true
+# /tmp privato e separato (niente attacchi via file temporanei condivisi)
+PrivateTmp=true
+# niente accesso ai device fisici
+PrivateDevices=true
+# azzera tutte le capabilities (vedi cap. 16)
+CapabilityBoundingSet=
+# solo rete IP e socket locali (servono anche per i log), niente AF_NETLINK ecc.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+# consenti solo le syscall tipiche di un servizio (seccomp)
+SystemCallFilter=@system-service
 ```
+
+Un avvertimento che evita brutte sorprese: nelle unit i commenti vanno su una **riga propria**. Un `# commento` a fine
+riga diventa parte del valore, e systemd **ignora la direttiva** lasciando solo un avviso nel log. Il servizio parte,
+ma senza quella protezione. `systemd-analyze verify myapp.service` lo segnala.
 
 Ciascuna chiude una categoria di abusi: `NoNewPrivileges` spegne il trucco del SUID; `ProtectSystem=strict`
 rende impossibile scrivere binari di sistema; `PrivateTmp` isola i file temporanei; `SystemCallFilter`
@@ -89,8 +102,12 @@ CapabilityBoundingSet=
 SystemCallFilter=@system-service
 SystemCallArchitectures=native
 LockPersonality=true
-MemoryDenyWriteExecute=true   # niente memoria contemporaneamente scrivibile ed eseguibile (ostacola exploit)
+# niente memoria contemporaneamente scrivibile ed eseguibile (ostacola exploit)
+MemoryDenyWriteExecute=true
 ```
+
+`MemoryDenyWriteExecute` è incompatibile con i programmi che generano codice mentre girano, come Node.js e Java: lì va
+tolta.
 
 `DynamicUser=true` è un bonus: fa girare il servizio sotto un utente *effimero* creato al volo e distrutto
 allo stop — zero account da gestire, isolamento massimo (usalo solo con servizi che non hanno bisogno di

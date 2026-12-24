@@ -3,7 +3,7 @@ title: "Audio, DAC e line-out"
 description: "L'iPod ha un segreto che gli audiofili conoscono: l'uscita del dock (line-out) salta l'amplificatore interno e dà un segnale pulito a volume fisso, pronto per un ampli esterno. Qui entra il chip Wolfson, la differenza tra cuffia e line-out, e perché un iPod Video più un piccolo DAC/ampli batte molti lettori moderni."
 slug: "audio-e-dac-ipod"
 date: 2025-09-23T09:00:00+02:00
-lastmod: 2026-12-24T17:00:00+01:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Making
 tags:
@@ -26,8 +26,7 @@ links:
 
 ## L'iPod come sorgente seria
 
-C'è una ragione per cui gli iPod Video e i Classic sono rimasti oggetti di culto tra gli audiofili e
-non si sono svalutati: come **sorgente digitale**, sono ottimi. Il file sta lì, il chip lo converte in
+C'è una ragione per cui gli iPod Video e i Classic sono rimasti oggetti di culto tra gli audiofili: come **sorgente digitale**, sono ottimi. Il file sta lì, il chip lo converte in
 analogico, e c'è un modo per prendere quel segnale *prima* che l'iPod lo rovini amplificandolo per una
 cuffia. Quel modo è il **line-out**, ed è la chiave di questo capitolo.
 
@@ -63,13 +62,13 @@ sorgente eccellente da cui partire.
 ## Il software che migliora il suono: Rockbox
 
 Con [Rockbox]({{< relref "post/rockbox-firmware-alternativo" >}}) installato, hai strumenti audio che il
-firmware Apple non dà:
+firmware Apple non dà, o dà in forma più semplice:
 
 ```text {hl_lines=[1,2,3]}
 ReplayGain  → normalizza il volume tra brani diversi senza comprimere la dinamica
 EQ parametrico → correggi la risposta delle TUE cuffie, banda per banda
 Crossfeed   → riduce la "separazione innaturale" dei canali in cuffia
-Gapless     → nessun silenzio tra tracce legate (album dal vivo, concept)
+Formati     → FLAC e Opus senza riconvertire la libreria
 ```
 
 ReplayGain in particolare risolve il fastidio classico della libreria mista: brani masterizzati a volumi
@@ -80,7 +79,7 @@ diversi che ti costringono a correggere di continuo.
 Mettendo insieme i pezzi, la catena "audiofila da iPod" è:
 
 ```text
-File lossless (FLAC/ALAC)  →  iPod con Rockbox  →  line-out dal dock  →  ampli/DAC portatile  →  buone cuffie
+File lossless (FLAC/ALAC)  →  iPod con Rockbox  →  line-out dal dock  →  ampli per cuffie  →  buone cuffie
 ```
 
 Ogni anello conta, ma il salto più grande rispetto all'"iPod + cuffiette dal jack" è aggiungere il
@@ -90,6 +89,6 @@ bottiglia del suono in cuffia.
 ## Conclusione
 
 Il segreto audio dell'iPod è il line-out dal dock: un segnale pulito, a monte dell'ampli interno, pronto
-per un amplificatore serio — e con Rockbox ci aggiungi EQ, ReplayGain e gapless. Sistemato cosa l'iPod fa
+per un amplificatore serio — e con Rockbox ci aggiungi EQ, ReplayGain e FLAC. Sistemato cosa l'iPod fa
 *suonare*, le prossime mod guardano a come lo si *usa e si tiene in mano*: la [ghiera e i
 pulsanti]({{< relref "post/click-wheel-e-pulsanti" >}}), prossimo capitolo.

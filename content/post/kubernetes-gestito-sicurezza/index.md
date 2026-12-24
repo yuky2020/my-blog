@@ -3,7 +3,7 @@ title: "Sicurezza di Kubernetes gestito"
 description: "EKS, AKS e GKE tolgono il peso di gestire il control plane, ma la sicurezza del cluster resta per lo più tua: RBAC, identità dei pod verso il cloud, network policy, controllo delle immagini e admission control. Dove finisce la responsabilità del provider nel Kubernetes gestito e quali sono i controlli che contano davvero."
 slug: "kubernetes-gestito-sicurezza"
 date: 2026-09-29T09:00:00+02:00
-lastmod: 2026-09-29T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Cloud
 tags:
@@ -31,7 +31,8 @@ links:
 Kubernetes gestito (EKS, AKS, GKE) applica il [modello di responsabilità
 condivisa]({{< relref "post/modello-responsabilita-condivisa" >}}) a un nuovo livello: il provider
 gestisce e protegge il **control plane** (l'API server, etcd, gli aggiornamenti), togliendoti un peso
-enorme. Ma tutto ciò che gira *dentro* il cluster — i workload, i permessi, la rete tra i pod, le
+enorme. I **nodi** sono una via di mezzo: spesso l'immagine la prepara il provider, ma far partire l'aggiornamento tocca a
+te, salvo nelle modalità completamente automatiche. Ma tutto ciò che gira *dentro* il cluster — i workload, i permessi, la rete tra i pod, le
 immagini che esegui — resta responsabilità tua. E Kubernetes ha una superficie di configurazione vasta,
 dove i default sono spesso permissivi.
 
@@ -45,7 +46,7 @@ flowchart TD
         NP[Network policy:<br/>chi parla con chi]
         ADM[Admission control:<br/>cosa può essere schedulato]
     end
-    PROVIDER[Provider: control plane, nodi, patch] -.gestisce.-> CLUSTER
+    PROVIDER[Provider: control plane e sue patch] -.gestisce.-> CLUSTER
     style RBAC fill:#fde2e4,stroke:#e63946
 ```
 
@@ -53,11 +54,13 @@ flowchart TD
   il [privilegio minimo]({{< relref "post/principio-minimo-privilegio" >}}): niente `cluster-admin`
   distribuito a pioggia, service account dedicati per namespace, nessun accesso di default.
 - **Identità dei pod verso il cloud**: un pod che deve leggere uno storage non usa una chiave statica,
-  ma federa la sua service account Kubernetes con un ruolo IAM (IRSA su EKS, Workload Identity su GKE) —
+  ma federa la sua service account Kubernetes con un ruolo IAM (IRSA o Pod Identity su EKS, Workload Identity su GKE e AKS) —
   le [identità di workload]({{< relref "post/identita-dei-workload" >}}) applicate ai container.
 - **Network policy**: di default, in Kubernetes **tutti i pod si parlano**. Le network policy
   introducono la [microsegmentazione]({{< relref "post/segmentazione-zero-trust-cloud" >}}): un
   namespace isolato, un pod che accetta traffico solo da chi deve.
+  Verifica che il plugin di rete le applichi davvero: se non le supporta, il cluster accetta le regole **senza errori e le
+  ignora**.
 
 ## Immagini e admission control
 
@@ -70,6 +73,9 @@ I container eseguono immagini: se l'immagine è vulnerabile o manomessa, lo è i
       - no container privilegiati, no root, no hostPath
       - risorse e security context obbligatori
 ```
+
+Per cominciare non serve installare nulla: Kubernetes include **Pod Security Admission**, che con un'etichetta sul
+namespace blocca pod privilegiati, root e hostPath. Gli altri strumenti servono per le regole tue.
 
 L'**admission control** (con OPA/Gatekeeper o Kyverno) è la [policy as
 code]({{< relref "post/iac-sicuro-policy-as-code" >}}) applicata a Kubernetes: valuta ogni oggetto

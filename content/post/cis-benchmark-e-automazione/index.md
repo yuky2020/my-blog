@@ -3,7 +3,7 @@ title: "CIS Benchmark e automazione"
 description: "Fare hardening una volta a mano non scala e non dura: i sistemi cambiano, se ne aggiungono di nuovi, la configurazione deriva. I CIS Benchmark danno una lista di controlli condivisa e verificabile, e strumenti come Lynis e Ansible la trasformano in qualcosa di misurabile e ripetibile. Come passare dall'hardening artigianale a quello sistematico. La chiusura della serie."
 slug: "cis-benchmark-e-automazione"
 date: 2026-06-23T09:00:00+02:00
-lastmod: 2026-06-23T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - DevOps
@@ -70,11 +70,11 @@ controproducente), ma una curva che sale e un report che non contiene sorprese.
 ## Applicare in modo ripetibile: Ansible
 
 L'automazione trasforma l'hardening da "cosa fatta a mano" a **codice** applicabile a N macchine in modo
-identico e ri-applicabile (correggendo la deriva). Esistono ruoli Ansible pronti che implementano i CIS
-Benchmark.
+identico e ri-applicabile (correggendo la deriva). Esistono ruoli Ansible pronti: alcuni seguono i CIS Benchmark punto
+per punto, altri, come la collezione **DevSec** dell'esempio, una propria baseline che copre in gran parte gli stessi temi.
 
 ```yaml
-# esempio: usare un ruolo di hardening CIS in un playbook
+# esempio: la baseline DevSec  (prima: ansible-galaxy collection install devsec.hardening)
 - hosts: servers
   become: true
   roles:

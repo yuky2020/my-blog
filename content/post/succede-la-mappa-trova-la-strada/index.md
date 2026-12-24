@@ -17,6 +17,7 @@ keywords:
     - "percorso più breve"
 image: "cover.png"
 toc: true
+esegui: true
 links:
   - title: "Introduction to A*"
     description: "La guida illustrata di Amit Patel, con esempi da toccare."
@@ -48,7 +49,7 @@ flowchart LR
 
 ## Lab
 
-Una città a caso, con i muri `#`. I punti sono gli incroci guardati, le `o` la strada trovata. Salvate come `strada.py`:
+Una città a caso, con i muri `#`. I punti sono gli incroci guardati, le `o` la strada trovata. Premete **Esegui** qui sotto: gira nel vostro browser. Oppure salvate come `strada.py`:
 
 ```python
 import heapq
@@ -97,7 +98,7 @@ for nome, stima in (("Dijkstra", lambda p: 0),
     disegna(via, visti)
 ```
 
-Eseguitelo con `python3 strada.py`:
+Il risultato, uguale a quello di `python3 strada.py`:
 
 ```text
 Dijkstra: strada di 40 passi, 967 incroci guardati

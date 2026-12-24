@@ -3,7 +3,7 @@ title: "Processi, risorse e cgroups"
 description: "Un processo impazzito o malevolo che divora CPU, memoria o process table può mettere in ginocchio un sistema: è un denial of service dall'interno. Leggere i processi via ps e /proc, imporre limiti con cgroups e le direttive systemd, difendersi dalle fork bomb. Come tenere sotto controllo chi consuma cosa."
 slug: "processi-e-risorse-cgroups"
 date: 2026-03-17T09:00:00+01:00
-lastmod: 2026-03-17T09:00:00+01:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - DevOps
@@ -55,13 +55,17 @@ I **control group** (v2 sui sistemi moderni) permettono al kernel di imporre tet
 I/O e numero di processi per un gruppo. systemd li usa dietro le quinte e li espone come direttive: è
 il modo più semplice di applicarli a un servizio.
 
-```text {hl_lines=[3,4,5,6]}
+```text {hl_lines=[4,6,8,10]}
 # systemctl edit myapp.service
 [Service]
-MemoryMax=512M            # oltre, il processo viene killato (OOM) prima di affamare il sistema
-MemoryHigh=400M           # soglia "morbida": il kernel rallenta il processo
-CPUQuota=50%              # al massimo mezza CPU
-TasksMax=100              # al massimo 100 processi/thread → tappo alle fork bomb
+# oltre, il processo viene killato (OOM) prima di affamare il sistema
+MemoryMax=512M
+# soglia "morbida": il kernel rallenta il processo
+MemoryHigh=400M
+# al massimo mezza CPU
+CPUQuota=50%
+# al massimo 100 processi/thread → tappo alle fork bomb
+TasksMax=100
 ```
 
 `TasksMax` è la difesa diretta contro le fork bomb: un servizio che tenta di creare migliaia di processi
@@ -70,7 +74,7 @@ sbatte contro il tetto invece di saturare la process table di tutto il sistema.
 ## Verificare i limiti in azione
 
 ```bash
-systemctl show myapp.service -p MemoryMax -p TasksMax -p CPUQuota
+systemctl show myapp.service -p MemoryMax -p TasksMax -p CPUQuotaPerSecUSec
 systemd-cgtop                      # vista live del consumo PER cgroup/servizio
 cat /sys/fs/cgroup/system.slice/myapp.service/memory.current   # memoria usata ora
 ```

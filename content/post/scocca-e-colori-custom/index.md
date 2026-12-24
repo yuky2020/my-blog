@@ -3,7 +3,7 @@ title: "Scocca nuova e colori custom"
 description: "Il retro in acciaio dell'iPod si graffia solo a guardarlo, e dopo vent'anni è una mappa di segni. Sostituire il guscio posteriore — e il frontale — gli ridà un aspetto nuovo di zecca, in colori che Apple non ha mai fatto: rosso, verde, trasparente. La mod più visibile della serie, e il momento giusto per rimontare tutto."
 slug: "scocca-e-colori-custom"
 date: 2025-10-07T09:00:00+02:00
-lastmod: 2025-10-07T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Making
 tags:
@@ -55,14 +55,15 @@ ritrovarsi con un guscio che non chiude.
 
 ## Il trasferimento, pezzo per pezzo
 
-La scocca nuova arriva vuota: ci trasferisci tutti i componenti dalla vecchia. È, di fatto, il
+Attenzione a un dettaglio: **jack cuffie, interruttore hold e batteria** stanno sul retro. Controlla se la scocca
+nuova li ha già montati, altrimenti vanno spostati dalla vecchia. Tutto il resto vive sul telaio di metallo
+attaccato al frontale, e lì resta. È, di fatto, il
 rimontaggio finale di tutte le mod della serie:
 
 ```text
-1. A iPod aperto, sposta nella scocca nuova: logic board, poi flash/adattatore nella sua gomma,
-   poi la batteria.
-2. Trasferisci il frontale (o montane uno nuovo) con il suo click wheel.
-3. Ricollega tutti i connettori: batteria, disco, click wheel.
+1. Sposta sul retro nuovo jack, hold e batteria, se non ci sono già.
+2. Se cambi anche il frontale: sei viti a croce, tre per lato, e il telaio passa intero su quello nuovo.
+3. Ricollega i flat: disco, jack e, per ultimo, batteria.
 4. Verifica l'accensione PRIMA di chiudere definitivamente.
 5. Chiudi con la tecnica del teardown, partendo dagli angoli.
 ```

@@ -3,7 +3,7 @@ title: "Integrità dei file con AIDE"
 description: "Una delle mosse classiche di un attaccante è sostituire un binario di sistema o aggiungere una backdoor: modifiche silenziose che nessun log applicativo racconta. AIDE crea una fotografia crittografica dei file critici e segnala ogni scostamento. Come costruire la baseline, controllare, e perché il database di riferimento va tenuto al sicuro."
 slug: "integrita-file-aide"
 date: 2026-06-02T09:00:00+02:00
-lastmod: 2026-06-02T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
 tags:
@@ -21,9 +21,6 @@ links:
   - title: "AIDE — Advanced Intrusion Detection Environment"
     description: "Documentazione del tool di controllo dell'integrità dei file."
     website: https://aide.github.io/
-  - title: "man 1 aide"
-    description: "Uso del comando aide per inizializzare e verificare il database."
-    website: https://man7.org/linux/man-pages/man1/aide.1.html
 ---
 
 ## Perché conta
@@ -61,7 +58,7 @@ aideinit                  # Debian/Ubuntu     (aide --init su altre distro)
 mv /var/lib/aide/aide.db.new /var/lib/aide/aide.db
 
 # 3. controllo periodico: confronta lo stato attuale con la baseline
-aide --check
+aide --check              # su Debian/Ubuntu: aide --config /etc/aide/aide.conf --check
 # AIDE found differences between database and filesystem!!
 # changed: /usr/bin/ssh    ← un binario di sistema modificato = allarme rosso
 ```
@@ -88,8 +85,9 @@ Proteggere il database AIDE:
 
 Un controllo AIDE schedulato (timer systemd o cron) invia un report periodico. La sfida è distinguere i
 cambiamenti **legittimi** (un aggiornamento di pacchetti cambia molti binari — tutto normale) da quelli
-**sospetti**. Per questo il controllo va fatto *dopo* gli aggiornamenti pianificati, aggiornando la
-baseline, così che fuori da quelle finestre ogni cambiamento sia davvero anomalo.
+**sospetti**. L'ordine è importante: prima un **controllo**, poi l'aggiornamento dei
+pacchetti, poi la nuova baseline. Se rigeneri la baseline senza aver controllato prima, ci metti dentro anche una
+eventuale backdoor, e da quel momento AIDE la considera normale.
 
 ## Conclusione
 

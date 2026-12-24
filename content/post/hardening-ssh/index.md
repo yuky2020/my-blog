@@ -3,7 +3,7 @@ title: "Hardening di SSH"
 description: "SSH è la porta principale di ogni server e il bersaglio costante dei bruteforce automatici. Passare all'autenticazione a chiave, disabilitare login root e password, restringere chi può entrare e irrobustire gli algoritmi trasforma la porta più attaccata nella più solida. La configurazione sshd_config completa, spiegata riga per riga."
 slug: "hardening-ssh"
 date: 2026-02-17T09:00:00+01:00
-lastmod: 2026-02-17T09:00:00+01:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
 tags:
@@ -48,22 +48,33 @@ ssh matteo@server    # verifica che la chiave funzioni PRIMA di togliere le pass
 
 ## sshd_config, riga per riga
 
-Metti le direttive in un drop-in dedicato (`/etc/ssh/sshd_config.d/hardening.conf`) così
+Metti le direttive in un drop-in dedicato (`/etc/ssh/sshd_config.d/10-hardening.conf`) così
 aggiornamenti e pacchetti non le sovrascrivono:
 
-```text {hl_lines=[2,3,4,7]}
+```text {hl_lines=[3,5,7,11]}
 # /etc/ssh/sshd_config.d/10-hardening.conf
-PermitRootLogin no               # root non entra mai direttamente: si usa sudo
-PasswordAuthentication no        # niente password: solo chiavi
-KbdInteractiveAuthentication no  # chiude anche la via "interattiva" alle password
+# root non entra mai direttamente: si usa sudo
+PermitRootLogin no
+# niente password: solo chiavi
+PasswordAuthentication no
+# chiude anche la via "interattiva" alle password
+KbdInteractiveAuthentication no
 PubkeyAuthentication yes
 AuthenticationMethods publickey
-AllowUsers matteo deploy         # SOLO questi utenti possono fare SSH (whitelist)
-MaxAuthTries 3                   # pochi tentativi per connessione
-LoginGraceTime 20                # 20s per autenticarsi, poi chiude
-X11Forwarding no                 # disattiva ciò che non usi
+# SOLO questi utenti possono fare SSH (whitelist)
+AllowUsers matteo deploy
+# pochi tentativi per connessione
+MaxAuthTries 3
+# 20s per autenticarsi, poi chiude
+LoginGraceTime 20
+# disattiva ciò che non usi
+X11Forwarding no
 AllowAgentForwarding no
 ```
+
+Il numero nel nome non è decorativo: per ogni direttiva sshd tiene il **primo** valore che incontra, leggendo i file in
+ordine alfabetico. Su molte macchine cloud esiste già un `50-cloud-init.conf` che riaccende le password: con `10-` vince
+il tuo.
 
 `PermitRootLogin no` e `PasswordAuthentication no` da soli azzerano la quasi totalità dei bruteforce.
 `AllowUsers` è potente: anche se un account di servizio avesse una password debole, non è nella lista,
@@ -75,10 +86,15 @@ Limita cifrari e scambio di chiavi a quelli robusti (evita algoritmi legacy):
 
 ```text
 # stesso file drop-in
-KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org
+KexAlgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org
 Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com
 MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com
 ```
+
+Il primo scambio di chiavi è **ibrido post-quantum**: protegge anche da chi registra il traffico oggi per decifrarlo tra
+anni. Se la tua versione è OpenSSH 9.9 o successiva, metti davanti `mlkem768x25519-sha256`. Un nome sconosciuto blocca
+l'avvio, quindi controlla prima con `ssh -Q kex`. Con una versione recente la scelta migliore è spesso non scrivere
+nulla: i default sono già buoni.
 
 ## Applicare in sicurezza
 
@@ -87,7 +103,8 @@ per provare.
 
 ```bash
 sshd -t                      # valida la sintassi: se stampa errori, NON riavviare
-systemctl reload sshd        # applica senza buttare giù le connessioni attive
+sshd -T | grep -iE 'permitroot|passwordauth|allowusers'   # i valori DAVVERO in uso
+systemctl reload sshd        # applica senza chiudere le connessioni (su Debian/Ubuntu: ssh)
 # poi, da un ALTRO terminale: ssh matteo@server  → se funziona, sei a posto
 ```
 

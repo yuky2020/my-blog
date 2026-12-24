@@ -3,7 +3,7 @@ title: "sudo e l'escalation controllata"
 description: "Dare a una persona i poteri di root senza consegnarle la password di root: è il compito di sudo, che concede privilegi in modo granulare e tracciato. Ma un sudoers scritto male regala root invece di prestarlo. Come configurarlo col privilegio minimo, evitare le trappole (NOPASSWD, wildcard, ALL) e leggere cosa può fare un utente."
 slug: "sudo-ed-escalation"
 date: 2026-02-10T09:00:00+01:00
-lastmod: 2026-02-10T09:00:00+01:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
 tags:
@@ -51,19 +51,23 @@ Una regola ha la forma: `CHI  SU-QUALI-HOST = (COME-QUALE-UTENTE)  QUALI-COMANDI
 matteo  ALL=(ALL:ALL) ALL
 
 # privilegio minimo: solo i comandi che servono davvero
-deploy  ALL=(root) /usr/bin/systemctl restart myapp, /usr/bin/journalctl -u myapp *
-backup  ALL=(root) /usr/bin/rsync
+deploy  ALL=(root) /usr/bin/systemctl restart myapp, /usr/bin/journalctl --no-pager -u myapp
+backup  ALL=(root) /usr/local/sbin/backup-app ""
 ```
 
 La seconda forma è l'obiettivo: `deploy` può riavviare *il suo* servizio e leggerne i log, nient'altro.
 Non può aprire una shell di root.
+
+I dettagli contano. Senza `--no-pager`, `journalctl` apre `less`, e da lì si può lanciare una shell. Con un `*` finale
+l'utente aggiunge le opzioni che vuole. E un `rsync` senza vincoli esegue comandi arbitrari: per questo `backup` può
+lanciare solo uno script, di proprietà di root e non modificabile da altri. Le virgolette vuote vietano gli argomenti.
 
 ## Le trappole che regalano root
 
 ```text {hl_lines=[1,3,5]}
 NOPASSWD: ALL        → chi ottiene la sessione dell'utente ha root senza nemmeno una password
 comandi con wildcard → /usr/bin/vi *  permette :!sh  → shell di root (vedi GTFOBins)
-editor/pager/interpreti → less, vi, man, python: quasi tutti possono lanciare una shell
+editor/pager/interpreti → less, vi, man, python, rsync: quasi tutti possono lanciare una shell
 ALL con (ALL:ALL)    → può diventare QUALUNQUE utente, non solo root
 ```
 

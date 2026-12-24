@@ -16,6 +16,7 @@ keywords:
     - "autocorrelazione"
 image: "cover.png"
 toc: true
+esegui: true
 links:
   - title: "Autocorrelation"
     description: "Che cosa vuol dire confrontare un segnale con sé stesso."
@@ -44,7 +45,7 @@ Per misurarlo si prende un pezzo di segnale, lo si sposta di mezzo secondo e lo 
 
 ## Lab
 
-Tre situazioni simulate: duecento passi veri, poi 105 secondi in autobus, poi il telefono sul tavolo. Salvate come `passi.py`:
+Tre situazioni simulate: duecento passi veri, poi 105 secondi in autobus, poi il telefono sul tavolo. Premete **Esegui** qui sotto: gira nel vostro browser. Oppure salvate come `passi.py`:
 
 ```python
 import math
@@ -97,7 +98,7 @@ for nome, s in prove:
     print(f"{nome:18}{soglia(s):8}{ritmo(s):8}")
 ```
 
-Eseguitelo con `python3 passi.py`:
+Il risultato, uguale a quello di `python3 passi.py`:
 
 ```text
                     soglia   ritmo

@@ -3,7 +3,7 @@ title: "Click wheel e pulsanti"
 description: "La ghiera è l'anima dell'iPod — e dopo vent'anni spesso 'scrolla' male o fa doppio click. È un ricambio da pochi euro, sostituibile senza saldare, e cambiarla fa tornare l'iPod reattivo come nuovo. Come funziona il click wheel capacitivo, perché smette di rispondere bene, e lo scambio passo per passo."
 slug: "click-wheel-e-pulsanti"
 date: 2025-09-30T09:00:00+02:00
-lastmod: 2025-09-30T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Making
 tags:
@@ -17,6 +17,10 @@ keywords:
     - sostituire click wheel
 image: "cover.png"
 toc: true
+links:
+  - title: "iFixit — Tasto e ghiera dell'iPod Classic"
+    description: "Come si separa il frontale dal telaio, con le foto delle sei viti."
+    website: https://www.ifixit.com/Guide/iPod+Classic+Click+Wheel+Button+Replacement/568
 ---
 
 ## L'anima dell'iPod
@@ -56,25 +60,25 @@ Se dopo la pulizia lo scrolling è ancora irregolare o i tasti fanno doppio clic
 
 ## Lo scambio
 
-Il click wheel è un pezzo del **frontale**: arriva come assieme (ghiera + cavo flat) già pronto, da
-pochi euro. Con l'iPod aperto (vedi il [teardown]({{< relref "post/aprire-ipod-teardown" >}})):
+Il ricambio arriva come assieme (ghiera + cavo flat) già pronto, da pochi euro. Sul Classic la ghiera non è
+attaccata al frontale: resta sul **telaio di metallo**, insieme a schermo e logic board. Il lavoro è arrivarci. Con l'iPod aperto (vedi il [teardown]({{< relref "post/aprire-ipod-teardown" >}})):
 
 ```text
-1. Scollega il cavo flat del click wheel dalla logic board (linguetta nera, sfila piano).
-2. Il click wheel è incollato al frontale con biadesivo: scaldalo leggermente (phon tiepido)
-   e stacca la ghiera facendo leva PIATTA dal bordo.
-3. Rimuovi i residui di adesivo dal frontale.
-4. Applica il nuovo (porta già il suo biadesivo), premi uniforme, ricollega il flat.
+1. Togli il retro e il disco, scollegando i loro flat.
+2. Svita le SEI viti a croce che tengono il frontale al telaio: tre per lato.
+3. Separa il frontale lungo i bordi: c'è un leggero adesivo. Il tasto centrale è sciolto, non perderlo.
+4. Scollega il flat della ghiera (alza la linguetta, sfila piano) e sostituiscila.
+5. Rimetti il tasto centrale nel frontale, richiudi, riavvita.
 ```
 
-Nessuna saldatura: tutto a connettore e adesivo. L'unico punto delicato è staccare la vecchia ghiera
-senza piegare il frontale — scaldare l'adesivo è la chiave.
+Nessuna saldatura: viti, connettori e poco adesivo. Prima di richiudere tutto, accendi e prova scorrimento e
+tasti.
 
 ## Il bottone centrale
 
 Il **tasto centrale** è spesso quello che cede per primo (è il più usato). Alcuni ricambi lo includono
-nell'assieme ghiera; altri lo hanno separato. Se solo il centrale fa i capricci e il resto va, cerca un
-ricambio che comprenda la membrana centrale — eviti di buttare una ghiera ancora buona.
+nell'assieme ghiera; altri lo hanno separato. Se solo il centrale fa i capricci e il resto va, prova
+prima il solo bottone di plastica, che sul Classic è un pezzo separato e costa pochissimo.
 
 ## Conclusione
 

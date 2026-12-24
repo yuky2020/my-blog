@@ -3,7 +3,7 @@ title: "Storage massiccio: SD, SSD e capienze folli"
 description: "Con l'adattatore iFlash Quad e quattro microSD puoi mettere oltre un terabyte in un iPod del 2007 — l'intera discografia che ascolterai nella vita, offline, senza abbonamenti. Ma c'è un tetto reale: il limite del firmware, la lentezza del database con decine di migliaia di brani, e perché a volte 'meno è meglio'."
 slug: "capacita-e-storage-massiccio"
 date: 2025-09-09T09:00:00+02:00
-lastmod: 2026-12-24T17:00:00+01:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Making
 tags:
@@ -41,7 +41,7 @@ un solo disco grande.
 4 × microSD da 256 GB = 1 TB (il punto di equilibrio prezzo/capacità più comune)
 ```
 
-Un iPod Classic con 1-2 TB contiene, in pratica, **ogni album che possiedi**, in formato lossless, con
+Un Classic di 7ª generazione, o un Video, con 1-2 TB contiene, in pratica, **ogni album che possiedi**, in formato lossless, con
 spazio di avanzo. È la versione estrema del sogno iPod: tutta la musica, offline, niente streaming.
 
 ## Il tetto del firmware: 128 GB per i conti di Apple
@@ -53,10 +53,13 @@ Prima di comprare le schede, controlla quale modello hai.
 Anche dove lo spazio si vede tutto, con decine di migliaia di brani emergono altri attriti:
 
 ```text {hl_lines=[1,3]}
-1. Firmware Apple: diventa lento a costruire/aggiornare il database con >20-30 mila brani.
+1. Firmware Apple: ha un tetto di brani. Circa 20.000 sui Video da 30 GB, 50.000 sugli altri.
 2. Sync via iTunes: lentissima e fragile su librerie enormi.
 3. Rockbox: gestisce capacità grandi meglio, ma anche lui rallenta a scansionare 100k file.
 ```
+
+Il tetto dipende dalla memoria RAM dell'iPod e da quanti dati accompagnano ogni brano, quindi è indicativo: i
+numeri sono nella [tabella di iFlash](https://www.iflash.xyz/store/iflash-compatibility/).
 
 Il collo di bottiglia non è lo spazio — è il **database dei brani**. Ogni volta che aggiungi musica,
 l'iPod (o Rockbox) deve indicizzare i metadati di ogni file. Con 100.000 brani, questa scansione dura
@@ -68,8 +71,9 @@ minuti a ogni modifica. Non è rotto: è semplicemente tanta roba da indicizzare
 Prima di comprare 2 TB, fai il conto onesto:
 
 ```text
-1 TB in ALAC/FLAC (lossless) ≈ ~1.500-2.000 album
-1 TB in AAC 256 kbps        ≈ ~15.000-20.000 album
+Album da 45 minuti:
+1 TB in ALAC/FLAC (lossless, ~900 kbps) ≈ 3.300 album
+1 TB in AAC 256 kbps                    ≈ 11.500 album
 ```
 
 Pochissime persone hanno una libreria che riempie davvero 1 TB di *musica propria* (non scaricata a

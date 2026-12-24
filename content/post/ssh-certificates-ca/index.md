@@ -24,7 +24,7 @@ math: false
 links:
   - title: "OpenSSH — formato dei certificati (PROTOCOL.certkeys)"
     description: La specifica ufficiale del formato dei certificati SSH, firma e campi critici/estensioni.
-    website: https://cvsweb.openbsd.org/cgi-bin/cvsweb/~checkout~/src/usr.bin/ssh/PROTOCOL.certkeys
+    website: https://man.openbsd.org/ssh-keygen#CERTIFICATES
   - title: "OpenSSH — manuale di ssh-keygen"
     description: Opzioni di firma dei certificati (-s, -I, -n, -V, -z) nel comando che genera le chiavi SSH.
     website: https://man.openbsd.org/ssh-keygen
