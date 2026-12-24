@@ -3,7 +3,7 @@ title: "Che cos'è DevSecOps (e cosa non è)"
 description: "DevSecOps non è un prodotto da comprare né un tool da installare: è spostare la sicurezza a sinistra, renderla responsabilità condivisa e automatizzarla nel flusso di lavoro. Perché 'bolt-on' security fallisce e cosa significa davvero shift-left."
 slug: "cos-e-devsecops"
 date: 2026-03-17T09:00:00+02:00
-lastmod: 2026-03-17T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - DevOps
@@ -43,13 +43,14 @@ scopre:
 
 ```text {hl_lines=[2,5]}
 Fase in cui si trova il difetto      Costo relativo di correzione
-  Design / requisiti                  1×   ← qui vuoi i controlli
-  Implementazione                     ~5×
-  Test / QA                           ~10×
-  Produzione                          ~30× e oltre  ← qui li trovi se non fai nulla
+  Design / requisiti                  minimo    ← qui vuoi i controlli
+  Implementazione                     basso
+  Test / QA                           medio
+  Produzione                          massimo   ← qui li trovi se non fai nulla
 ```
 
-Le cifre esatte variano da studio a studio, ma la direzione è costante: **prima trovi, meno paghi**.
+In giro trovi moltiplicatori precisi, come "30 volte" o "100 volte": prendili con cautela, perché le fonti originali sono
+vecchie e poco verificabili. La direzione però è ragionevole: **prima trovi, meno paghi**.
 Questo è il senso economico dello *shift left*, spostare i controlli verso sinistra nella timeline.
 
 ## I tre pilastri

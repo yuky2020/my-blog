@@ -3,7 +3,7 @@ title: "Hardening di Kubernetes"
 description: "Un cluster Kubernetes di default è comodo, non sicuro. RBAC a privilegio minimo, security context dei pod, network policy di default-deny, Pod Security Standards: i controlli che trasformano un cluster permissivo in uno difendibile, senza romperne il funzionamento."
 slug: "kubernetes-hardening"
 date: 2026-07-07T09:00:00+02:00
-lastmod: 2026-07-07T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - DevOps
@@ -58,7 +58,8 @@ RoleBinding sono poteri che equivalgono quasi al controllo del cluster.
 
 ### 2. Security context del pod
 
-Come abbiamo indurito l'immagine, induriamo l'esecuzione:
+Come abbiamo indurito l'immagine, induriamo l'esecuzione. Il blocco va su **ogni container**, non sul pod: le ultime tre
+voci a livello di pod non esistono.
 
 ```yaml {hl_lines=[3,4,5,6]}
 securityContext:
@@ -66,16 +67,19 @@ securityContext:
   readOnlyRootFilesystem: true  # niente scrittura sul filesystem del container
   allowPrivilegeEscalation: false
   capabilities: { drop: ["ALL"] }  # togli tutte le capability Linux, riaggiungi solo il minimo
+  seccompProfile: { type: RuntimeDefault }   # filtra le syscall; richiesto dal profilo Restricted
 ```
 
-Queste quattro righe eliminano le vie più comuni di escape e di movimento. Un container che non può
+Queste righe chiudono molte delle vie più comuni di escape e di movimento. Un container che non può
 diventare root, non può scrivere su disco e non ha capability è molto meno utile a un attaccante.
 
 ### 3. Network policy di default-deny
 
 Di default, in Kubernetes *ogni pod parla con ogni pod*. È l'opposto dello Zero Trust. Una
 [microsegmentazione]({{< relref "post/microsegmentazione-nello-zero-trust" >}}) con network policy di
-**default-deny** chiude tutto il traffico est-ovest e riapre solo i flussi necessari. Così un pod
+**default-deny** chiude tutto il traffico est-ovest e riapre solo i flussi necessari. Due avvertenze: se blocchi
+anche l'uscita, riapri subito il **DNS**, o non funziona più nulla; e controlla che il plugin di rete applichi davvero le
+policy, perché alcuni le accettano e le ignorano. Così un pod
 compromesso non può raggiungere liberamente il resto del cluster.
 
 ### 4. Pod Security Standards

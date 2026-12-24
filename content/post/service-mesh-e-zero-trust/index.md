@@ -3,7 +3,7 @@ title: "Service mesh e Zero Trust"
 description: "Chiedere a ogni servizio di gestire mTLS, policy e telemetria nel proprio codice non scala. Il service mesh sposta tutto in un sidecar: identità, cifratura e autorizzazione diventano infrastruttura trasparente. Come realizza lo Zero Trust tra servizi."
 slug: "service-mesh-e-zero-trust"
 date: 2026-08-11T09:00:00+02:00
-lastmod: 2026-08-11T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -80,19 +80,25 @@ metadata: { name: pagamenti-allow-ordini }
 spec:
   selector: { matchLabels: { app: pagamenti } }
   rules:
-    - from: [{ source: { principals: ["spiffe://azienda/ns/ordini/sa/ordini"] } }]
+    - from: [{ source: { principals: ["cluster.local/ns/ordini/sa/ordini"] } }]
       to:   [{ operation: { methods: ["POST"], paths: ["/charge"] } }]
 ```
 
 Le righe evidenziate sono una policy Zero Trust completa tra servizi: **chi** (identità SPIFFE di
 *ordini*), **cosa** (POST su `/charge`), tutto il resto negato.
 
+Due trappole. Istio vuole l'identità **senza** il prefisso `spiffe://`: se lo scrivete, la regola non corrisponde a
+nessuno e blocca anche *ordini*. `cluster.local` è il trust domain predefinito. Inoltre l'mTLS di Istio parte in modalità
+**permissiva**, che accetta anche il traffico in chiaro: per renderlo obbligatorio serve una `PeerAuthentication` con
+`mode: STRICT`.
+
 ## Il prezzo: complessità
 
 Il service mesh non è gratis. Aggiunge un proxy per ogni pod (risorse, latenza), un control plane da
 gestire, e una curva di apprendimento ripida. Per poche manciate di servizi può essere più peso che
 beneficio. Le alternative emergenti basate su [eBPF]({{< relref "post/ebpf-network-security" >}})
-(es. Cilium) spostano parte del lavoro nel kernel, riducendo l'overhead dei sidecar. La scelta
+(es. Cilium) spostano parte del lavoro nel kernel, e la modalità *ambient* di Istio sostituisce i sidecar con un proxy
+condiviso per nodo. La scelta
 dipende dalla scala: il mesh conviene quando i servizi sono tanti e la gestione manuale di mTLS e
 policy è già un problema.
 

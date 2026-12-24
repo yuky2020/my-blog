@@ -3,7 +3,7 @@ title: "Zero Trust nel cloud"
 description: "Nel cloud non c'è perimetro da difendere: solo identità, API e configurazioni. Lo Zero Trust diventa gestione rigorosa di identità (umane e di workload), permessi minimi e postura delle risorse. IAM, ruoli, CSPM e i rischi del cloud."
 slug: "zero-trust-nel-cloud"
 date: 2026-09-08T09:00:00+02:00
-lastmod: 2026-09-08T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -100,7 +100,8 @@ Con l'ambiente free-tier di un provider cloud (o LocalStack per AWS in locale):
 1. Create un ruolo con permessi minimi per un compito specifico (es. leggere un solo bucket).
 2. Fate assumere il ruolo a un workload e verificate che riceva credenziali **temporanee**, non una
    chiave statica.
-3. Provate un'azione fuori dai permessi del ruolo: deve essere negata.
+3. Provate un'azione fuori dai permessi del ruolo: deve essere negata. (Con LocalStack verificate prima che la vostra
+   edizione applichi davvero le policy IAM: quella gratuita di solito accetta tutto.)
 4. Eseguite uno strumento CSPM open source (es. Prowler, ScoutSuite) e leggete i rilievi sulle
    configurazioni.
 

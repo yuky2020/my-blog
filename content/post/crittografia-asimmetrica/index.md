@@ -3,7 +3,7 @@ title: "Crittografia asimmetrica: RSA ed ECC"
 description: "Due chiavi matematicamente legate: una pubblica che distribuisci, una privata che custodisci. Risolve il problema di condividere un segreto con chi non hai mai incontrato. Come funzionano RSA e le curve ellittiche, perché ECC vince sulla dimensione e perché l'asimmetrica non sostituisce la simmetrica."
 slug: "crittografia-asimmetrica"
 date: 2026-09-08T09:00:00+02:00
-lastmod: 2026-09-08T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Cryptography
@@ -49,7 +49,7 @@ flowchart LR
     style PRIV fill:#fde2e4,stroke:#e63946
 ```
 
-Le due chiavi sono matematicamente legate ma non si deducono l'una dall'altra in pratica. Due usi
+Le due chiavi sono matematicamente legate, ma dalla pubblica non si risale in pratica alla privata. Due usi
 speculari:
 
 - **Cifratura**: chiunque cifra con la tua chiave *pubblica*; solo tu, con la *privata*, decifri.

@@ -3,7 +3,7 @@ title: "Scambio di chiavi e forward secrecy"
 description: "Diffie-Hellman permette a due parti di concordare un segreto condiviso parlando su un canale pubblico, senza mai trasmetterlo. Con chiavi effimere ottieni la forward secrecy: rubare la chiave di oggi non decifra le sessioni di ieri. Il meccanismo che protegge davvero le conversazioni nel tempo."
 slug: "scambio-chiavi-forward-secrecy"
 date: 2026-09-15T09:00:00+02:00
-lastmod: 2026-09-15T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Cryptography
@@ -77,8 +77,12 @@ Diffie-Hellman EFFIMERO (ECDHE):  ogni sessione ha un segreto nuovo, già distru
 
 La forward secrecy spezza il legame tra la compromissione futura e le conversazioni passate. È il
 motivo per cui il [TLS]({{< relref "post/tls-deep-dive" >}}) moderno (1.3) usa *solo* scambi
-effimeri (ECDHE): registrare traffico cifrato oggi nella speranza di decifrarlo domani —
-l'attacco "harvest now, decrypt later" — diventa inutile contro le chiavi già distrutte.
+effimeri (ECDHE): registrare traffico cifrato oggi nella speranza di **rubare domani la chiave del server**
+diventa inutile. L'unica eccezione è la ripresa di sessione con sola chiave precondivisa (`psk_ke`), che quasi nessuno usa.
+
+Attenzione però a un limite importante: la forward secrecy **non protegge dai computer quantistici**. Chi ha registrato
+lo scambio ha visto i due valori pubblici, e un computer quantistico abbastanza grande ne ricaverebbe il segreto. Per
+quello servono gli scambi ibridi del [capitolo post-quantum]({{< relref "post/crittografia-post-quantum" >}}).
 
 ## DH autentica? No — e serve saperlo
 
@@ -109,8 +113,9 @@ dello stato: le chiavi effimere vanno generate con buona entropia e gestite corr
 un'implementazione sciatta può introdurre bug. Detto tutto questo, il compromesso oggi è nettamente a
 favore della forward secrecy, e non per moda: la minaccia "harvest now, decrypt later" è diventata
 concreta — avversari con risorse registrano oggi traffico cifrato scommettendo di poterlo decifrare
-domani, per furto di chiave o per i computer quantistici futuri. Contro questa minaccia la chiave statica
-è un disastro (un furto futuro apre tutto il passato), mentre l'effimero la neutralizza alla radice. Per
+domani. Se la scommessa è sul furto della chiave, la chiave statica è un disastro (un furto futuro apre tutto il
+passato) e l'effimero la neutralizza alla radice. Se è sui computer quantistici, invece, ECDHE da solo non basta: serve
+uno scambio ibrido post-quantum. Per
 questo TLS 1.3 ha <em>eliminato</em> gli scambi senza forward secrecy, non li ha solo sconsigliati: il
 piccolo costo residuo non giustifica più l'enorme rischio retroattivo. Il compromesso esisteva, ma gli
 sviluppi — hardware veloce, curve efficienti, minacce di lungo periodo — l'hanno risolto in un'unica

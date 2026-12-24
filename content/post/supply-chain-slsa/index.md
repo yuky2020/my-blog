@@ -3,7 +3,7 @@ title: "Supply chain e SLSA: fidarsi della build"
 description: "SolarWinds ha mostrato che un attaccante non ha bisogno del tuo codice: gli basta la tua pipeline. SLSA è un framework di livelli che rende la build verificabile tramite la provenienza. Cosa attacca la supply chain e come i quattro livelli di SLSA alzano l'asticella."
 slug: "supply-chain-slsa"
 date: 2026-05-26T09:00:00+02:00
-lastmod: 2026-05-26T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - DevOps
@@ -78,8 +78,8 @@ SLSA non è tutto-o-niente: è una scala che alza progressivamente le garanzie.
   manomissione, ma esiste e dà trasparenza.
 - **Livello 2 — provenienza firmata**: generata da un servizio di build ospitato e *firmata*, quindi
   verificabile e non banalmente falsificabile.
-- **Livello 3 — build indurita**: il sistema di build è isolato, le sorgenti e i parametri sono
-  verificati, la provenienza è *non falsificabile* anche da chi ha accesso al progetto. È il livello
+- **Livello 3 — build indurita**: ogni build è isolata dalle altre, le chiavi che firmano la provenienza
+  non sono raggiungibili dai passi di build, e la provenienza è *non falsificabile* anche da chi ha accesso al progetto. È il livello
   che avrebbe reso molto più difficile un attacco in stile SolarWinds.
 
 (Le revisioni del framework rinumerano e articolano i livelli, ma la direzione è costante: da "la
@@ -102,7 +102,7 @@ script di build, la cache delle dipendenze, i plugin, le credenziali che pubblic
 di ciò che fai sul sorgente lo protegge. Un attaccante che ottiene l'accesso al sistema di build non ha
 bisogno di toccare il tuo repository: inietta la backdoor <em>durante</em> la compilazione, l'artefatto
 finale contiene codice che non comparirà mai in nessuna code review perché non è mai stato nel sorgente, e
-la tua SBOM lo elencherà come se fosse legittimo. Lo stesso vale per l'anello successivo: qualcuno che
+la tua SBOM probabilmente non lo mostrerà: elenca i componenti noti, non il codice aggiunto di nascosto. Lo stesso vale per l'anello successivo: qualcuno che
 compromette il registry può sostituire la tua immagine con un'altra, e senza verifica della provenienza il
 cluster la deploierà fiducioso. SLSA chiude proprio questo divario, ortogonale ai controlli sul codice: la
 provenienza firmata lega l'artefatto al commit esatto e alla build esatta, così al momento del deploy puoi

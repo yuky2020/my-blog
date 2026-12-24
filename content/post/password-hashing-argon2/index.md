@@ -3,7 +3,7 @@ title: "Password hashing: lentezza come virtù"
 description: "Le password non si cifrano e non si hashano con SHA-256: si proteggono con algoritmi fatti apposta per essere lenti e costosi in memoria. Salt contro le rainbow table, costo regolabile contro l'hardware, e perché Argon2 è la scelta di oggi. Gli errori che svuotano un database in un pomeriggio."
 slug: "password-hashing-argon2"
 date: 2026-09-01T09:00:00+02:00
-lastmod: 2026-09-01T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Cryptography
@@ -71,7 +71,8 @@ utenti condividono la stessa password. Ma non rallenta i tentativi: per quello s
 Gli algoritmi di password hashing sono *deliberatamente lenti e costosi*, con un parametro di **costo**
 che puoi alzare man mano che l'hardware migliora:
 
-- **bcrypt**: lento, con un fattore di costo (work factor). Collaudato da decenni.
+- **bcrypt**: lento, con un fattore di costo (work factor). Collaudato da decenni. Attenzione: considera solo i
+  primi 72 byte della password.
 - **scrypt**: lento *e* avido di **memoria** (memory-hard), per neutralizzare le GPU.
 - **Argon2**: vincitore della Password Hashing Competition, regolabile su tempo, memoria e
   parallelismo. La variante **Argon2id** è la raccomandazione di oggi.
@@ -110,7 +111,7 @@ tra più password</em>. Senza salt, un attaccante può fare il lavoro una volta 
 tutti: costruisce in anticipo una gigantesca tabella (rainbow table) che mappa password comuni ai loro
 hash, e poi, quando ruba un database, confronta semplicemente gli hash rubati con la tabella già pronta —
 nessun calcolo nuovo, risposta immediata per milioni di account. Peggio, se due utenti hanno la stessa
-password hanno lo stesso hash, quindi crackarne uno li crackа tutti insieme, e vedi subito chi condivide
+password hanno lo stesso hash, quindi craccarne uno li cracca tutti insieme, e vedi subito chi condivide
 la password. Il salt unico per utente distrugge entrambe le scorciatoie. Poiché ogni password è hashata
 con un salt diverso, la tabella precalcolata diventa inutile: dovrebbe esistere una rainbow table separata
 <em>per ogni salt possibile</em>, cioè miliardi di tabelle, il che è infattibile — il precalcolo

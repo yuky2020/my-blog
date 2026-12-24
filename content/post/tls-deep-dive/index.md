@@ -3,7 +3,7 @@ title: "TLS 1.3 in profondità"
 description: "Come due estranei si accordano su una chiave segreta davanti a un attaccante che ascolta tutto. L'handshake TLS 1.3, la catena di certificati e perché 1-RTT e forward secrecy cambiano le regole."
 slug: "tls-deep-dive"
 date: 2026-09-01T09:00:00+02:00
-lastmod: 2026-09-01T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -78,7 +78,7 @@ sequenceDiagram
     Note over C,S: canale cifrato stabilito in 1-RTT
 ```
 
-Dal `ServerHello` in poi **tutto è già cifrato**, inclusi il certificato del server. In TLS 1.2 il
+Subito dopo il `ServerHello` **tutto è già cifrato**, incluso il certificato del server. In TLS 1.2 il
 certificato viaggiava in chiaro.
 
 ## Autenticazione: la catena di certificati
@@ -109,7 +109,7 @@ chiave privata del server, **non** può decifrare quel traffico: la chiave di se
 da quella del server, ed è sparita. TLS 1.2 lo permetteva solo con i cifrari giusti; 1.3 lo rende
 obbligatorio.
 
-**Niente cifrari deboli.** TLS 1.3 ha rimosso dalla negoziazione RC4, 3DES, MD5, lo scambio RSA
+**Niente cifrari deboli.** TLS 1.3 ha rimosso dalla negoziazione RC4, 3DES, la modalità CBC, MD5, lo scambio RSA
 statico e la rinegoziazione. Molti attacchi storici (BEAST, POODLE, downgrade) sfruttavano proprio
 quelle opzioni: toglierle dal protocollo le chiude per costruzione.
 

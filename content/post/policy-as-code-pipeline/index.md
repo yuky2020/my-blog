@@ -3,7 +3,7 @@ title: "Policy as code nella pipeline"
 description: "Le regole scritte in una wiki non si applicano da sole. Il policy as code trasforma 'nessuna immagine senza firma', 'niente container privilegiati', 'solo basi approvate' in codice versionato che la pipeline valuta e fa rispettare. OPA, Rego e il pattern PDP/PEP applicato alla CI/CD."
 slug: "policy-as-code-pipeline"
 date: 2026-06-23T09:00:00+02:00
-lastmod: 2026-06-23T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - DevOps
@@ -62,12 +62,14 @@ OPA usa **Rego**, un linguaggio dichiarativo. Una policy nega finché una condiz
 ```rego {hl_lines=[4,5]}
 package pipeline
 
-# nega qualunque immagine non firmata o da registry non approvato
-deny[msg] {
+# nega qualunque immagine non firmata
+deny contains msg if {
   not input.image.signed
   msg := sprintf("immagine %v non firmata", [input.image.ref])
 }
 ```
+
+(Le guide scritte prima di OPA 1.0 usano la vecchia forma `deny[msg] { ... }`, che oggi dà errore.)
 
 Il risultato non è un booleano muto ma un **messaggio azionabile**: lo sviluppatore legge *perché* la
 build è fallita e *come* rimediare. Questo distingue un guardrail utile da un cancello frustrante.

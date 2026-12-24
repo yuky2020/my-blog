@@ -3,7 +3,7 @@ title: "Sicurezza delle immagini container"
 description: "Un container è grande quanto la sua immagine di base, e ogni pacchetto in più è superficie d'attacco. Immagini minimali e distroless, scansione delle vulnerabilità, utente non-root, multi-stage build: come spedire container piccoli, verificabili e difendibili."
 slug: "container-image-security"
 date: 2026-06-30T09:00:00+02:00
-lastmod: 2026-06-30T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - DevOps
@@ -41,13 +41,13 @@ già visto; qui ci concentriamo sull'immagine come superficie.
 
 ```mermaid
 flowchart TD
-    A["FROM ubuntu<br/>~400 pacchetti, shell,<br/>package manager"] --> A1[Grande superficie:<br/>molti CVE, strumenti<br/>utili all'attaccante]
-    B["FROM distroless/static<br/>solo libc + la tua app"] --> B1[Superficie minima:<br/>niente shell,<br/>pochi/zero CVE OS]
+    A["FROM ubuntu<br/>un sistema intero: shell,<br/>package manager, utility"] --> A1[Grande superficie:<br/>molti CVE, strumenti<br/>utili all'attaccante]
+    B["FROM distroless/static<br/>certificati, fusi orari<br/>e la tua app"] --> B1[Superficie minima:<br/>niente shell,<br/>pochi/zero CVE OS]
     style A1 fill:#fde2e4,stroke:#e63946
     style B1 fill:#e8f0fe,stroke:#4361ee
 ```
 
-Un'immagine basata su una distribuzione completa porta centinaia di pacchetti che l'app non usa — ma
+Un'immagine basata su una distribuzione completa porta decine o centinaia di pacchetti che l'app non usa — ma
 che l'attaccante sì: una shell per muoversi, `curl` per scaricare payload, un package manager per
 installare strumenti. Un'immagine **distroless** (o `scratch` per i binari statici) contiene solo
 l'app e lo stretto indispensabile: niente shell significa niente `kubectl exec` in una shell, molto
@@ -59,7 +59,7 @@ Lo strumento che rende tutto questo pratico: compilare in un'immagine ricca, spe
 
 ```dockerfile {hl_lines=[2,7,8]}
 # stage di build: ha compilatore, strumenti, dipendenze di sviluppo
-FROM golang:1.23 AS build
+FROM golang:1.26 AS build
 WORKDIR /src
 COPY . .
 RUN CGO_ENABLED=0 go build -o /app ./cmd/server
@@ -109,7 +109,8 @@ nettamente il costo e il rumore di ogni suo movimento, e neutralizza del tutto g
 contano sulla presenza di `/bin/sh`. Rinunciarci per comodità di debug significa lasciare armi in casa.
 Detto questo, il debug non è compromesso: i runtime moderni offrono i <em>debug container effimeri</em>
 (in Kubernetes <code>kubectl debug</code> con <code>ephemeral containers</code>), che attaccano un
-container temporaneo pieno di strumenti al pod in esecuzione, condividendone namespace e filesystem, senza
+container temporaneo pieno di strumenti al pod in esecuzione, condividendone la rete e, con <code>--target</code>, i
+processi, senza
 che quegli strumenti vivano mai nell'immagine di produzione. Hai la shell quando ti serve, dove ti serve,
 e sparisce quando hai finito — l'immagine resta minimale. In aggiunta, la disciplina distroless spinge
 verso un debug migliore a monte: logging strutturato, metriche ed endpoint di health invece dell'ispezione

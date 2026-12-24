@@ -3,7 +3,7 @@ title: "Identità dei workload: dal codice al cloud"
 description: "Il modo più sicuro di gestire un segreto è non averne uno. L'identità dei workload sostituisce le chiavi statiche con credenziali derivate da chi è il servizio, attestato dalla piattaforma: ServiceAccount, workload identity federation, SPIFFE. Niente segreti da rubare, dalla pipeline al runtime."
 slug: "identita-workload-pipeline"
 date: 2026-08-04T09:00:00+02:00
-lastmod: 2026-08-04T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - DevOps
@@ -67,7 +67,7 @@ temporanee valide per il job.
 
 ```text {hl_lines=[2,3]}
 Prima:  AWS_SECRET_KEY statica nei secret della CI  → se trapela, accesso per sempre
-Dopo:   token OIDC "repo:org/app:ref:main"          → credenziali valide ~1h, legate al job
+Dopo:   OIDC, sub = "repo:org/app:ref:refs/heads/main"          → credenziali valide ~1h, legate al job
 ```
 
 ## Nel runtime: dal ServiceAccount al cloud

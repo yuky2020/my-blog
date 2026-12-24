@@ -3,7 +3,7 @@ title: "PKI e la catena di fiducia"
 description: "Una chiave pubblica senza identità è inutile: come fai a sapere che è davvero del tuo banca? La PKI lega chiavi a identità tramite certificati firmati da autorità fidate, in una catena che risale a poche radici. Come funziona la validazione, perché la revoca è il punto debole e come la Certificate Transparency aiuta."
 slug: "pki-e-fiducia"
 date: 2026-09-29T09:00:00+02:00
-lastmod: 2026-09-29T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Cryptography
@@ -80,9 +80,13 @@ Cosa succede se una chiave privata viene compromessa *prima* della scadenza del 
 ```text {hl_lines=[2,3]}
 CRL (liste di revoca)  → grandi, scaricate di rado: lente ad aggiornarsi
 OCSP (query online)    → una richiesta per certificato: lenta, e un problema di privacy
-OCSP stapling          → il server allega la prova di non-revoca: meglio
+OCSP stapling          → il server allega la prova di non-revoca: meglio, ma poco diffuso
 tendenza moderna       → certificati a VITA BREVE (es. 90 giorni, Let's Encrypt) + automazione
 ```
+
+L'OCSP è in ritirata: Let's Encrypt ha spento i suoi server il 6 agosto 2025 e pubblica solo CRL. Nel frattempo le regole
+del CA/Browser Forum accorciano per tutti la durata massima dei certificati: 200 giorni da marzo 2026, 100 da marzo 2027,
+47 da marzo 2029.
 
 La direzione vincente è ridurre il problema alla fonte: certificati a **vita breve**, rinnovati
 automaticamente. Se un certificato dura 90 giorni, una compromissione ha una finestra corta anche

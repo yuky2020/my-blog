@@ -3,7 +3,7 @@ title: "Firme digitali: autenticità e non ripudio"
 description: "Firmare con la chiave privata ciò che chiunque verifica con quella pubblica dà tre garanzie insieme: autenticità, integrità e non ripudio. Perché si firma l'hash e non il messaggio, la differenza tra ECDSA ed EdDSA, e perché un nonce prevedibile ha già distrutto chiavi reali."
 slug: "firme-digitali"
 date: 2026-09-22T09:00:00+02:00
-lastmod: 2026-09-22T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Cryptography
@@ -62,7 +62,7 @@ produrla.
 
 ## Perché si firma l'hash
 
-Non si firma mai il messaggio intero, ma il suo **hash**:
+Di norma non si firma il messaggio intero, ma il suo **hash** (Ed25519 riceve il messaggio e fa l'hash al suo interno):
 
 ```text {hl_lines=[2]}
 firma = Sign(chiave_privata, H(messaggio))

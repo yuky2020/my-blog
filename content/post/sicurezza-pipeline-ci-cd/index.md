@@ -3,7 +3,7 @@ title: "Sicurezza della pipeline CI/CD"
 description: "La pipeline ha accesso al codice, ai segreti di produzione e al diritto di deployare: è il bersaglio più prezioso e spesso il meno difeso. Runner effimeri, minimo privilegio dei token, OIDC al posto delle chiavi statiche e difesa dai workflow ostili."
 slug: "sicurezza-pipeline-ci-cd"
 date: 2026-06-09T09:00:00+02:00
-lastmod: 2026-06-09T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - DevOps
@@ -74,7 +74,8 @@ permissions:
 # tutto il resto: negato di default
 ```
 
-Il default di molte pipeline è l'opposto: un token onnipotente usato da ogni job. Restringere per job
+Il default di molte pipeline è l'opposto: un token onnipotente usato da ogni job. Su GitHub i repository recenti partono
+in sola lettura, quelli vecchi spesso no: controlla. Restringere per job
 limita il danno di un singolo step compromesso.
 
 ### 3. OIDC invece di chiavi statiche
@@ -89,6 +90,9 @@ Le pull request da fork sono codice ostile potenziale. Regole essenziali: non da
 workflow innescati da PR esterne, richiedere l'approvazione manuale prima di eseguirli, e **fissare le
 action a un hash** (`uses: actions/checkout@<sha>`), non a un tag mutabile che un attaccante potrebbe
 spostare.
+
+Su GitHub il punto più pericoloso ha un nome: **`pull_request_target`**. Questo evento gira con i segreti del repository
+anche per le PR da fork. Se il workflow scarica ed esegue il codice della PR, chiunque può rubarli.
 
 ## La disciplina delle action di terze parti
 
