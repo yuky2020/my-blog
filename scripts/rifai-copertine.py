@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Rifà le copertine degli articoli che non hanno ancora quella al neon (1200x675).
 
-Uso, dalla radice del repo: scripts/rifai-copertine.py [slug ...]
+Uso, dalla radice del repo: scripts/rifai-copertine.py [--en] [slug ...]
+Con --en crea cover-en.jpg, con il titolo di index.en.md, dove manca.
 Serie, numero e disegno arrivano da data/serie.yaml e data/capitoli.yaml.
 """
 import importlib.util
 import pathlib
 import re
 import struct
+import subprocess
 import sys
+import tempfile
 from concurrent.futures import ProcessPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -19,11 +22,13 @@ spec.loader.exec_module(mc)
 NOMI = {v: k for k, v in mc.COLOURS.items()}
 FOTO = {"anne2promod"}  # hanno una foto vera
 
+EN = "--en" in sys.argv
 SERIE = {}
 for r in (ROOT / "data/serie.yaml").read_text().splitlines():
     if r.startswith("- {"):
         f = dict(re.findall(r'(\w+): "?([^",}]+?)"?(?=[,}]| })', r))
-        SERIE[f["slug"]] = (f["titolo"], f["disegno"], NOMI[f["colore"]])
+        nome = re.search(r'titolo_en: "([^"]+)"', r)[1] if EN else f["titolo"]
+        SERIE[f["slug"]] = (nome, f["disegno"], NOMI[f["colore"]])
 SERIE["opensase-la-serie"] = ("OpenSASE", "varco", "ciano")
 CAP, s = {}, None
 for r in (ROOT / "data/capitoli.yaml").read_text().splitlines():
@@ -49,7 +54,7 @@ def fm(testo, campo):
 
 
 def lavoro(slug):
-    t = (POST / slug / "index.md").read_text()
+    t = (POST / slug / ("index.en.md" if EN else "index.md")).read_text()
     titolo = fm(t, "title").replace("—", "-")
     titolo = re.sub(r"^A Deep Dive into (the )?", "", titolo)
     m = re.match(r"(.+): An Introduction to (.+)$", titolo)
@@ -58,7 +63,7 @@ def lavoro(slug):
         titolo = titolo.split(": ")[0]
     if slug in SERIE:
         nome, art, colore = SERIE[slug]
-        kicker, titolo = nome, titolo if slug == "network-security-roadmap" else "La serie"
+        kicker, titolo = nome, titolo if slug == "network-security-roadmap" else ("The series" if EN else "La serie")
     elif slug in CAP:
         serie, n = CAP[slug]
         nome, art, colore = SERIE[serie]
@@ -77,6 +82,12 @@ def misura(p):
 
 def fai(j):
     slug, titolo, kicker, art, colore = j
+    if EN:
+        with tempfile.TemporaryDirectory() as d:
+            (png := pathlib.Path(d) / slug / "c.png").parent.mkdir()
+            mc.cover(png, titolo, kicker, art=art, colour=colore)
+            subprocess.run(["magick", str(png), "-quality", "82", str(POST / slug / "cover-en.jpg")], check=True)
+        return slug
     mc.cover(POST / slug / "cover.png", titolo, kicker, art=art, colour=colore)
     p = POST / slug / "index.md"
     t = p.read_text()
@@ -87,7 +98,11 @@ def fai(j):
 
 
 if __name__ == "__main__":
-    slugs = sys.argv[1:] or sorted(d.name for d in POST.iterdir() if (d / "index.md").exists() and d.name not in FOTO
+    slugs = [a for a in sys.argv[1:] if a != "--en"]
+    if EN:
+        slugs = slugs or sorted(p.parent.name for p in POST.glob("*/index.en.md") if p.parent.name not in FOTO
+                                and re.search(r'^image: "?cover', p.read_text(), re.M) and not (p.parent / "cover-en.jpg").exists())
+    slugs = slugs or [] if EN else slugs or sorted(d.name for d in POST.iterdir() if (d / "index.md").exists() and d.name not in FOTO
                                    and fm((d / "index.md").read_text(), "title") and misura(d / "cover.png") != (mc.W, mc.H))
     with ProcessPoolExecutor(6) as ex:
         print(len(list(ex.map(fai, map(lavoro, slugs)))), "copertine")

@@ -1,11 +1,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{- $d := .Description | default (cond .IsPage .Summary site.Params.description) | plainify | htmlUnescape | truncate 300 -}}
-{{- $t := cond .IsHome "Matteo Bianchi: reti, sicurezza e crittografia" (printf "%s · %s" .Title site.Title) }}
+{{- $t := cond .IsHome (T "titolo_home") (printf "%s · %s" .Title site.Title) }}
 <title>{{ $t }}</title>
 <meta name="description" content="{{ $d }}">
 {{ with .Keywords }}<meta name="keywords" content="{{ delimit . ", " }}">{{ end }}
 <link rel="canonical" href="{{ .Permalink }}">
+{{- if .IsTranslated }}{{ range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ if eq .Language.Lang "it" }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">{{ end }}{{ end }}{{ end }}
 <script>(function(){var t=null;try{t=localStorage.getItem("tema")}catch(e){}if(!t)t="dark";document.documentElement.dataset.tema=t})()</script>
 <link rel="preload" href="/fonts/JetBrainsMono-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 {{- $css := slice (resources.Get "css/sito.css") (resources.Get "css/codice.css") | resources.Concat "sito.css" | minify | fingerprint }}
@@ -16,7 +19,7 @@
 <meta property="og:title" content="{{ .Title | default site.Title }}">
 <meta property="og:description" content="{{ $d }}">
 <meta property="og:url" content="{{ .Permalink }}">
-<meta property="og:locale" content="it_IT">
+<meta property="og:locale" content="{{ T "og_locale" }}">
 <meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
 {{- if .IsPage }}{{ if not .Date.IsZero }}
 <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">

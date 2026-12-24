@@ -1,14 +1,14 @@
 {{- /* Dati per i motori di ricerca: chi ha scritto cosa, e in quale serie. */ -}}
-{{- $io := dict "@type" "Person" "name" "Matteo Bianchi" "url" ("/about-me/" | absURL) -}}
+{{- $io := dict "@type" "Person" "name" "Matteo Bianchi" "url" ("about-me/" | absLangURL) -}}
 {{- $g := slice -}}
 {{- if .IsHome -}}
   {{- $social := slice -}}{{- range site.Menus.social -}}{{- $social = $social | append .URL -}}{{- end -}}
-  {{- $g = $g | append (dict "@type" "WebSite" "name" site.Title "url" site.BaseURL "inLanguage" "it" "description" site.Params.description) (merge $io (dict "jobTitle" "Cyber security consultant" "sameAs" $social)) -}}
+  {{- $g = $g | append (dict "@type" "WebSite" "name" site.Title "url" site.BaseURL "inLanguage" site.Language.Lang "description" site.Params.description) (merge $io (dict "jobTitle" "Cyber security consultant" "sameAs" $social)) -}}
 {{- else if and .IsPage (eq .Section "post") -}}
   {{- $img := "/art/social.png" | absURL -}}{{- with .Params.image -}}{{- with $.Resources.GetMatch . -}}{{- $img = .Permalink -}}{{- end -}}{{- end -}}
-  {{- $a := dict "@type" "BlogPosting" "headline" .Title "description" (.Description | default "") "image" $img "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "author" $io "publisher" $io "mainEntityOfPage" .Permalink "wordCount" .WordCount -}}
-  {{- $briciole := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" site.BaseURL) -}}
-  {{- with index (partialCached "mappa-serie.html" .).di .RelPermalink -}}{{- with site.GetPage (printf "/post/%s" .) -}}
+  {{- $a := dict "@type" "BlogPosting" "inLanguage" site.Language.Lang "headline" .Title "description" (.Description | default "") "image" $img "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "author" $io "publisher" $io "mainEntityOfPage" .Permalink "wordCount" .WordCount -}}
+  {{- $briciole := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" ("" | absLangURL)) -}}
+  {{- with index (partialCached "mappa-serie.html" . site.Language.Lang).di .RelPermalink -}}{{- with site.GetPage (printf "/post/%s" .) -}}
     {{- $nome := partial "nome-serie.html" . -}}
     {{- $a = merge $a (dict "isPartOf" (dict "@type" "CreativeWorkSeries" "name" $nome "url" .Permalink)) -}}
     {{- $briciole = $briciole | append (dict "@type" "ListItem" "position" 2 "name" $nome "item" .Permalink) -}}

@@ -1,0 +1,7 @@
+{{- /* Campo "c" della voce "v" di un file data/, nella lingua della pagina: in inglese legge "c_en". */ -}}
+{{- $r := index .v .c -}}
+{{- if ne site.Language.Lang "it" -}}
+  {{- $k := printf "%s_%s" .c site.Language.Lang -}}
+  {{- with index .v $k }}{{ $r = . }}{{ else }}{{ errorf "data: manca %s per %v" $k $r }}{{ end -}}
+{{- end -}}
+{{- return $r -}}

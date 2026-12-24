@@ -4,22 +4,22 @@
 <section class="eroe">
   <canvas id="citta" class="eroe-arte" data-img="/art/citta.webp" data-zeta="/art/citta-z.webp" aria-hidden="true"></canvas>
   <div class="largo eroe-testo">
-    <h1>Progetto reti che non&nbsp;si&nbsp;fidano di&nbsp;nessuno</h1>
-    <p>Sono Matteo Bianchi, consulente di cybersecurity a Roma. Qui smonto protocolli, tunnel e vecchi iPod, e scrivo quello che trovo dentro.</p>
-    <p class="azioni"><a class="bottone pieno" href="/p/opensase-la-serie/">Leggi Dentro OpenSASE</a><button class="bottone" type="button" data-terminale>Apri il terminale <kbd>Ctrl K</kbd></button></p>
+    <h1>{{ T "home_titolo" | safeHTML }}</h1>
+    <p>{{ T "home_io" }}</p>
+    <p class="azioni"><a class="bottone pieno" href="{{ "p/opensase-la-serie/" | relLangURL }}">{{ T "leggi_opensase" }}</a><button class="bottone" type="button" data-terminale>{{ T "apri_terminale" }} <kbd>Ctrl K</kbd></button></p>
   </div>
 </section>
 
 <section class="largo percorsi" aria-labelledby="percorsi">
-  <h2 id="percorsi">Da dove comincio?</h2>
+  <h2 id="percorsi">{{ T "comincio" }}</h2>
   <div class="percorsi-griglia">
     {{- range site.Data.percorsi }}
     <div class="percorso" style="--c:{{ .colore | safeCSS }}">
-      <h3>{{ .titolo }}</h3>
-      <p>{{ .testo }}</p>
+      <h3>{{ partial "voce.html" (dict "v" . "c" "titolo") }}</h3>
+      <p>{{ partial "voce.html" (dict "v" . "c" "testo") }}</p>
       {{- $inizio := .inizio }}
       {{- with site.GetPage (printf "/post/%s" $inizio) }}
-      <a class="primo" href="{{ .RelPermalink }}"><small>Inizia da qui, {{ .ReadingTime }} min</small><b>{{ .Title }}</b></a>
+      <a class="primo" href="{{ .RelPermalink }}"><small>{{ T "inizia_qui" }}, {{ .ReadingTime }} min</small><b>{{ .Title }}</b></a>
       {{- else }}{{ errorf "percorsi.yaml: %s non esiste" $inizio }}{{ end }}
       <ul>
         {{- range $s := .poi }}{{ with site.GetPage (printf "/post/%s" $s) }}
@@ -33,13 +33,13 @@
 
 <section class="largo presentazione">
   {{- with resources.Get "img/avatar.jpg" }}{{ $f := .Resize "680x q86" }}
-  <span class="ritratto"><img src="{{ $f.RelPermalink }}" width="{{ $f.Width }}" height="{{ $f.Height }}" alt="Ritratto di Matteo Bianchi" loading="lazy"></span>{{ end }}
+  <span class="ritratto"><img src="{{ $f.RelPermalink }}" width="{{ $f.Width }}" height="{{ $f.Height }}" alt="{{ T "ritratto" }}" loading="lazy"></span>{{ end }}
   <div>
-    <p class="grande">Di lavoro mi occupo di sicurezza di rete, ambienti industriali e Zero&nbsp;Trust. <span>E scrivo OpenSASE, un progetto open source che mette le stesse idee in codice che chiunque può leggere.</span></p>
+    <p class="grande">{{ T "lavoro_frase" | safeHTML }} <span>{{ T "scrivo" }}</span></p>
     <dl>
-      <div><dt>Lavoro</dt><dd>Cyber security consultant: reti, OT e Zero Trust</dd></div>
-      <div><dt>Studi</dt><dd>Cybersecurity alla Sapienza, ingegneria informatica a Roma Tre, Erasmus alla Complutense di Madrid</dd></div>
-      <div><dt>Contatti</dt><dd>{{ range $i, $s := site.Menus.social }}{{ if $i }}, {{ end }}<a href="{{ $s.URL }}" rel="me">{{ $s.Name }}</a>{{ end }}</dd></div>
+      <div><dt>{{ T "lavoro" }}</dt><dd>{{ T "lavoro_testo" }}</dd></div>
+      <div><dt>{{ T "studi" }}</dt><dd>{{ T "studi_testo" }}</dd></div>
+      <div><dt>{{ T "contatti" }}</dt><dd>{{ range $i, $s := site.Menus.social }}{{ if $i }}, {{ end }}<a href="{{ $s.URL }}" rel="me">{{ $s.Name }}</a>{{ end }}</dd></div>
     </dl>
   </div>
 </section>
@@ -48,38 +48,38 @@
   <div class="largo vetrina-griglia">
     <div>
       <h2>OpenSASE</h2>
-      <p>Un SASE open source: client, Edge e Connector, con tunnel WireGuard post-quantum e una policy per ogni tenant. Nella serie racconto le scelte, i vicoli ciechi e i bug veri.</p>
+      <p>{{ T "opensase_testo" }}</p>
       <ol>
         {{- range first 4 (where (where $post "Params.tags" "intersect" (slice "OpenSASE")) "Params.slug" "!=" "opensase-la-serie").ByDate.Reverse }}
         <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
         {{- end }}
       </ol>
-      <p class="azioni"><a class="bottone pieno" href="/p/opensase-la-serie/">Tutta la serie</a><a class="bottone" href="https://github.com/yuky2020/opensase">Codice su GitHub</a></p>
+      <p class="azioni"><a class="bottone pieno" href="{{ "p/opensase-la-serie/" | relLangURL }}">{{ T "tutta_serie" }}</a><a class="bottone" href="https://github.com/yuky2020/opensase">{{ T "codice" }}</a></p>
     </div>
     {{- with resources.Get "img/opensase.png" }}{{ $f := .Resize "1280x webp q84" }}
-    <div class="schermo"><img src="{{ $f.RelPermalink }}" width="{{ $f.Width }}" height="{{ $f.Height }}" alt="La console di amministrazione di OpenSASE" loading="lazy"></div>{{ end }}
+    <div class="schermo"><img src="{{ $f.RelPermalink }}" width="{{ $f.Width }}" height="{{ $f.Height }}" alt="{{ T "console" }}" loading="lazy"></div>{{ end }}
   </div>
 </section>
 
 <section class="largo blocco" id="serie">
-  <h2 class="titolo">Le serie</h2>
+  <h2 class="titolo">{{ T "le_serie" }}</h2>
   <div class="serie">
-    {{- $mappa := partialCached "mappa-serie.html" . }}
+    {{- $mappa := partialCached "mappa-serie.html" . site.Language.Lang }}
     {{- range site.Data.serie }}
     {{- with site.GetPage (printf "/post/%s" .slug) }}{{ else }}{{ errorf "serie senza pagina: %s" .slug }}{{ end }}
-    <a class="scheda" href="/p/{{ .slug }}/" style="--c:{{ .colore | safeCSS }}">
+    <a class="scheda" href="{{ printf "p/%s/" .slug | relLangURL }}" style="--c:{{ .colore | safeCSS }}">
       <span class="tavola"><span class="disegno" style="{{ printf "--d:url(/art/%s.webp)" .disegno | safeCSS }}"></span></span>
-      <h3>{{ .titolo }}</h3>
-      <p>{{ .testo }}</p>
-      <span class="quanti">{{ len (index $mappa.capitoli .slug) }} capitoli</span>
+      <h3>{{ partial "voce.html" (dict "v" . "c" "titolo") }}</h3>
+      <p>{{ partial "voce.html" (dict "v" . "c" "testo") }}</p>
+      <span class="quanti">{{ len (index $mappa.capitoli .slug) }} {{ T "capitoli" }}</span>
     </a>
     {{- end }}
   </div>
 </section>
 
 <section class="largo blocco">
-  <h2 class="titolo">Ultimi articoli</h2>
+  <h2 class="titolo">{{ T "ultimi" }}</h2>
   <ul class="righe">{{ range first 8 $post.ByDate.Reverse }}{{ partial "riga.html" . }}{{ end }}</ul>
-  <p class="azioni"><a class="bottone" href="/archives/">Tutti i {{ len $post }} articoli</a></p>
+  <p class="azioni"><a class="bottone" href="{{ "archives/" | relLangURL }}">{{ T "tutti" }} {{ len $post }} {{ T "articoli" }}</a></p>
 </section>
 {{ end }}

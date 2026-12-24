@@ -1,7 +1,7 @@
 {{ define "classe" }}pagina{{ end }}
 {{ define "main" }}
 {{- $post := eq .Section "post" -}}
-{{- $mappa := partialCached "mappa-serie.html" . -}}
+{{- $mappa := partialCached "mappa-serie.html" . site.Language.Lang -}}
 {{- $serie := "" }}{{ $cap := slice }}{{ $n := 0 }}
 {{- if $post }}{{ with index $mappa.di .RelPermalink }}{{ $cap = index $mappa.capitoli . }}{{ $serie = site.GetPage (printf "/post/%s" .) }}{{ end }}{{ end -}}
 {{- range $i, $p := $cap }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $n = add $i 1 }}{{ end }}{{ end -}}
@@ -10,42 +10,42 @@
 <article class="largo articolo{{ if $toc }} con-indice{{ end }}">
   <header class="articolo-testa">
     {{ with .GetTerms "categories" }}<p class="aree">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</p>{{ end }}
-    {{ with $serie }}<p class="capitolo"><a href="{{ .RelPermalink }}">{{ partial "nome-serie.html" . }}</a><span>Capitolo {{ $n }} di {{ len $cap }}</span><span class="tacca" style="--fatto:{{ div (mul 100.0 $n) (len $cap) }}%" aria-hidden="true"></span></p>{{ end }}
+    {{ with $serie }}<p class="capitolo"><a href="{{ .RelPermalink }}">{{ partial "nome-serie.html" . }}</a><span>{{ T "capitolo" }} {{ $n }} {{ T "di" }} {{ len $cap }}</span><span class="tacca" style="--fatto:{{ div (mul 100.0 $n) (len $cap) }}%" aria-hidden="true"></span></p>{{ end }}
     <h1>{{ .Title }}</h1>
     {{ with .Description }}<p class="sommario">{{ . }}</p>{{ end }}
-    {{ if $post }}<p class="dati"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 January 2006" }}</time><span>{{ .ReadingTime }} min di lettura</span>
-    {{- if gt (.Lastmod.Format "20060102") (.Date.Format "20060102") }}<span>Aggiornato il {{ .Lastmod | time.Format "2 January 2006" }}</span>{{ end }}</p>{{ end }}
-    {{ with $capitoli }}<p class="azioni"><a class="bottone pieno" id="riprendi" data-capitoli="{{ $u := slice }}{{ range . }}{{ $u = $u | append .RelPermalink }}{{ end }}{{ $u | jsonify }}" href="{{ (index . 0).RelPermalink }}">Inizia dal capitolo 1</a><span class="letti" id="letti" hidden></span></p>{{ end }}
+    {{ if $post }}<p class="dati"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format (T "data_lunga") }}</time><span>{{ .ReadingTime }} {{ T "min_lettura" }}</span>
+    {{- if gt (.Lastmod.Format "20060102") (.Date.Format "20060102") }}<span>{{ T "aggiornato" }} {{ .Lastmod | time.Format (T "data_lunga") }}</span>{{ end }}</p>{{ end }}
+    {{ with $capitoli }}<p class="azioni"><a class="bottone pieno" id="riprendi" data-capitoli="{{ $u := slice }}{{ range . }}{{ $u = $u | append .RelPermalink }}{{ end }}{{ $u | jsonify }}" href="{{ (index . 0).RelPermalink }}">{{ T "inizia" }}</a><span class="letti" id="letti" hidden></span></p>{{ end }}
   </header>
-  {{ if $toc }}<details class="indice" open><summary>Indice</summary>{{ .TableOfContents }}</details>{{ end }}
+  {{ if $toc }}<details class="indice" open><summary>{{ T "indice" }}</summary>{{ .TableOfContents }}</details>{{ end }}
   <div class="testo">
     {{ .Content }}
     {{- /* Alcune pagine di serie non elencano i link ai capitoli: li aggiunge il tema. */ -}}
     {{ with $capitoli }}{{ $ultimo := index . (sub (len .) 1) }}{{ if not (in $.RawContent (printf "post/%s\"" $ultimo.Params.slug)) }}
-    <h2 id="tutti-i-capitoli">Tutti i capitoli</h2>
+    <h2 id="tutti-i-capitoli">{{ T "tutti_capitoli" }}</h2>
     <ol class="capitoli">{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ol>
     {{ end }}{{ end }}
     {{ if and $post (not $capitoli) }}{{ partial "annuncio.html" . }}{{ end }}
     {{ with .Params.links }}
-    <h2>Per approfondire</h2>
+    <h2>{{ T "approfondire" }}</h2>
     <ul class="fonti">{{ range . }}<li><a href="{{ .website }}" rel="noopener">{{ .title }}</a>{{ with .description }}<span>{{ . }}</span>{{ end }}</li>{{ end }}</ul>
     {{ end }}
     {{ if and $post (not $capitoli) }}{{ partial "sostieni.html" . }}{{ end }}
     {{ with .GetTerms "tags" }}<p class="etichette">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</p>{{ end }}
     {{ if and $post (ne .Params.comments false) }}
-    <div class="commenti"><div id="disqus_thread"></div><button class="bottone" type="button" id="commenti" data-disqus="{{ site.Config.Services.Disqus.Shortname }}">Mostra i commenti (Disqus)</button></div>
+    <div class="commenti"><div id="disqus_thread"></div><button class="bottone" type="button" id="commenti" data-disqus="{{ site.Config.Services.Disqus.Shortname }}">{{ T "commenti" }}</button></div>
     {{ end }}
   </div>
 </article>
 {{ with $serie }}
-<nav class="largo vicini" id="vicini" aria-label="Capitoli della serie">
-  {{ if gt $n 1 }}{{ with index $cap (sub $n 2) }}<a href="{{ .RelPermalink }}" rel="prev"><small>Capitolo {{ sub $n 1 }}</small><b>{{ .Title }}</b></a>{{ end }}{{ end }}
-  {{ if lt $n (len $cap) }}{{ with index $cap $n }}<a class="dopo" href="{{ .RelPermalink }}" rel="next"><small>Continua: capitolo {{ add $n 1 }}</small><b>{{ .Title }}</b></a>{{ end }}
-  {{ else }}<a class="dopo" href="{{ .RelPermalink }}"><small>Serie finita</small><b>Torna a {{ partial "nome-serie.html" . }}</b></a>{{ end }}
+<nav class="largo vicini" id="vicini" aria-label="{{ T "capitoli_serie" }}">
+  {{ if gt $n 1 }}{{ with index $cap (sub $n 2) }}<a href="{{ .RelPermalink }}" rel="prev"><small>{{ T "capitolo" }} {{ sub $n 1 }}</small><b>{{ .Title }}</b></a>{{ end }}{{ end }}
+  {{ if lt $n (len $cap) }}{{ with index $cap $n }}<a class="dopo" href="{{ .RelPermalink }}" rel="next"><small>{{ T "continua" }} {{ add $n 1 }}</small><b>{{ .Title }}</b></a>{{ end }}
+  {{ else }}<a class="dopo" href="{{ .RelPermalink }}"><small>{{ T "serie_finita" }}</small><b>{{ T "torna" }} {{ partial "nome-serie.html" . }}</b></a>{{ end }}
 </nav>
 {{ end }}
 {{ if $post }}{{ with first 4 (where (site.RegularPages.Related .) "Params.hidden" "!=" true) }}
-<aside class="largo blocco"><h2 class="titolo">{{ if $serie }}Altri articoli{{ else }}Continua da qui{{ end }}</h2><ul class="righe">{{ range . }}{{ partial "riga.html" . }}{{ end }}</ul></aside>
+<aside class="largo blocco"><h2 class="titolo">{{ if $serie }}{{ T "altri" }}{{ else }}{{ T "da_qui" }}{{ end }}</h2><ul class="righe">{{ range . }}{{ partial "riga.html" . }}{{ end }}</ul></aside>
 {{ end }}{{ end }}
 {{ if findRE `\$|\\\(` .Plain 1 }}{{ partial "katex.html" . }}{{ end }}
 {{ if .Params.esegui }}

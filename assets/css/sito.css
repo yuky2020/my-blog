@@ -34,6 +34,7 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
 .attrezzi{display:flex;gap:2px}
 .tondo{display:grid;place-items:center;width:40px;height:40px;border:0;background:none;color:inherit;cursor:pointer}
 .tondo:hover{background:var(--ciano);color:var(--notte)}
+.lingua{font:800 .82rem/1 var(--mono,"JetBrains Mono",monospace);text-decoration:none}
 .tondo svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
 .apri{display:none}
 
