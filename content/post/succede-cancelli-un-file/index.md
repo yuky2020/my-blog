@@ -16,6 +16,7 @@ keywords:
     - "cancellazione sicura"
 image: "cover.png"
 toc: true
+esegui: true
 links:
   - title: "PhotoRec"
     description: "Il programma libero che recupera i file cercandoli direttamente sul disco."
@@ -44,7 +45,7 @@ flowchart LR
 
 ## Lab
 
-Un disco da cinque blocchi, con dentro una lista della spesa e un segreto. I punti sono spazio vuoto. Salvate come `cestino.py`:
+Un disco da cinque blocchi, con dentro una lista della spesa e un segreto. I punti sono spazio vuoto. Premete **Esegui** qui sotto: gira nel vostro browser. Oppure salvate come `cestino.py`:
 
 ```python
 BLOCCO = 16
@@ -85,7 +86,7 @@ d.scrivi("foto.jpg", "nuova foto delle vacanze")
 d.mostra("un file nuovo sopra")
 ```
 
-Eseguitelo con `python3 cestino.py`:
+Il risultato, uguale a quello di `python3 cestino.py`:
 
 ```text
 due file                 indice=['lista.txt', 'diario.txt']

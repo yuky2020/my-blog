@@ -17,6 +17,7 @@ keywords:
     - "Goertzel"
 image: "cover.png"
 toc: true
+esegui: true
 links:
   - title: "Acoustic fingerprint"
     description: "Che cos'è un'impronta sonora e chi la usa."
@@ -47,7 +48,7 @@ L'ultimo passo è il più bello. Una coppia si può trovare per caso in tante ca
 
 ## Lab
 
-Sei canzoni di note a caso, poi quattro secondi presi dal mezzo della numero 3, con sempre più rumore. Ci mette qualche secondo. Salvate come `orecchio.py`:
+Sei canzoni di note a caso, poi quattro secondi presi dal mezzo della numero 3, con sempre più rumore. Ci mette qualche secondo. Premete **Esegui** qui sotto: gira nel vostro browser. Oppure salvate come `orecchio.py`:
 
 ```python
 import math
@@ -100,7 +101,7 @@ for rumore in (0, 2, 5):
 print(f"canzone mai sentita: al massimo {v1} voti contro {v2}")
 ```
 
-Eseguitelo con `python3 orecchio.py`:
+Il risultato, uguale a quello di `python3 orecchio.py`:
 
 ```text
 rumore 0: canzone 3 dal secondo 7.0, 108 voti contro 54

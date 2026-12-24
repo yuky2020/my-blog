@@ -9,6 +9,8 @@
     uscita.hidden = true; uscita.tabIndex = 0; uscita.setAttribute("aria-label", "Risultato"); nota.setAttribute("role", "status");
     barra.append(vai, modifica, nota); blocco.after(barra, uscita);
     let w, attivo = false, pronto = false;
+    // textContent e non innerText: con le righe evidenziate, innerText le raddoppia.
+    const testo = () => { const c = codice.cloneNode(true); c.querySelectorAll("br").forEach((b) => b.replaceWith("\n")); return c.textContent; };
     const finito = (testo) => { attivo = false; vai.textContent = "Esegui"; nota.textContent = testo; };
     const chiudi = (testo) => { w?.terminate(); w = null; pronto = false; finito(testo); };
     const scrivi = (t) => { if (uscita.textContent.length < 60000) uscita.append(t); };
@@ -28,7 +30,7 @@
       if (!w) avvia();
       attivo = true; vai.textContent = "Ferma"; uscita.hidden = false; uscita.textContent = "";
       nota.textContent = pronto ? "In esecuzione…" : "Scarico Python…";
-      w.postMessage(codice.innerText.replace(/\u00a0/g, " "));
+      w.postMessage(testo().replace(/\u00a0/g, " "));
     };
     modifica.onclick = () => {
       if (codice.isContentEditable) {

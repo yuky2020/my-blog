@@ -3,7 +3,7 @@ title: "Crittografia dei dati nel cloud"
 description: "Cifrare i dati a riposo e in transito è la rete di sicurezza quando tutto il resto fallisce: se un attaccante copia un disco o intercetta il traffico, trova solo rumore. Nel cloud la cifratura è quasi sempre disponibile e spesso attiva di default, ma chi controlla le chiavi cambia tutto. Encryption at rest, in transit e il nodo del key management."
 slug: "crittografia-dati-cloud"
 date: 2026-07-28T09:00:00+02:00
-lastmod: 2026-07-28T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Cloud
 tags:
@@ -18,9 +18,9 @@ keywords:
 image: "cover.png"
 toc: true
 links:
-  - title: "AWS — Encryption at rest and in transit"
+  - title: "AWS — Data protection"
     description: "Panoramica dei servizi e delle opzioni di cifratura su AWS."
-    website: https://docs.aws.amazon.com/whitepapers/latest/logical-separation/encrypting-data-at-rest-and--in-transit.html
+    website: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/data-protection.html
   - title: "Google Cloud — Encryption at rest"
     description: "Come GCP cifra i dati a riposo di default e la gerarchia delle chiavi."
     website: https://cloud.google.com/docs/security/encryption/default-encryption
@@ -67,8 +67,9 @@ HYOK / external key           → la chiave resta fuori dal cloud, sotto il tuo 
 ```
 
 Per la maggior parte dei casi, **chiavi tue gestite nel KMS del provider** è il giusto equilibrio:
-controlli policy, rotazione e revoca (revocare la chiave rende i dati illeggibili all'istante, un
-"interruttore d'emergenza" potente), senza l'onere operativo di custodire hardware. BYOK e chiavi
+controlli policy, rotazione e revoca (disabilitare la chiave blocca ogni nuova decifratura, un
+"interruttore d'emergenza" potente; chi ha già in memoria una chiave dati, come un disco montato, continua finché non la
+perde), senza l'onere operativo di custodire hardware. BYOK e chiavi
 esterne servono a requisiti di compliance o sovranità del dato più stringenti.
 
 ## La cifratura non sostituisce il controllo d'accesso
@@ -85,7 +86,7 @@ resta un data breach. La cifratura è *complementare* al controllo d'accesso, no
 la differenza conta proprio nei casi che ti tengono sveglio la notte. Con le chiavi gestite dal provider
 ottieni la protezione base — se qualcuno ruba un disco fisico dal data center, trova rumore — ed è già
 meglio di niente. Ma non ottieni tre cose. Primo, il <em>controllo della revoca</em>: con una chiave tua
-puoi, in caso di incidente o sospetto, revocarla e rendere i dati immediatamente illeggibili a chiunque,
+puoi, in caso di incidente o sospetto, revocarla e impedire nuove decifrature a chiunque,
 incluse applicazioni compromesse che avevano i permessi — è un interruttore d'emergenza che le chiavi del
 provider non ti danno. Secondo, la <em>separazione dei poteri</em>: con chiavi tue, l'accesso ai dati
 richiede sia il permesso sul servizio sia il permesso sulla chiave KMS, due controlli IAM distinti che

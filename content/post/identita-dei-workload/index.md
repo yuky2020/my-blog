@@ -3,7 +3,7 @@ title: "L'identità dei workload"
 description: "Le applicazioni e i server hanno bisogno di accedere alle risorse cloud, ma dargli chiavi statiche in un file di configurazione è la causa numero uno di credenziali rubate. La soluzione sono le identità di workload: ruoli assegnati alla macchina, credenziali temporanee automatiche e federazione, così che nessun segreto a lunga vita debba mai esistere."
 slug: "identita-dei-workload"
 date: 2026-07-14T09:00:00+02:00
-lastmod: 2026-07-14T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Cloud
 tags:
@@ -49,8 +49,8 @@ flowchart LR
 Invece di dare una chiave all'applicazione, si assegna un **ruolo alla macchina** che la ospita (una
 istanza, un container, una funzione). La piattaforma espone un *metadata service* locale da cui
 l'applicazione ottiene, a richiesta, credenziali **temporanee** che scadono dopo minuti o ore e vengono
-rinnovate in automatico. Nessun segreto a lunga vita esiste mai: se la macchina viene spenta, le
-credenziali muoiono con lei.
+rinnovate in automatico. Nessun segreto a lunga vita esiste mai. Attenzione però: spegnere la
+macchina non annulla le credenziali già rilasciate, che restano valide fino alla loro scadenza.
 
 ## I nomi nei tre provider
 
@@ -83,8 +83,8 @@ resta valida finché qualcuno non se ne accorge e la revoca manualmente; e <em>d
 vault all'applicazione, moltiplicando i punti in cui può trapelare (log, dump di memoria, variabili
 d'ambiente ispezionabili, immagini di container). L'identità di workload rende la chiave statica
 <em>inesistente</em>: l'applicazione non possiede mai un segreto a lunga vita, ottiene credenziali che
-scadono in minuti e si rinnovano da sole. Se un attaccante le ruba, ha una finestra brevissima, non un
-accesso permanente; e la revoca è automatica allo spegnimento della macchina. Sui "pezzi fragili": il
+scadono in minuti o ore e si rinnovano da sole. Se un attaccante le ruba ha una finestra limitata, non un
+accesso permanente; e se non puoi aspettare la scadenza, puoi revocare le sessioni attive del ruolo. Sui "pezzi fragili": il
 metadata service e la federazione OIDC non li costruisci tu, li fornisce la piattaforma, già
 irrobustiti — l'unica tua accortezza è usare la variante sicura (IMDSv2) e configurare bene le condizioni
 della federazione. In cambio elimini l'intera categoria di incidenti "chiave statica trovata nel repo

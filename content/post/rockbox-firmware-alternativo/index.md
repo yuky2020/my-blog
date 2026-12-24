@@ -3,7 +3,7 @@ title: "Rockbox: il firmware libero"
 description: "Rockbox è un sistema operativo open source che gira sull'iPod al posto (o accanto) a quello Apple: suona FLAC e Opus, ha un equalizzatore vero, gapless, temi, perfino giochi, e non ti obbliga a iTunes — copi la musica trascinandola. Come installarlo senza rischi, convivere col firmware Apple, e cosa cambia davvero."
 slug: "rockbox-firmware-alternativo"
 date: 2025-09-16T09:00:00+02:00
-lastmod: 2025-09-16T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Making
 tags:
@@ -39,14 +39,14 @@ Apple decise nel 2007. Rockbox apre tutto.
 
 ```text {hl_lines=[1,3]}
 Formati: FLAC, Opus, OGG, WavPack, ALAC… (niente più conversione a AAC)
-Audio: equalizzatore parametrico vero, crossfeed, replaygain, gapless perfetto
+Audio: equalizzatore parametrico vero, crossfeed, replaygain
 Libertà: copi la musica trascinando file (USB mass storage), senza iTunes
 Extra: temi grafici, testi, registratore, perfino Doom e giochi
 ```
 
-Le due cose che fanno la differenza per chi ascolta sul serio: **gapless** (gli album dal vivo e i
-concept non hanno più il buco tra una traccia e l'altra) e l'**equalizzatore** completo, che il firmware
-Apple non ha mai avuto a questo livello.
+Le due cose che fanno la differenza per chi ascolta sul serio: i **formati** liberi, senza riconvertire la
+libreria, e l'**equalizzatore** completo, che il firmware Apple non ha mai avuto a questo livello. Il *gapless*,
+cioè nessun buco tra una traccia e l'altra, c'è in entrambi: Apple lo introdusse nel 2006.
 
 ## Convive con Apple: non devi scegliere
 
@@ -56,8 +56,9 @@ meglio di entrambi: Rockbox per ascoltare, firmware Apple quando ti serve iTunes
 che si aspetta un iPod "vero".
 
 ```text
-Accensione normale            → parte Rockbox
-Tieni premuto MENU all'avvio  → parte il firmware originale Apple
+Accensione normale              → parte Rockbox
+Interruttore hold inserito      → parte il firmware originale Apple
+(oppure un tasto tenuto premuto: quale, lo dice il manuale del tuo modello)
 ```
 
 ## Installazione con Rockbox Utility
@@ -65,7 +66,7 @@ Tieni premuto MENU all'avvio  → parte il firmware originale Apple
 Il modo semplice e sicuro è l'installer ufficiale **Rockbox Utility**, che fa tutto il lavoro:
 
 ```text {hl_lines=[2,3]}
-1. Fai prima un ripristino pulito dell'iPod da iTunes (parti da firmware Apple sano).
+1. Fai prima un ripristino pulito da iTunes per WINDOWS: Rockbox legge solo FAT32, non l'HFS+ del Mac.
 2. Avvia Rockbox Utility → rileva l'iPod → "Installazione completa".
    Installa bootloader + firmware Rockbox + font + tema predefinito.
 3. Scollega in sicurezza e riavvia: parte Rockbox.
@@ -95,12 +96,13 @@ chi è passato dallo streaming al possesso dei file, è metà del fascino.
 - Su schede enormi (capitolo 5) la prima scansione del database è lunga: è normale.
 ```
 
-Non c'è rischio di "brickare" l'iPod con la procedura ufficiale: il bootloader è pensato proprio per
-poter sempre tornare indietro.
+Il rischio di bloccare l'iPod con la procedura ufficiale è basso, ma non nullo: si modifica pur sempre il
+software di avvio. Parti con la batteria carica, non scollegare il cavo a metà e tieni da parte la tua musica: il
+ripristino la cancella.
 
 ## Conclusione
 
 Rockbox trasforma l'iPod da lettore chiuso a lettore aperto: formati liberi, equalizzatore vero,
-gapless, musica copiata senza iTunes — e tutto reversibile, accanto al firmware Apple. Ora che il
+musica copiata senza iTunes — e tutto reversibile, accanto al firmware Apple. Ora che il
 software non limita più l'audio, resta la catena fisica del suono: il chip, l'uscita e come tirarne
 fuori il meglio. È il [capitolo sull'audio]({{< relref "post/audio-e-dac-ipod" >}}).

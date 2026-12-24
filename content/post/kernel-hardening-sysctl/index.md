@@ -3,7 +3,7 @@ title: "Kernel hardening con sysctl"
 description: "Il kernel espone centinaia di parametri che cambiano il comportamento di rete e memoria, e alcuni contano per la sicurezza: protezioni anti-spoofing, difese contro link malevoli, restrizioni su ptrace e dmesg, ASLR. Un file sysctl commentato con le impostazioni di hardening che vale la pena applicare, e cosa fa ciascuna. Più il blocco dei moduli kernel inutili."
 slug: "kernel-hardening-sysctl"
 date: 2026-06-16T09:00:00+02:00
-lastmod: 2026-06-16T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
 tags:
@@ -45,30 +45,46 @@ sysctl --system                       # ricarica tutti i file sysctl.d
 
 ## Un file di hardening commentato
 
-```text {hl_lines=[3,8,12,15,18]}
+```text {hl_lines=[3,12,18,24,29]}
 # /etc/sysctl.d/99-hardening.conf
 
 # --- Rete: anti-spoofing e pacchetti sospetti ---
-net.ipv4.conf.all.rp_filter = 1            # reverse path filter: scarta pacchetti con sorgente impossibile
-net.ipv4.conf.all.accept_redirects = 0     # ignora ICMP redirect (possibile MITM)
+# reverse path filter: scarta pacchetti con sorgente impossibile
+net.ipv4.conf.all.rp_filter = 1
+# ignora ICMP redirect (possibile MITM)
+net.ipv4.conf.all.accept_redirects = 0
 net.ipv6.conf.all.accept_redirects = 0
-net.ipv4.conf.all.accept_source_route = 0  # scarta pacchetti con source routing
-net.ipv4.conf.all.log_martians = 1         # logga pacchetti con indirizzi impossibili
-net.ipv4.tcp_syncookies = 1                # difesa contro i SYN flood
+# scarta pacchetti con source routing
+net.ipv4.conf.all.accept_source_route = 0
+# logga pacchetti con indirizzi impossibili
+net.ipv4.conf.all.log_martians = 1
+# difesa contro i SYN flood
+net.ipv4.tcp_syncookies = 1
 
 # --- Memoria e processi ---
-kernel.randomize_va_space = 2              # ASLR pieno: randomizza gli indirizzi (ostacola exploit)
-kernel.kptr_restrict = 2                   # nascondi gli indirizzi del kernel (/proc, dmesg)
-kernel.dmesg_restrict = 1                  # solo root legge il ring buffer del kernel
-kernel.yama.ptrace_scope = 1               # un processo non può ispezionarne un altro a piacere
-kernel.unprivileged_bpf_disabled = 1       # niente eBPF per utenti non privilegiati
-kernel.kexec_load_disabled = 1             # impedisci di caricare un altro kernel a runtime
+# ASLR pieno: randomizza gli indirizzi (ostacola exploit)
+kernel.randomize_va_space = 2
+# nascondi gli indirizzi del kernel (/proc, dmesg)
+kernel.kptr_restrict = 2
+# solo root legge il ring buffer del kernel
+kernel.dmesg_restrict = 1
+# un processo non può ispezionarne un altro a piacere
+kernel.yama.ptrace_scope = 1
+# niente eBPF per utenti non privilegiati
+kernel.unprivileged_bpf_disabled = 1
+# impedisci di caricare un altro kernel a runtime
+kernel.kexec_load_disabled = 1
 
 # --- Filesystem ---
-fs.protected_symlinks = 1                  # difesa da attacchi via link simbolici in dir condivise
+# difesa da attacchi via link simbolici in dir condivise
+fs.protected_symlinks = 1
 fs.protected_hardlinks = 1
-fs.suid_dumpable = 0                        # i processi SUID non generano core dump (fuga di segreti)
+# i processi SUID non generano core dump (fuga di segreti)
+fs.suid_dumpable = 0
 ```
+
+I commenti stanno su righe proprie perché il formato non ne prevede a fine riga: finirebbero dentro il valore. Dopo
+`sysctl --system` rileggi sempre i parametri.
 
 Ciascuna chiude una porta: `rp_filter` e `accept_redirects=0` ostacolano spoofing e MITM;
 `randomize_va_space=2` (ASLR) rende gli exploit di memoria molto più difficili; `ptrace_scope=1`
@@ -81,12 +97,15 @@ impedisce che un processo compromesso ispezioni la memoria di un altro (es. per 
 Ogni modulo kernel caricabile è codice che gira nel contesto più privilegiato. Moduli per protocolli o
 filesystem esotici che non usi sono superficie d'attacco inutile: si possono mettere in blacklist.
 
-```text {hl_lines=[2,3]}
+```text {hl_lines=[3,4]}
 # /etc/modprobe.d/blacklist-hardening.conf
-install dccp /bin/true          # protocolli di rete rari e storicamente bacati
+# protocolli di rete rari e storicamente bacati
+install dccp /bin/true
 install sctp /bin/true
-install firewire-core /bin/true # interfacce DMA = rischio con accesso fisico
-install usb-storage /bin/true   # SOLO se non ti servono chiavette USB (es. server)
+# interfacce DMA = rischio con accesso fisico
+install firewire-core /bin/true
+# SOLO se non ti servono chiavette USB (es. server)
+install usb-storage /bin/true
 ```
 
 `install <modulo> /bin/true` fa sì che il tentativo di caricare il modulo non faccia nulla. Utile per

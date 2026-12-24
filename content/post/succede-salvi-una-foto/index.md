@@ -17,6 +17,7 @@ keywords:
     - "formato immagini"
 image: "cover.png"
 toc: true
+esegui: true
 links:
   - title: "Unraveling the JPEG"
     description: "Un articolo interattivo in cui si modificano i byte di una foto."
@@ -46,7 +47,7 @@ L'occhio nota poco i dettagli finissimi. Quindi quelle onde si arrotondano senza
 
 ## Lab
 
-Due quadretti: un pezzo di cielo sfumato e un pezzo di scritta nera su bianco. Il *passo* dice quanto si arrotonda. Salvate come `quadretto.py`:
+Due quadretti: un pezzo di cielo sfumato e un pezzo di scritta nera su bianco. Il *passo* dice quanto si arrotonda. Premete **Esegui** qui sotto: gira nel vostro browser. Oppure salvate come `quadretto.py`:
 
 ```python
 import math
@@ -87,7 +88,7 @@ for riga in resto[:3]:
     print("  ", riga)
 ```
 
-Eseguitelo con `python3 quadretto.py`:
+Il risultato, uguale a quello di `python3 quadretto.py`:
 
 ```text
 scritta  passo  3: 47 numeri su 64, errore massimo 30 su 255

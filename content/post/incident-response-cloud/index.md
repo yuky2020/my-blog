@@ -3,7 +3,7 @@ title: "Incident response nel cloud"
 description: "Per quanto si prevenga, un incidente prima o poi arriva: una chiave trapelata, un ruolo abusato, dati esfiltrati. Rispondere nel cloud ha regole proprie — contenere via IAM e rete, raccogliere prove effimere prima che svaniscano, sfruttare le API per automatizzare. Le fasi della risposta, cosa cambia rispetto all'on-premise, e perché prepararsi prima è tutto. La chiusura della serie."
 slug: "incident-response-cloud"
 date: 2026-10-27T09:00:00+02:00
-lastmod: 2026-10-27T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Cloud
 tags:
@@ -62,19 +62,24 @@ Nel cloud il contenimento sfrutta IAM e API, ed è molto più rapido dell'on-pre
 
 ```text {hl_lines=[2,3,4]}
 Contenere una credenziale / risorsa compromessa:
-  - revoca/disabilita l'identità o la chiave (taglia l'accesso all'istante)
+  - disabilita la chiave E revoca le sessioni attive (i token già emessi restano validi)
   - isola la risorsa con un security group "quarantena" (nega ogni traffico)
   - NON spegnere subito la VM: perderesti la memoria volatile (prove)
   - revoca la chiave KMS se i dati cifrati sono a rischio
 ```
 
-Il contenimento via identità è la mossa più potente: revocare un ruolo o una chiave taglia l'accesso
-dappertutto, istantaneamente — il rovescio positivo del fatto che nel cloud [l'identità è il
+Il contenimento via identità è la mossa più potente: disabilitare un'identità taglia l'accesso
+dappertutto, in pochi istanti — il rovescio positivo del fatto che nel cloud [l'identità è il
 perimetro]({{< relref "post/iam-identita-e-accessi" >}}).
+
+Due trappole. Le **credenziali temporanee già rilasciate** sopravvivono alla modifica del ruolo: vanno negate
+esplicitamente, su AWS con "Revoke active sessions", che blocca i token emessi prima di quel momento. E cambiare il
+security group **può non chiudere le connessioni già aperte**: per tagliarle subito serve anche una regola a livello di
+subnet (NACL).
 
 ## Le prove sono effimere: catturare prima
 
-Qui sta la trappola del cloud. Una VM compromessa, se la spegni o la termina, **svanisce** con la sua
+Qui sta la trappola del cloud. Una VM compromessa, se la spegni o la termini, **svanisce** con la sua
 memoria e spesso il suo disco. La forensics cloud sfrutta le API per *catturare prima di agire*:
 
 - **Snapshot** del disco della risorsa compromessa, copiato in un account forense isolato.

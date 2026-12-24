@@ -3,7 +3,7 @@ title: "SASE e Zero Trust: la sicurezza che segue l'utente"
 description: "Se utenti e risorse sono ovunque, la sicurezza non può stare in un data center. Il SASE porta rete e sicurezza nel cloud, al bordo vicino all'utente, con lo ZTNA come componente di accesso. Come si incastra con lo Zero Trust."
 slug: "sase-e-zero-trust"
 date: 2026-07-07T09:00:00+02:00
-lastmod: 2026-07-07T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -20,9 +20,9 @@ keywords:
 image: "cover.png"
 toc: true
 links:
-  - title: "Gartner — SASE"
-    description: La definizione originale di Secure Access Service Edge.
-    website: https://www.gartner.com/en/information-technology/glossary/secure-access-service-edge-sase
+  - title: "Wikipedia — Secure access service edge"
+    description: Origine del termine, coniato da Gartner nel 2019, e componenti.
+    website: https://en.wikipedia.org/wiki/Secure_access_service_edge
 ---
 
 ## Perché conta

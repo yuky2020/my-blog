@@ -3,7 +3,7 @@ title: "Namespaces e isolamento"
 description: "I namespaces danno a un processo una vista privata del sistema — propri PID, rete, mount, utenti — ed è il meccanismo del kernel su cui poggiano i container. Capirli spiega come isolare un servizio e perché i container non sono magia. unshare, i tipi di namespace, i user namespace per far girare root 'finto', e systemd-nspawn come container leggero."
 slug: "namespaces-e-isolamento"
 date: 2026-06-09T09:00:00+02:00
-lastmod: 2026-06-09T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
 tags:
@@ -70,6 +70,10 @@ può fare operazioni "da root" nel suo mondo isolato senza essere root sul siste
 unshare --user --map-root-user bash
 id        # dentro: uid=0(root) — ma è root solo in questo namespace
 ```
+
+C'è un rovescio: dentro quel mondo l'utente raggiunge parti del kernel di solito riservate a root, e lì sono state trovate
+diverse falle. Per questo alcune distribuzioni limitano i user namespace non privilegiati, come Ubuntu dalla 24.04: se il
+comando fallisce, il motivo è quello.
 
 È il fondamento dei **container rootless** (Podman rootless): il container "crede" di avere root, ma sul
 sistema ospite è confinato ai privilegi di un utente normale. Un'enorme riduzione del rischio rispetto

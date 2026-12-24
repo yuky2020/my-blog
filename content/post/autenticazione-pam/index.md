@@ -3,7 +3,7 @@ title: "Autenticazione e PAM"
 description: "Sotto login, SSH e sudo c'è PAM, il sistema modulare che decide come Linux autentica e quali regole applica: qualità delle password, blocco dopo troppi tentativi, limiti di sessione, secondo fattore. Capire gli stack PAM ti dà il controllo centrale su tutte le autenticazioni del sistema, senza toccare i singoli programmi."
 slug: "autenticazione-pam"
 date: 2026-02-24T09:00:00+01:00
-lastmod: 2026-02-24T09:00:00+01:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
 tags:
@@ -56,11 +56,13 @@ si leggono dall'alto in basso.
 Il modulo `pam_pwquality` impone requisiti alle nuove password (lunghezza, classi di caratteri, non
 basate su parole del dizionario).
 
-```text {hl_lines=[2,3]}
+```text {hl_lines=[2,4]}
 # /etc/security/pwquality.conf
 minlen = 14
-minclass = 3          # almeno 3 tra: minuscole, maiuscole, cifre, simboli
-dictcheck = 1         # rifiuta password basate su parole comuni
+# almeno 3 tra: minuscole, maiuscole, cifre, simboli
+minclass = 3
+# rifiuta password basate su parole comuni
+dictcheck = 1
 retry = 3
 ```
 
@@ -72,12 +74,18 @@ contorta, ed è più facile da ricordare (quindi non finisce su un post-it).
 `pam_faillock` blocca un account dopo N tentativi falliti — difesa contro il bruteforce di `login`,
 `su`, console.
 
-```text {hl_lines=[2,3]}
+```text {hl_lines=[3,5]}
 # /etc/security/faillock.conf
-deny = 5              # blocca dopo 5 fallimenti
-unlock_time = 900     # per 15 minuti
-fail_interval = 900   # conteggiati entro 15 min
+# blocca dopo 5 fallimenti
+deny = 5
+# per 15 minuti
+unlock_time = 900
+# conteggiati entro 15 min
+fail_interval = 900
 ```
+
+Il file da solo non basta: il modulo deve essere **attivo** nello stack. Su RHEL e Fedora si accende con `authselect
+enable-feature with-faillock`, su Debian va aggiunto ai file `common-auth` e `common-account`.
 
 ```bash
 faillock --user matteo              # quanti fallimenti ha accumulato
@@ -101,6 +109,10 @@ esaurimento di risorse e fork bomb.
 PAM è anche dove si innesta la 2FA: `pam_google_authenticator` aggiunge un codice TOTP allo stack
 `auth` di `sshd`, così entrare richiede *chiave + codice*. È il modo di combinare l'[SSH a
 chiave]({{< relref "post/hardening-ssh" >}}) con un secondo fattore.
+
+In `sshd_config` servono anche `KbdInteractiveAuthentication yes` e `AuthenticationMethods
+publickey,keyboard-interactive`: con i valori del capitolo SSH, che accettano solo la chiave, il codice non verrebbe
+mai chiesto.
 
 ## La regola d'oro: non chiuderti fuori
 

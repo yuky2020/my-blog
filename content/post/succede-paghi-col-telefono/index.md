@@ -17,6 +17,7 @@ keywords:
     - "NFC"
 image: "cover.png"
 toc: true
+esegui: true
 links:
   - title: "EMV Payment Tokenisation"
     description: "La pagina di EMVCo sui gettoni che sostituiscono il numero della carta."
@@ -49,7 +50,7 @@ sequenceDiagram
 
 ## Lab
 
-Un telefono, una banca e un ladro che ha registrato tutto. La firma è un HMAC; i circuiti veri usano formati loro, ma l'idea è questa. Salvate come `cassa.py`:
+Un telefono, una banca e un ladro che ha registrato tutto. La firma è un HMAC; i circuiti veri usano formati loro, ma l'idea è questa. Premete **Esegui** qui sotto: gira nel vostro browser. Oppure salvate come `cassa.py`:
 
 ```python
 import hashlib
@@ -96,7 +97,7 @@ caro = {"dati": caffe["dati"].replace("|120|", "|90000|"), "firma": caffe["firma
 print("importo cambiato: ", banca.autorizza(caro, 90000, "9f3a"))
 ```
 
-Eseguitelo con `python3 cassa.py`:
+Il risultato, uguale a quello di `python3 cassa.py`:
 
 ```text
 il negozio vede:   4000-GETTONE-77|120|9f3a|1 9825a27ce832acce

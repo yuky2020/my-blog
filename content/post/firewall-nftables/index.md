@@ -3,7 +3,7 @@ title: "Firewall con nftables"
 description: "nftables è il firewall moderno di Linux, successore di iptables: un'unica sintassi per IPv4/IPv6, tabelle, catene e set. Il principio è sempre default drop — nega tutto, apri solo il necessario. Un ruleset completo e commentato per un server tipico, con stateful tracking, protezione di loopback e rate limiting su SSH."
 slug: "firewall-nftables"
 date: 2026-03-24T09:00:00+01:00
-lastmod: 2026-03-24T09:00:00+01:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
 tags:
@@ -24,7 +24,7 @@ links:
     website: https://wiki.nftables.org/
   - title: "man 8 nft"
     description: "Il comando per gestire il ruleset nftables."
-    website: https://man7.org/linux/man-pages/man8/nft.8.html
+    website: https://www.netfilter.org/projects/nftables/manpage.html
 ---
 
 ## Perché conta
@@ -53,11 +53,13 @@ flowchart LR
 
 Il file vive in `/etc/nftables.conf`. Questo è un punto di partenza solido per un server:
 
-```text {hl_lines=[7,12,13,18]}
+```text {hl_lines=[9,12,18,23]}
 #!/usr/sbin/nft -f
 flush ruleset
 
 table inet filter {
+    set ssh4 { type ipv4_addr; flags dynamic; timeout 5m; }   # un contatore per ogni IP
+    set ssh6 { type ipv6_addr; flags dynamic; timeout 5m; }
     chain input {
         type filter hook input priority 0;
         policy drop;                          # DEFAULT DROP: tutto negato salvo eccezioni
@@ -66,11 +68,12 @@ table inet filter {
         ct state established,related accept   # risposte alle connessioni che abbiamo iniziato
         ct state invalid drop                 # pacchetti malformati/fuori stato
 
-        ip protocol icmp accept               # ping (opzionale)
-        ip6 nexthdr ipv6-icmp accept          # ICMPv6 è necessario per IPv6
+        meta l4proto { icmp, ipv6-icmp } accept   # ping ed errori; ICMPv6 è indispensabile
 
-        # SSH con rate limiting: max 4 nuove connessioni/minuto per IP
-        tcp dport 22 ct state new limit rate 4/minute accept
+        # SSH: oltre 4 nuove connessioni al minuto DALLO STESSO IP si scarta
+        tcp dport 22 ct state new update @ssh4 { ip saddr limit rate over 4/minute } drop
+        tcp dport 22 ct state new update @ssh6 { ip6 saddr limit rate over 4/minute } drop
+        tcp dport 22 accept
 
         # servizi pubblici
         tcp dport { 80, 443 } accept
@@ -81,8 +84,9 @@ table inet filter {
 ```
 
 Punti chiave: `ct state established,related accept` è ciò che rende il firewall **stateful** — non devi
-aprire porte per le *risposte* al traffico che inizi tu. Il `limit rate` su SSH taglia i bruteforce
-alla fonte. `policy drop` sulla catena forward impedisce che la macchina inoltri traffico se non glielo
+aprire porte per le *risposte* al traffico che inizi tu. I set `ssh4` e `ssh6` tengono
+un contatore **per ogni indirizzo** e frenano i bruteforce. Attento alla versione corta che si trova in giro, `limit rate
+4/minute accept` da sola: quel limite è **globale**, e a un bot basta consumarlo per lasciare fuori te. `policy drop` sulla catena forward impedisce che la macchina inoltri traffico se non glielo
 chiedi esplicitamente.
 
 ## Applicare e rendere persistente
@@ -92,6 +96,10 @@ nft -c -f /etc/nftables.conf      # -c = check: valida SENZA applicare
 systemctl enable --now nftables   # applica al boot e ora
 nft list ruleset                  # mostra il ruleset attivo
 ```
+
+Se sulla macchina c'è **Docker**, due avvertenze: `flush ruleset` cancella anche le sue regole, che tornano solo
+riavviandolo, e le porte pubblicate con `-p` passano dalla catena forward, non da input. Per tenerle locali pubblicale su
+`127.0.0.1:8080:80`.
 
 Come per SSH, **non chiuderti fuori**: se amministri da remoto, assicurati che la regola SSH sia
 presente *prima* di applicare un default drop, e tieni una sessione aperta.

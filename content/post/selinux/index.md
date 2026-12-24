@@ -3,7 +3,7 @@ title: "SELinux"
 description: "SELinux aggiunge a Linux il controllo d'accesso obbligatorio: una politica di sistema che nemmeno root può scavalcare, basata su etichette e regole su cosa ogni processo può toccare. Spaventa per la fama di 'cosa che rompe tutto e si disabilita', ma capirne modi, contesti e il flusso di troubleshooting lo rende un alleato potente. Enforcing, context e audit2allow."
 slug: "selinux"
 date: 2026-05-05T09:00:00+02:00
-lastmod: 2026-05-05T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
 tags:
@@ -32,7 +32,7 @@ links:
 Tutto ciò che abbiamo visto finora è **controllo discrezionale**: il proprietario di una risorsa
 decide, e root scavalca ogni controllo. Il limite è evidente — se un servizio che gira come root (o un
 processo che ottiene root) viene compromesso, il DAC non lo ferma. Il **controllo d'accesso obbligatorio
-(MAC)** aggiunge una politica di sistema che vale *sopra* il DAC e che **nemmeno root può aggirare**:
+(MAC)** aggiunge una politica di sistema che vale *sopra* il DAC e che vale **anche per root**:
 anche se un processo è root, può fare solo ciò che la politica SELinux consente al suo *tipo*. È un
 confinamento potentissimo — e la risposta sbagliata, `setenforce 0`, è anche la più diffusa.
 
@@ -52,6 +52,9 @@ ps -eZ | grep nginx                # contesto del processo
 La politica dice, in sostanza: "un processo `httpd_t` può leggere file `httpd_sys_content_t`". Se il
 web server (confinato in `httpd_t`) viene compromesso, **non** può leggere `/etc/shadow`
 (`shadow_t`) o scrivere ovunque: la politica glielo vieta, root o no.
+
+Vale per i processi **confinati**. L'amministratore che entra da console di solito è `unconfined_t`, e può anche spegnere
+SELinux: il confine protegge dai servizi compromessi, non da chi ha già il pieno controllo.
 
 ## I tre modi
 

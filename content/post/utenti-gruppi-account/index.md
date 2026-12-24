@@ -3,7 +3,7 @@ title: "Utenti, gruppi e account"
 description: "Ogni account è una potenziale via d'ingresso: gli account di servizio senza login, le password deboli, gli account dimenticati che restano attivi. Come leggere passwd e shadow, distinguere gli account di sistema da quelli umani, bloccare ciò che non deve accedere e tenere pulito l'elenco di chi può entrare."
 slug: "utenti-gruppi-account"
 date: 2026-01-20T09:00:00+01:00
-lastmod: 2026-01-20T09:00:00+01:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
 tags:
@@ -66,6 +66,11 @@ usermod -s /usr/sbin/nologin postgres
 passwd -l nomeutente
 passwd -S nomeutente          # stato: L = locked, P = password set, NP = nessuna password
 ```
+
+Due cose da sapere prima di usarli. Su Debian l'account `postgres` nasce con una shell, perché serve a chi amministra:
+con `nologin` smette di funzionare `su - postgres`, mentre `sudo -u postgres psql` continua ad andare. E `passwd -l`
+blocca **solo la password**: chi ha una chiave SSH entra lo stesso. Per chiudere davvero un account fallo scadere, con
+`chage -E 0 nomeutente`.
 
 Attenzione a `NP` (nessuna password): un account senza password che accetta login è un buco grave.
 

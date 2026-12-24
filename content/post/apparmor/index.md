@@ -3,7 +3,7 @@ title: "AppArmor"
 description: "AppArmor è l'altro controllo d'accesso obbligatorio di Linux, diffuso su Ubuntu e SUSE: confina i programmi con profili basati sui percorsi dei file, più leggibili delle etichette di SELinux. Profili in enforce o complain, come leggerli, scriverli e metterli a punto. Quando preferirlo e in cosa differisce da SELinux."
 slug: "apparmor"
 date: 2026-05-12T09:00:00+02:00
-lastmod: 2026-05-12T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
 tags:
@@ -61,10 +61,11 @@ aa-complain /etc/apparmor.d/usr.sbin.nginx   # mettilo in complain (diagnosi)
 
 I profili vivono in `/etc/apparmor.d/`. La sintassi è esplicita e leggibile:
 
-```text {hl_lines=[4,5,7]}
+```text {hl_lines=[5,6,8]}
 #include <tunables/global>
 /usr/local/bin/myapp {
   #include <abstractions/base>
+  /usr/local/bin/myapp mr,              # il programma stesso
   capability net_bind_service,          # può aprire porte basse
   /etc/myapp/** r,                      # legge la sua config
   /var/lib/myapp/** rw,                 # legge e scrive i suoi dati

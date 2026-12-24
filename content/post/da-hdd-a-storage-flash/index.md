@@ -3,7 +3,7 @@ title: "Da hard disk a memoria flash"
 description: "Dentro l'iPod Classic c'è un disco meccanico da 1,8 pollici: lento, fragile, rumoroso, e la causa numero uno dei guasti. Sostituirlo con un adattatore iFlash e una scheda SD lo rende silenzioso, resistente agli urti, più veloce e più leggero. È la mod che trasforma l'iPod, ed è solo questione di collegare due connettori."
 slug: "da-hdd-a-storage-flash"
 date: 2025-09-02T09:00:00+02:00
-lastmod: 2025-09-02T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Making
 tags:
@@ -24,7 +24,10 @@ links:
     website: https://www.iflash.xyz/
   - title: "iFixit — Sostituzione disco iPod Classic"
     description: "Come estrarre il disco originale e il suo cavo ZIF."
-    website: https://www.ifixit.com/Guide/iPod+Classic+Hard+Drive+Replacement/1
+    website: https://www.ifixit.com/Guide/iPod+Classic+Hard+Drive+Replacement/564
+  - title: "iFlash — Tabella di compatibilità"
+    description: "Limiti di spazio e di brani, modello per modello."
+    website: https://www.iflash.xyz/store/iflash-compatibility/
 ---
 
 ## La mod che cambia tutto
@@ -44,8 +47,9 @@ Non tutti gli iPod usano lo stesso connettore per il disco. Devi sapere quale ha
 determina quale adattatore comprare:
 
 ```text {hl_lines=[2,3]}
-iPod Video 5/5.5 gen             → connettore ATA a 50 pin (parallelo, più largo)
-iPod Classic 6/6.5/7 gen          → connettore ZIF/CE-ATA (cavo flat sottile)
+iPod 4ª gen e Photo               → connettore IDE a pettine: serve iFlash-ATA1
+iPod Video 5/5.5 e Classic        → cavo flat ZIF: iFlash-Solo, Quad e simili
+Classic 160 GB spesso (6ª gen)    → CE-ATA: serve ANCHE un cavo flat di ricambio
 iPod Mini                         → CF (Compact Flash) nativo
 ```
 
@@ -61,8 +65,8 @@ iFlash-Quad    → fino a 4 microSD (per capacità enormi, vedi capitolo 5)
 Scheda         → SDXC di marca (SanDisk/Samsung). Evita le fake dai marketplace dubbi!
 ```
 
-Per questo capitolo basta una **iFlash-Solo** con una SD da 128 o 256 GB: già più del disco originale,
-a una frazione dei consumi. Le capacità folli (multi-TB) le vediamo nel [capitolo
+Per questo capitolo basta una **iFlash-Solo** con una SD da 128 GB, o da 256 GB se il modello la vede tutta: i
+Classic di 6ª e 6.5ª generazione, con il firmware Apple, si fermano a **128 GB**. Le capacità folli (multi-TB) le vediamo nel [capitolo
 5]({{< relref "post/capacita-e-storage-massiccio" >}}).
 
 ## Lo scambio fisico
@@ -71,8 +75,8 @@ Con l'iPod aperto e la batteria già scollegata:
 
 ```text
 1. Solleva il disco dalla sua culla di gomma antiurto.
-2. Scollega il cavo del disco: per il ZIF, alza la linguetta nera del connettore e sfila il flat.
-   Per l'ATA a 50 pin, sfila dritto il disco dal pettine.
+2. Scollega il cavo del disco: alza la linguetta nera del connettore e sfila il flat.
+   (Sulla 4ª gen, con il pettine, il disco si sfila dritto.)
 3. Collega l'adattatore iFlash allo stesso cavo/connettore, nello stesso verso.
 4. Inserisci la scheda SD nell'adattatore (scatta).
 5. NON richiudere ancora: prima verifica che l'iPod riconosca il disco.
@@ -92,8 +96,8 @@ Una scheda vergine non ha ancora il sistema dell'iPod. Dopo l'assemblaggio:
 3. L'iPod si riavvia: ora è un iPod flash, pronto per la musica.
 ```
 
-Su Windows il formato sarà FAT32; su Mac, HFS+. Per librerie enormi conviene far gestire tutto a
-**Rockbox** (capitolo 6), che apre anche altre strade sul filesystem.
+Su Windows il formato sarà FAT32; su Mac, HFS+. Se pensi di installare **Rockbox** (capitolo 6), fai il
+ripristino da **Windows**: Rockbox legge solo FAT32.
 
 ## Perché l'autonomia sale
 
@@ -104,7 +108,7 @@ ci sta nel guscio liberato]({{< relref "post/sostituire-batteria-ipod" >}}), un 
 
 ## Conclusione
 
-Via il disco meccanico, dentro un adattatore iFlash con una SD: l'iPod diventa silenzioso, infrangibile,
+Via il disco meccanico, dentro un adattatore iFlash con una SD: l'iPod diventa silenzioso, resistente agli urti,
 più parco di corrente e più veloce — ed è solo questione di scollegare un cavo e collegarne un altro,
 senza saldature. Fatta questa, la domanda diventa inevitabile: quanto grande posso farlo diventare? La
 risposta — schede multiple, terabyte, i limiti del firmware — è il [prossimo

@@ -3,7 +3,7 @@ title: "Gestione dei segreti e KMS"
 description: "Password di database, token di terze parti, certificati: qualche segreto resta sempre inevitabile. Conservarli in chiaro nel codice o nelle variabili d'ambiente è un errore classico. I secrets manager li custodiscono cifrati, versionati e ruotabili, mentre il KMS gestisce le chiavi di cifratura con la crittografia a busta. Come funzionano e perché."
 slug: "gestione-segreti-e-kms"
 date: 2026-07-21T09:00:00+02:00
-lastmod: 2026-07-21T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Cloud
 tags:
@@ -72,8 +72,8 @@ Formalmente, con dati $D$, chiave dati $K$ e chiave master $M$:
 $$ C = \text{Enc}_K(D), \qquad K_{enc} = \text{Enc}_M(K) $$
 
 si archivia la coppia $(C, K_{enc})$ e la master $M$ resta sempre dentro il KMS. Il vantaggio: la
-chiave master, la più preziosa, non esce mai e non tocca mai i dati; ruotarla o revocarla ha effetto
-immediato; e i permessi d'uso delle chiavi passano per l'IAM, quindi puoi dire *chi* può decifrare
+chiave master, la più preziosa, non esce mai e non tocca mai i dati; revocarla blocca le nuove
+decifrature in pochi istanti, mentre ruotarla vale per i dati nuovi e non ricifra quelli vecchi; e i permessi d'uso delle chiavi passano per l'IAM, quindi puoi dire *chi* può decifrare
 *cosa* senza dare a nessuno la chiave in mano.
 
 ## Rotazione: il segreto che cambia

@@ -3,7 +3,7 @@ title: "Cifratura dei dischi con LUKS"
 description: "Un disco non cifrato è dati in chiaro per chiunque lo rimuova: laptop rubati, dischi dismessi, VM copiate. LUKS è lo standard di cifratura a riposo di Linux: cifra l'intero volume, chiede una passphrase (o chiave) all'avvio, ed è trasparente da lì in poi. Come funziona la cifratura a busta di LUKS, i comandi cryptsetup e cosa protegge davvero."
 slug: "cifratura-dischi-luks"
 date: 2026-04-21T09:00:00+02:00
-lastmod: 2026-04-21T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
 tags:
@@ -37,8 +37,8 @@ rumore invece di informazioni. Su Linux lo standard è **LUKS**.
 ## Come funziona LUKS (cifratura a busta)
 
 LUKS non cifra i dati direttamente con la tua passphrase. Usa una **master key** casuale per cifrare il
-volume, e la master key è a sua volta cifrata dalla passphrase (o da una keyfile) in uno degli otto
-**key slot**. Questo disaccoppiamento ha due vantaggi concreti: puoi **cambiare la passphrase** senza
+volume, e la master key è a sua volta cifrata dalla passphrase (o da una keyfile) in uno dei
+**key slot** (8 in LUKS1, fino a 32 in LUKS2). Questo disaccoppiamento ha due vantaggi concreti: puoi **cambiare la passphrase** senza
 ri-cifrare il disco (cambi solo lo slot), e puoi avere **più passphrase/chiavi** valide (slot diversi)
 per lo stesso volume.
 
@@ -75,6 +75,15 @@ cryptsetup luksChangeKey /dev/sdb1     # cambia una passphrase (senza ri-cifrare
 cryptsetup luksKillSlot /dev/sdb1 1    # revoca lo slot 1 (es. chiave compromessa)
 ```
 
+Fai subito anche una copia dell'intestazione, e tienila **fuori** da quel disco: se si rovina, i dati sono persi anche
+con la passphrase giusta.
+
+```bash
+cryptsetup luksHeaderBackup /dev/sdb1 --header-backup-file intestazione-sdb1.img
+```
+
+Chi ha quella copia e una vecchia passphrase può ancora aprire il disco, quindi va custodita come una chiave.
+
 Poter revocare uno slot è l'interruttore d'emergenza: se una chiave trapela, la elimini senza toccare
 i dati.
 
@@ -82,9 +91,10 @@ i dati.
 
 Perché un volume LUKS si apra all'avvio, si dichiara in `/etc/crypttab` e lo si monta da `/etc/fstab`:
 
-```text {hl_lines=[2,4]}
+```text {hl_lines=[3,5]}
 # /etc/crypttab   (nome  device  keyfile/none  opzioni)
-dati   UUID=xxxx-...   none   luks         # 'none' = chiede la passphrase all'avvio
+# 'none' = chiede la passphrase all'avvio
+dati   UUID=xxxx-...   none   luks
 # /etc/fstab
 /dev/mapper/dati   /mnt/dati   ext4   defaults,nosuid,nodev   0 2
 ```

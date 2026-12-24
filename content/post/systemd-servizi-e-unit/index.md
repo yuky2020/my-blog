@@ -3,7 +3,7 @@ title: "systemd: servizi e unit"
 description: "systemd governa cosa parte all'avvio e cosa resta in ascolto: ogni servizio di troppo è superficie d'attacco in più. Capire le unit, enable/disable/mask e come leggere lo stato è il prerequisito per ridurre ciò che gira e, nel capitolo successivo, per metterlo in gabbia. I comandi che contano per l'hardening."
 slug: "systemd-servizi-e-unit"
 date: 2026-03-03T09:00:00+01:00
-lastmod: 2026-03-03T09:00:00+01:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - DevOps
@@ -51,15 +51,17 @@ stampa, un demo Bluetooth, un resolver mDNS. Ogni "no" è superficie d'attacco r
 Una unit di servizio è un file `.ini`. Quelle del sistema stanno in `/usr/lib/systemd/system/`; le tue
 personalizzazioni in `/etc/systemd/system/` (che ha la precedenza).
 
-```text {hl_lines=[6,9]}
+```text {hl_lines=[6,10]}
 # /etc/systemd/system/myapp.service
 [Unit]
 Description=La mia applicazione
+Wants=network-online.target
 After=network-online.target
 
 [Service]
 ExecStart=/usr/local/bin/myapp --config /etc/myapp.yml
-User=myapp                 # NON girare da root: account dedicato (vedi cap. 2)
+# NON girare da root: account dedicato (vedi cap. 2)
+User=myapp
 Restart=on-failure
 
 [Install]
@@ -79,7 +81,7 @@ systemctl mask cups.service           # lo "blinda": non può essere avviato in 
 
 La differenza che conta: **disable** toglie l'avvio automatico ma qualcosa può ancora avviarlo (una
 dipendenza, un socket). **mask** crea un link a `/dev/null`: il servizio è *impossibile* da avviare
-finché non lo smaschera. Per i servizi che vuoi davvero fuori gioco, `mask` è la scelta sicura.
+finché non lo sblocchi con `unmask`. Per i servizi che vuoi davvero fuori gioco, `mask` è la scelta sicura.
 
 ## Socket e timer: attivazione pigra
 
