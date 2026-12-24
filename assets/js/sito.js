@@ -40,6 +40,25 @@
     const d = document.createElement("div"); d.className = "scorri"; t.before(d); d.append(t);
   });
 
+  // Capitoli letti: restano solo in questo browser.
+  const leggi = () => { try { return JSON.parse(localStorage.getItem("letti")) || []; } catch (e) { return []; } };
+  const vicini = $("#vicini");
+  if (vicini) new IntersectionObserver((e, o) => {
+    if (!e.some((x) => x.isIntersecting)) return;
+    o.disconnect();
+    try { localStorage.setItem("letti", JSON.stringify([...new Set([...leggi(), location.pathname])])); } catch (e) {}
+  }).observe(vicini);
+  const riprendi = $("#riprendi");
+  if (riprendi) {
+    const letti = new Set(leggi()), cap = JSON.parse(riprendi.dataset.capitoli), fatti = cap.filter((u) => letti.has(u)).length;
+    document.querySelectorAll(".testo a").forEach((a) => { if (letti.has(a.pathname) && cap.includes(a.pathname)) a.classList.add("letto"); });
+    if (fatti) {
+      const n = cap.findIndex((u) => !letti.has(u)), l = $("#letti");
+      l.hidden = false; l.textContent = `${fatti} di ${cap.length} letti`;
+      if (n >= 0) { riprendi.href = cap[n]; riprendi.textContent = `Riprendi dal capitolo ${n + 1}`; } else riprendi.textContent = "Rileggi dal capitolo 1";
+    }
+  }
+
   // Disqus carica solo su richiesta.
   const com = $("#commenti");
   if (com) com.onclick = () => {

@@ -1,0 +1,16 @@
+{{- /* Mappa delle serie: "capitoli" (serie -> pagine in ordine) e "di" (capitolo -> serie). Si usa con partialCached. */ -}}
+{{- $capitoli := dict -}}{{- $di := dict -}}
+{{- range $serie, $slug := site.Data.capitoli -}}
+  {{- $v := slice -}}
+  {{- range $slug -}}
+    {{- with site.GetPage (printf "/post/%s" .) -}}{{- $v = $v | append . -}}{{- else -}}{{- errorf "data/capitoli.yaml: %s non esiste" . -}}{{- end -}}
+  {{- end -}}
+  {{- $capitoli = merge $capitoli (dict $serie $v) -}}
+{{- end -}}
+{{- $rete := slice -}}
+{{- range (where (where site.RegularPages "Section" "post") "Params.hidden" "!=" true).ByDate -}}
+  {{- if and (ne .Params.slug "network-security-roadmap") (in .RawContent "network-security-roadmap") -}}{{- $rete = $rete | append . -}}{{- end -}}
+{{- end -}}
+{{- $capitoli = merge $capitoli (dict "network-security-roadmap" $rete) -}}
+{{- range $serie, $v := $capitoli -}}{{- range $v -}}{{- $di = merge $di (dict .RelPermalink $serie) -}}{{- end -}}{{- end -}}
+{{- return dict "capitoli" $capitoli "di" $di -}}

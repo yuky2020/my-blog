@@ -28,6 +28,12 @@
 <meta name="twitter:image" content="{{ $img }}">
 {{ range .AlternativeOutputFormats }}<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink | safeURL }}" title="{{ site.Title }}">
 {{ end }}
+{{ partial "dati-strutturati.html" . }}
+{{- with site.Params.pubblicita }}{{ with .editore }}
+{{- (resources.FromString "ads.txt" (printf "google.com, %s, DIRECT, f08c47fec0942fa0\n" .)).Publish }}
+{{- if and $.IsPage (eq $.Section "post") }}
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-{{ . }}" crossorigin="anonymous"></script>{{ end }}
+{{- end }}{{ end }}
 {{- $js := resources.Get "js/sito.js" | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" defer></script>
 {{- $t := resources.Get "js/terminale.js" | minify | fingerprint }}

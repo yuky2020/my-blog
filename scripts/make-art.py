@@ -190,10 +190,21 @@ def blocchi(p):
     return U(*d)
 
 
+def telefono(p):
+    p = rot(rot(rot(p, "z", -0.22), "y", 0.5), "x", -0.12)
+    q = at(p, -.22, -.08)
+    corpo = np.maximum(box(q, .5, .98, .085, .1), -box(at(q, 0, 0, -.1), .42, .86, .04, .05))
+    tasto = box(at(q, 0, -.55, -.07), .24, .09, .03, .03)
+    c = at(p, .12, .25)
+    onde = [np.maximum(torus(c, r, .045), np.abs(np.arctan2(c[1], c[0])) * r - .62 * r) for r in (.5, .78, 1.06)]
+    spunta = U(seg(q, (-.2, .22, -.09), (-.05, .06, -.09), .05), seg(q, (-.05, .06, -.09), (.22, .42, -.09), .05))
+    return U(corpo, tasto, spunta, *onde)
+
+
 SCENE = dict(cavo=cavo, varco=varco, chiave=chiave, ingranaggi=ingranaggi, vaso=vaso, nuvola=nuvola, pinguino=pinguino, ipod=ipod,
-             robot=robot, chip=chip, rete=rete, amo=amo, blocchi=blocchi)
+             robot=robot, chip=chip, rete=rete, amo=amo, blocchi=blocchi, telefono=telefono)
 ZOOM = dict(cavo=1.75, varco=1.5, chiave=1.55, ingranaggi=1.5, vaso=1.45, nuvola=1.5, pinguino=1.5, ipod=1.6,
-            robot=1.55, chip=1.5, rete=1.5, amo=1.6, blocchi=1.6)
+            robot=1.55, chip=1.5, rete=1.5, amo=1.6, blocchi=1.6, telefono=1.45)
 
 
 def march(f, w, h, zoom):

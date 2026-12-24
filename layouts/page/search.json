@@ -1,5 +1,6 @@
+{{- /* "c" contiene ogni parola una volta sola: la ricerca non cambia, il file pesa molto meno. */ -}}
 {{- $r := slice -}}
 {{- range (where (where site.RegularPages "Section" "post") "Params.hidden" "!=" true).ByDate.Reverse -}}
-{{- $r = $r | append (dict "t" .Title "u" .RelPermalink "d" (.Date | time.Format "2 Jan 2006") "a" (index (.Params.categories | default (slice "")) 0) "s" (.Description | default "") "k" (delimit (.Params.tags | default slice) " ") "c" (.Plain | htmlUnescape)) -}}
+{{- $r = $r | append (dict "t" .Title "u" .RelPermalink "d" (.Date | time.Format "2 Jan 2006") "a" (index (.Params.categories | default (slice "")) 0) "s" (.Description | default "") "k" (delimit (.Params.tags | default slice) " ") "c" (delimit (uniq (split (replaceRE "[\\s\"“”«»(),;:!?|{}\\[\\]<>=*'’`]+" " " (.Plain | htmlUnescape | lower)) " ")) " ")) -}}
 {{- end -}}
 {{- $r | jsonify -}}

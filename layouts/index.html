@@ -43,13 +43,14 @@
 <section class="largo blocco" id="serie">
   <h2 class="titolo">Le serie</h2>
   <div class="serie">
+    {{- $mappa := partialCached "mappa-serie.html" . }}
     {{- range site.Data.serie }}
     {{- with site.GetPage (printf "/post/%s" .slug) }}{{ else }}{{ errorf "serie senza pagina: %s" .slug }}{{ end }}
     <a class="scheda" href="/p/{{ .slug }}/" style="--c:{{ .colore | safeCSS }}">
       <span class="tavola"><span class="disegno" style="{{ printf "--d:url(/art/%s.webp)" .disegno | safeCSS }}"></span></span>
       <h3>{{ .titolo }}</h3>
       <p>{{ .testo }}</p>
-      <span class="quanti">{{ .quanti }}</span>
+      <span class="quanti">{{ len (index $mappa.capitoli .slug) }} capitoli</span>
     </a>
     {{- end }}
   </div>
