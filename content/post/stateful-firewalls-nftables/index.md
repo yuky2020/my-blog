@@ -3,7 +3,7 @@ title: "Firewall stateful con nftables"
 description: "Da iptables a nftables: come conntrack segue lo stato delle connessioni, e come scrivere un firewall che implementa i confini di fiducia del threat model senza regole di ritorno."
 slug: "stateful-firewalls-nftables"
 date: 2026-08-18T09:00:00+02:00
-lastmod: 2026-08-18T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -73,7 +73,7 @@ La regola d'oro di ogni firewall stateful sta in una riga: **accetta ciò che è
 Questo è il firewall di un host o di un gateway. nftables usa un unico file, con una sintassi più
 leggibile di iptables.
 
-```nftables {hl_lines=[8,9,10,15]}
+```nftables {hl_lines=[6,8,9,14]}
 #!/usr/sbin/nft -f
 flush ruleset
 
@@ -86,6 +86,7 @@ table inet filter {
         iif lo accept                                       # il traffico di loopback è sempre ok
 
         ip protocol icmp icmp type echo-request limit rate 5/second accept
+        icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-advert, packet-too-big } accept   # senza, IPv6 si ferma
         tcp dport 22 ct state new accept                    # SSH: solo pacchetti nuovi
     }
 
@@ -95,6 +96,8 @@ table inet filter {
         ct state invalid drop
         # DMZ (10.0.1.0/24) non deve raggiungere la LAN (10.0.10.0/24) -> minaccia T5
         ip saddr 10.0.1.0/24 ip daddr 10.0.10.0/24 drop
+        # la LAN può aprire connessioni verso l'esterno e verso la DMZ
+        ip saddr 10.0.10.0/24 ct state new accept
     }
 
     chain output {
@@ -105,14 +108,14 @@ table inet filter {
 
 Le righe che contano:
 
-- `policy drop` (riga 8 e la gemella nella catena forward): il default è **negare**. Tutto ciò che
+- `policy drop` (riga 6 e la gemella nella catena forward): il default è **negare**. Tutto ciò che
   non è esplicitamente permesso viene scartato. È l'opposto di "apri e poi chiudi i buchi".
-- `ct state established,related accept` (riga 9): è la riga che rende il firewall stateful.
+- `ct state established,related accept` (riga 8): è la riga che rende il firewall stateful.
   Le risposte passano senza regole di ritorno.
-- `ct state invalid drop` (riga 10): scarta pacchetti che non appartengono a nessuna connessione
+- `ct state invalid drop` (riga 9): scarta pacchetti che non appartengono a nessuna connessione
   valida, come certi scan.
-- `tcp dport 22 ct state new accept` (riga 15): SSH è permesso solo come **nuova** connessione.
-  Nota che non serve nessuna regola per far tornare le risposte: le gestisce già la riga 9.
+- `tcp dport 22 ct state new accept` (riga 14): SSH è permesso solo come **nuova** connessione.
+  Nota che non serve nessuna regola per far tornare le risposte: le gestisce già la riga 8.
 
 Si carica e si ispeziona così:
 
@@ -126,9 +129,12 @@ conntrack -L               # elenca le connessioni tracciate in tempo reale
 
 Un classico scan `nmap -sA` (ACK scan) invia pacchetti ACK senza una connessione sottostante, per
 capire quali porte sono filtrate. Su un firewall stateless mal scritto, che accetta gli ACK
-"perché sembrano risposte", lo scan mappa la rete. Su quello sopra, quei pacchetti cadono in
-`ct state invalid` o non trovano una connessione `established`, e vengono scartati. Lo scan non
-ottiene informazioni.
+"perché sembrano risposte", lo scan mappa la rete. Su quello sopra, un ACK isolato non
+trova una connessione `established` e la policy `drop` lo scarta. C'è un'eccezione: di default Linux
+(`net.netfilter.nf_conntrack_tcp_loose=1`) considera quell'ACK `new`, non `invalid`, per poter
+riprendere connessioni già in corso. Sulla porta 22, dove `new` è ammesso, il pacchetto quindi passa e
+lo scan riceve un RST. Con `sysctl -w net.netfilter.nf_conntrack_tcp_loose=0` diventa `invalid` e
+viene scartato anche lì.
 
 ```bash
 # dal nodo attacker, contro il gateway: lo scan non deve rivelare nulla
@@ -155,7 +161,7 @@ Nel lab containerlab, sul nodo `gateway`:
 2. Da `victim`, aprite una connessione in uscita (`curl` verso un servizio sul gateway) e guardate
    `conntrack -L` sul gateway: la connessione appare come `ESTABLISHED`.
 3. Da `attacker`, provate `nmap -sA 10.0.0.1` e poi `nmap -sS 10.0.0.1`.
-4. Osservate quali pacchetti incrementano il contatore `invalid` (`nft list ruleset` mostra i
+4. Ripetete `-sA` con `nf_conntrack_tcp_loose=0` e osservate quali pacchetti incrementano il contatore `invalid` (`nft list ruleset` mostra i
    contatori se aggiungete `counter` alle regole).
 
 {{< rawhtml >}}

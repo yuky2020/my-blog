@@ -3,7 +3,7 @@ title: "HTTP/2 Rapid Reset: quando il limite sugli stream non basta"
 description: "CVE-2023-44487: aprire e annullare stream HTTP/2 in sequenza aggira MAX_CONCURRENT_STREAMS e produce DDoS da milioni di richieste al secondo. Come funziona l'attacco, perché rompe il modello di costo e come limitare i reset lato server e proxy."
 slug: "http2-rapid-reset"
 date: 2026-12-08T09:00:00+02:00
-lastmod: 2026-12-08T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -84,13 +84,13 @@ La mitigazione non è un singolo patch ma un insieme di contatori aggiuntivi, og
 
 Esempio di configurazione NGINX (dalla versione con la mitigazione, 1.25.3+):
 
-```nginx {hl_lines=[3,4,5]}
+```nginx {hl_lines=[4,6,9]}
 http {
+    limit_req_zone $binary_remote_addr zone=h2reset:10m rate=50r/s;
     server {
         http2_max_concurrent_streams 100;   # limite "classico", insufficiente da solo
         # mitigazioni introdotte per CVE-2023-44487:
         keepalive_requests 1000;            # chiude la connessione dopo troppe richieste
-        limit_req_zone $binary_remote_addr zone=h2reset:10m rate=50r/s;
 
         location / {
             limit_req zone=h2reset burst=20 nodelay;
@@ -115,18 +115,21 @@ Altre misure complementari:
 
 ## Lab
 
-Verifica se un server HTTP/2 che gestisci risponde correttamente a un flusso di reset usando `h2load` (parte di `nghttp2`), con un numero di richieste molto superiore al limite di concorrenza dichiarato, e osserva se la connessione viene chiusa prima di esaurire le risorse lato server:
+`h2load` (parte di `nghttp2`) genera carico HTTP/2, ma **non** invia `RST_STREAM`: non riproduce Rapid Reset. Serve però a verificare che i limiti configurati sopra intervengano davvero. Su un server tuo:
 
 ```bash
-h2load -n 100000 -c 1 -m 100 --rate=1 https://target.example.com/
+h2load -n 5000 -c 1 -m 100 https://server-di-prova.example/
 ```
 
-Confronta il comportamento con `curl --http2 -v` su una singola richiesta per leggere `SETTINGS_MAX_CONCURRENT_STREAMS` annunciato dal server, e cerca nei log se esiste un contatore o un messaggio di chiusura legato a troppi `RST_STREAM`.
+1. Quante richieste ricevono una risposta `2xx` e quante un errore?
+2. Che cosa succede alla connessione dopo 1000 richieste?
+3. Perché questo test non dimostra che il server è protetto da Rapid Reset? Che cosa bisogna controllare?
 
 {{< rawhtml >}}
 <details><summary>Soluzione</summary>
-
-<p>Un server vulnerabile accetta il traffico senza differenze visibili rispetto a un carico normale: la CPU e le connessioni al backend salgono in proporzione al numero di richieste inviate, non al numero di stream concorrenti configurato. Un server mitigato, invece, dopo poche centinaia o migliaia di reset in rapida sequenza risponde con un frame <code>GOAWAY</code> e chiude la connessione TCP, oppure applica un rate limit che fa comparire risposte <code>429</code> prima che il backend venga saturato. La differenza si vede confrontando il numero di richieste effettivamente arrivate al backend (nei log applicativi) con il numero di richieste inviate da <code>h2load</code>: se sono quasi identiche nonostante un tasso di reset elevatissimo, il server non ha la mitigazione attiva.</p>
+<p><strong>1.</strong> Passano le prime (il <code>burst</code> di 20 più 50 al secondo); le altre ricevono <code>503</code>, il codice predefinito di <code>limit_req</code>, e non arrivano al backend. Lo si conferma confrontando il riepilogo di <code>h2load</code> con i log dell'applicazione.</p>
+<p><strong>2.</strong> NGINX chiude la connessione con un <code>GOAWAY</code> quando raggiunge <code>keepalive_requests</code>: un client vero ne apre un'altra, e ogni nuova connessione costa un handshake TLS.</p>
+<p><strong>3.</strong> Perché tutte le richieste arrivano in fondo: nessuno stream viene annullato. La difesa specifica è il contatore dei reset dentro il server, quindi si controlla che la <strong>versione</strong> installata contenga la correzione per CVE-2023-44487, leggendo l'avviso di sicurezza del produttore o della distribuzione.</p>
 </details>
 {{< /rawhtml >}}
 
@@ -134,4 +137,4 @@ Confronta il comportamento con `curl --http2 -v` su una singola richiesta per le
 
 HTTP/2 Rapid Reset ha reso visibile un'assunzione implicita di molte implementazioni: che il costo di una richiesta sia proporzionale al numero di stream aperti in un dato istante. Il reset rompe quell'assunzione separando "slot occupato" da "lavoro svolto". La difesa efficace sposta il conteggio dal numero di stream concorrenti al tasso di eventi (reset, nuove richieste) nel tempo, e tratta la connessione TCP sottostante, non il singolo stream, come unità da proteggere quando il comportamento diventa anomalo.
 
-**Prossimo nella serie:** … · [Torna alla roadmap]({{< relref "post/network-security-roadmap" >}})
+[Torna alla roadmap]({{< relref "post/network-security-roadmap" >}})

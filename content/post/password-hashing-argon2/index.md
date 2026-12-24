@@ -90,6 +90,8 @@ Obiettivo: un singolo hash impiega ~0,1–0,5s e usa decine di MB di RAM
 Rivaluta i parametri periodicamente: l'hardware migliora, il costo va alzato.
 ```
 
+Come punto di partenza, OWASP indica per Argon2id almeno 19 MiB di memoria, 2 iterazioni e parallelismo 1.
+
 Il parametro va scelto in base alla *tua* infrastruttura: abbastanza alto da far male all'attaccante,
 abbastanza basso da non rendere lento il login legittimo né esporti a un DoS. E va rivisto nel tempo.
 

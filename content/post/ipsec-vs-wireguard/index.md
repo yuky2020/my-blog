@@ -3,7 +3,7 @@ title: "IPsec contro WireGuard"
 description: "Due modi di costruire un tunnel cifrato: la suite IPsec, potente e complessa, e WireGuard, minimale e veloce. Come funzionano, in cosa differiscono e quando scegliere l'uno o l'altro."
 slug: "ipsec-vs-wireguard"
 date: 2026-09-22T09:00:00+02:00
-lastmod: 2026-09-22T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -154,7 +154,8 @@ Nel lab containerlab, due nodi che simulano due sedi separate da una rete "non f
 controlli di congestione e due ritrasmissioni annidati che si combattono, con prestazioni che
 crollano quando la rete perde pacchetti. UDP non ha controllo di congestione né ritrasmissione, così
 il TCP interno gestisce da solo il suo recupero errori end-to-end, come se il tunnel non ci fosse.
-È lo stesso motivo per cui anche IPsec/ESP e la maggior parte delle VPN serie preferiscono UDP.</p>
+Per lo stesso motivo la maggior parte delle VPN evita TCP: IPsec usa ESP, che è un protocollo IP a sé
+(numero 50), e lo incapsula in UDP 4500 solo quando c'è un NAT in mezzo.</p>
 </details>
 {{< /rawhtml >}}
 

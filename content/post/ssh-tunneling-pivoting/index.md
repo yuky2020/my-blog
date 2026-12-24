@@ -3,7 +3,7 @@ title: "SSH tunneling e pivoting: port forwarding, ProxyJump e come limitarli"
 description: "Local, remote e dynamic forwarding di SSH come strumento di amministrazione e come canale di pivoting: come funzionano, come si vedono e come si restringono con sshd_config, ProxyJump e nftables."
 slug: "ssh-tunneling-pivoting"
 date: 2026-11-24T09:00:00+02:00
-lastmod: 2026-11-24T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -59,9 +59,9 @@ flowchart LR
     FW{{Firewall perimetrale}} -.-> P
 ```
 
-Il costo prestazionale è noto: quando dentro il tunnel passa a sua volta TCP si ha il fenomeno del *TCP-over-TCP*, in cui due controlli di congestione e due timer di ritrasmissione interagiscono male. Con la stima di Mathis il throughput di un flusso è
+I forward `-L`, `-R` e `-D` **non** soffrono di *TCP-over-TCP*: SSH termina la connessione TCP da un lato, trasporta solo i byte e ne apre un'altra dall'altro lato. Il problema, con due controlli di congestione annidati, riguarda solo i tunnel di livello 3 (`ssh -w`). Resta però un limite: tutti i canali condividono una sola connessione, quindi una perdita li rallenta tutti. Con la stima di Mathis il throughput di un flusso è
 $$\text{BW} \le \frac{\text{MSS}}{\text{RTT}}\cdot\frac{C}{\sqrt{p}}$$
-con $p$ probabilità di perdita e $C\approx 1{,}22$. Su un canale con perdita, il flusso interno e quello esterno si penalizzano a vicenda, e questo spiega perché un pivot SSH è lento per i trasferimenti grandi ma perfetto per scansioni e accessi interattivi.
+con $p$ probabilità di perdita e $C\approx 1{,}22$. Tutto il traffico del pivot passa da quell'unico flusso, e questo spiega perché un pivot SSH è lento per i trasferimenti grandi ma perfetto per scansioni e accessi interattivi.
 
 ## L'attacco
 
@@ -132,18 +132,18 @@ Con containerlab (o tre namespace) costruisci: `attacker` → `dmz` → `db`, do
 
 1. Raggiungi `db:5432` da `attacker` con un local forward.
 2. Applica la configurazione `sshd_config` sopra su `dmz` e ripeti: cosa cambia nei log?
-3. Prova un remote forward dall'host `db` verso `attacker`: è bloccato? Da quale direttiva?
+3. Prova un remote forward dall'host `db` verso `attacker`: è bloccato? Da che cosa?
 
 {{< rawhtml >}}
 <details><summary>Soluzione</summary>
 <p>1. <code>ssh -N -L 5433:db:5432 utente@dmz</code> e poi <code>psql -h 127.0.0.1 -p 5433</code>: funziona perché il firewall vede solo la connessione sulla 22.</p>
 <p>2. Con <code>AllowTcpForwarding no</code> il client riceve <em>administratively prohibited: open failed</em> e in <code>journalctl -u ssh</code> compare il rifiuto del canale <code>direct-tcpip</code>. Solo gli utenti del gruppo <code>dbadmin</code> passano, e solo verso <code>10.0.2.5:5432</code>.</p>
-<p>3. Il <code>-R</code> viene rifiutato dal server di destinazione se <code>AllowTcpForwarding</code> è <code>no</code> o <code>local</code>; il blocco in uscita di <code>db</code> verso Internet lo ferma comunque a livello di rete.</p>
+<p>3. Nessuna direttiva di <code>dmz</code> o di <code>db</code> lo ferma: a decidere è l'<code>sshd</code> di destinazione, che qui è dell'attaccante e quindi lo accetta. Lo blocca solo la rete: qui l'assenza di un percorso da <code>db</code> verso <code>attacker</code>, in generale il <strong>filtro in uscita</strong>.</p>
 </details>
 {{< /rawhtml >}}
 
 ## Conclusione
 
-Il tunneling SSH non è una vulnerabilità: è una funzione del protocollo che diventa un rischio quando il forwarding è aperto per default e l'host che lo ospita è raggiungibile da Internet. Chiudilo globalmente, riaprilo per utente e destinazione, vincola i bastion a `ProxyJump` e filtra il traffico in uscita. Con questi tre livelli un host compromesso smette di essere un trampolino.
+Il tunneling SSH non è una vulnerabilità: è una funzione del protocollo che diventa un rischio quando il forwarding è aperto per default e l'host che lo ospita è raggiungibile da Internet. Chiudilo globalmente, riaprilo per utente e destinazione, vincola i bastion a `ProxyJump` e filtra il traffico in uscita. Ricorda che <code>sshd_config</code> governa solo chi entra nel tuo server: un utente con una shell può usare altri strumenti, e un <code>-R</code> verso l'esterno lo ferma solo il filtro in uscita. Con questi livelli un host compromesso smette di essere un trampolino.
 
 **Prossimo nella serie:** altri approfondimenti sul perimetro e sull'accesso remoto · [Torna alla roadmap]({{< relref "post/network-security-roadmap" >}})

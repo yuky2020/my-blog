@@ -3,7 +3,7 @@ title: "DNS rebinding: quando il browser attacca la tua rete interna"
 description: "La same-origin policy si fida del nome, non dell'indirizzo IP: con un DNS malevolo una pagina web può parlare con router, NAS e API locali. Come funziona il rebinding, come si simula e come si blocca con Unbound, dnsmasq e controllo dell'header Host."
 slug: "dns-rebinding-attacks"
 date: 2026-11-17T09:00:00+02:00
-lastmod: 2026-11-17T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -127,13 +127,15 @@ Si difende su tre livelli: resolver, server, browser.
 
 **1. Il resolver scarta risposte pubbliche che puntano a indirizzi privati.** Con Unbound:
 
-```yaml {hl_lines=[2,3,4,5,8]}
+```yaml {hl_lines=[2,3,4,5,10]}
 server:
     private-address: 10.0.0.0/8
     private-address: 172.16.0.0/12
     private-address: 192.168.0.0/16
     private-address: 127.0.0.0/8
+    private-address: 169.254.0.0/16
     private-address: fd00::/8
+    private-address: fe80::/10
     # eccezione: la tua zona interna legittima
     private-domain: "corp.example"
 ```
@@ -142,7 +144,6 @@ Con `dnsmasq` l'equivalente è:
 
 ```ini {hl_lines=[1,2]}
 stop-dns-rebind
-rebind-localhost-ok
 rebind-domain-ok=/corp.example/
 ```
 
@@ -164,7 +165,8 @@ server {
 
 **3. Autenticazione sempre, anche in LAN**, e HTTPS: un certificato per `nas.corp.example` non è valido
 per `evil.example`, quindi il rebinding fallisce nel handshake TLS. I browser moderni aggiungono
-protezioni come *Private Network Access* per le richieste da siti pubblici verso reti private, ma non
+protezioni per le richieste da siti pubblici verso reti private (Chrome, abbandonato *Private Network Access*, chiede
+un permesso esplicito all'utente: *Local Network Access*), ma non
 vanno considerate l'unica barriera.
 
 ## Lab

@@ -104,6 +104,9 @@ openssl s_client -connect www.example.com:443 -servername www.example.com </dev/
   | openssl x509 -noout -issuer -ext subjectAltName,ct_precert_scts
 ```
 
+Se non compare nessun SCT, il certificato non viene da una CA pubblica: spesso è una
+[TLS inspection]({{< relref "post/tls-inspection-forward-proxy" >}}) sulla rete da cui state provando.
+
 La lezione per il red team è che i nomi interni *non vanno* in certificati pubblici; per il blue team
 è che ogni emissione inattesa è un allarme.
 
@@ -128,13 +131,14 @@ chi falsifica il DNS falsifica anche la policy.
 Per il monitoring si può interrogare il log in modo continuo, per esempio con uno script che avvisa sui
 nomi non in inventario:
 
-```bash {hl_lines=[3,6]}
+```bash {hl_lines=[3,7]}
 #!/usr/bin/env bash
 DOMAIN=example.com
 KNOWN=/etc/ct/known-names.txt
-curl -s "https://crt.sh/?q=%25.${DOMAIN}&output=json" | jq -r '.[].name_value' | sort -u > /tmp/seen.txt
+SEEN=$(mktemp); trap 'rm -f "$SEEN"' EXIT
+curl -s "https://crt.sh/?q=%25.${DOMAIN}&output=json" | jq -r '.[].name_value' | sort -u > "$SEEN"
 # righe presenti nel log ma non nell'inventario
-comm -13 <(sort "$KNOWN") /tmp/seen.txt | tee /dev/stderr | grep -q . && echo "ALERT: certificati inattesi"
+comm -13 <(sort "$KNOWN") "$SEEN" | tee /dev/stderr | grep -q . && echo "ALERT: certificati inattesi"
 ```
 
 Alternative più robuste: servizi di monitor gratuiti e le funzioni di alerting delle CA. Il browser fa

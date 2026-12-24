@@ -117,7 +117,7 @@ Chi gestisce un server può pubblicare ECH; chi gestisce una rete deve capire co
 ad esempio con un front-end che supporta ECH (OpenSSL 4.0 ne ha il supporto; nginx e Apache dipendono
 dalla build), si genera la chiave e si pubblica il record:
 
-```bash {hl_lines=[2,5,6]}
+```bash {hl_lines=[2,5]}
 # genera la ECHConfig (formato PEM) per il public_name
 openssl ech -public_name cdn.example -out sito.ech
 

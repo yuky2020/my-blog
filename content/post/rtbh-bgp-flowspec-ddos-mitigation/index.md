@@ -3,7 +3,7 @@ title: "RTBH e BGP Flowspec: fermare un DDoS prima che saturi il link"
 description: "Quando l'attacco volumetrico satura l'uplink nessun firewall locale può aiutare: serve filtrare a monte. Come funzionano il blackhole remoto (RFC 5635, RFC 7999) e BGP Flowspec (RFC 8955), con configurazioni FRRouting e BIRD."
 slug: "rtbh-bgp-flowspec-ddos-mitigation"
 date: 2026-11-03T09:00:00+02:00
-lastmod: 2026-11-03T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -83,9 +83,9 @@ Il rischio non è un exploit ma l'uso improprio del meccanismo, e va modellato c
   raggiunto il suo scopo, anche se la rete è salva. Per questo conviene mitigare con Flowspec o scrubbing
   quando possibile.
 - **Annunci non autorizzati.** Se il provider accetta una community di blackhole da chiunque, un cliente
-  (o un sessione BGP compromessa) può far sparire prefissi altrui. Per questo i prefissi accettati
+  (o una sessione BGP compromessa) può far sparire prefissi altrui. Per questo i prefissi accettati
   devono essere validati contro l'IRR e [RPKI]({{< relref "post/bgp-security-rpki" >}}).
-- **Prefissi troppo larghi.** Un `/24` marcato `BLACKHOLE` invece di un `/32` toglie dalla rete mille host.
+- **Prefissi troppo larghi.** Un `/24` marcato `BLACKHOLE` invece di un `/32` toglie dalla rete 256 indirizzi.
 
 Si verifica da un router cliente che l'annuncio sia partito e che il vicino lo abbia accettato:
 
@@ -99,7 +99,7 @@ vtysh -c "show bgp neighbors 192.0.2.1 advertised-routes"
 Lato cliente, con FRRouting, si prepara in anticipo una route-map che marca il `/32` e un next-hop di scarto,
 così durante l'attacco basta un comando:
 
-```text {hl_lines=[2,3,8,9]}
+```text {hl_lines=[2,5,16]}
 ! 1. route statica di scarto, marcata e annunciata
 ip route 198.51.100.10/32 Null0 tag 666
 route-map RTBH permit 10
@@ -114,10 +114,12 @@ router bgp 64500
   neighbor 192.0.2.1 prefix-list RTBH-OUT out
  exit-address-family
 !
-ip prefix-list RTBH-OUT permit 198.51.100.0/24 ge 32
+ip prefix-list RTBH-OUT seq 5 permit 198.51.100.0/24
+ip prefix-list RTBH-OUT seq 10 permit 198.51.100.0/24 ge 32
 ```
 
-La prefix-list `ge 32` garantisce che escano solo `/32` interni al proprio blocco, mai route più larghe.
+La prefix-list lascia uscire l'annuncio normale del blocco (`seq 5`, senza il quale sparirebbe l'intera rete) e i soli
+`/32` interni al blocco (`seq 10`), niente altro.
 Lato provider (o su un proprio edge con BIRD) si accetta la community solo da sessioni fidate e solo per
 prefissi del cliente:
 

@@ -3,7 +3,7 @@ title: "Sicurezza del DNS: DNSSEC e DoH"
 description: "Il DNS è in chiaro e si fida di chi risponde: cache poisoning e intercettazione sono facili. DNSSEC autentica le risposte, DoH e DoT le cifrano. Due problemi diversi, due soluzioni diverse."
 slug: "dns-security-dnssec-doh"
 date: 2026-09-08T09:00:00+02:00
-lastmod: 2026-09-08T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -126,17 +126,18 @@ resolver che valida DNSSEC, raggiunto via DoT/DoH.
 
 Nel lab si costruisce con `unbound`:
 
-```text {hl_lines=[2,5]}
+```text {hl_lines=[3,7,8]}
 server:
+    tls-cert-bundle: "/etc/ssl/certs/ca-certificates.crt"
     auto-trust-anchor-file: "/var/lib/unbound/root.key"   # abilita la validazione DNSSEC
     # ... ascolto su localhost ...
 forward-zone:
     name: "."
     forward-tls-upstream: yes                              # inoltra agli upstream via DoT
-    forward-addr: 1.1.1.1@853
+    forward-addr: 1.1.1.1@853#cloudflare-dns.com           # il nome dopo # fa verificare il certificato
 ```
 
-La prima riga evidenziata attiva la validazione DNSSEC (problema 1); la seconda cifra l'inoltro
+La prima riga evidenziata attiva la validazione DNSSEC (problema 1); le altre cifrano e autenticano l'inoltro
 verso l'upstream con DoT (problema 2).
 
 ## Lab

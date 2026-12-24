@@ -17,7 +17,7 @@ image: "cover.png"
 
 The Border Gateway Protocol (BGP) is the routing protocol that is used to exchange routing information between autonomous systems (ASes) on the internet. BGP is a very important protocol, but it is also a very insecure protocol. There are a number of different attacks that can be used to disrupt BGP, such as BGP hijacking and BGP route leaks.
 
-Resource Public Key Infrastructure (RPKI) is a framework for securing the internet's routing infrastructure. It is a public key infrastructure that is used to validate the authenticity of BGP route announcements. RPKI can be used to prevent BGP hijacking and BGP route leaks.
+Resource Public Key Infrastructure (RPKI) is a framework for securing the internet's routing infrastructure. It is a public key infrastructure that is used to validate the authenticity of BGP route announcements. RPKI origin validation stops many BGP hijacks, but not route leaks.
 
 This article will provide a technical deep dive into BGP security and RPKI, exploring how RPKI works, how it is used, and the benefits that it provides.
 
@@ -35,25 +35,25 @@ The RPKI architecture is made up of a number of different components:
 
 *   **Regional Internet Registries (RIRs):** The RIRs are the root of the RPKI chain of trust. They are responsible for issuing digital certificates to the organizations that they have allocated IP addresses and AS numbers to.
 *   **Certificate Authorities (CAs):** CAs are responsible for issuing digital certificates.
-*   **Relying Parties (RPs):** RPs are BGP routers that use RPKI to validate the authenticity of BGP route announcements.
-*   **RPKI Cache:** The RPKI cache is a local copy of the RPKI repository. It is used by RPs to validate BGP route announcements.
+*   **Relying Parties (RPs):** RPs are the validators (such as Routinator or rpki-client): software that downloads the RPKI repositories, checks the signatures and passes the result to the routers over the RTR protocol.
+*   **RPKI Cache:** The RPKI cache is a local copy of the RPKI repository. It is produced by the RP, and routers query it to validate BGP route announcements.
 
 ## Benefits of RPKI
 
 RPKI provides a number of benefits, including:
 
-*   **Prevents BGP hijacking:** RPKI can be used to prevent BGP hijacking by validating the authenticity of BGP route announcements.
-*   **Prevents BGP route leaks:** RPKI can be used to prevent BGP route leaks by validating the authenticity of BGP route announcements.
+*   **Limits BGP hijacking:** origin validation rejects announcements that come from the wrong AS. An attacker who forges the correct origin AS in the path still gets through.
+*   **Stops many mistakes:** a mistyped prefix or a wrong origin becomes *Invalid* and can be dropped. Route leaks are different: the origin is still correct, so origin validation does not see them. BGP roles (RFC 9234) and ASPA address that case.
 *   **Improves the security of the internet's routing infrastructure:** RPKI improves the security of the internet's routing infrastructure by making it more difficult for attackers to disrupt BGP.
 
 ## Challenges of RPKI
 
 There are a number of challenges that need to be addressed in RPKI, including:
 
-*   **Deployment:** RPKI is still a relatively new technology, and it is not yet widely deployed.
+*   **Deployment:** many large networks now drop *Invalid* routes, but coverage is still incomplete: protection depends on both the prefix owner (ROA) and the networks along the path (validation).
 *   **Complexity:** RPKI is a complex technology, and it can be difficult to deploy and manage.
-*   **Orphans:** An orphan is a prefix that is not covered by a ROA. Orphans can be a problem, as they can be hijacked by attackers.
+*   **NotFound routes:** a prefix that is not covered by any ROA is *NotFound*. Routers normally accept it, so it gets no protection from hijacking.
 
 ## Conclusion
 
-RPKI is a framework for securing the internet's routing infrastructure. It is a public key infrastructure that is used to validate the authenticity of BGP route announcements. RPKI can be used to prevent BGP hijacking and BGP route leaks. As RPKI becomes more widely deployed, it will help to make the internet's routing infrastructure more secure.
+RPKI is a framework for securing the internet's routing infrastructure. It is a public key infrastructure that is used to validate the authenticity of BGP route announcements. RPKI origin validation stops many BGP hijacks, but not route leaks. As RPKI becomes more widely deployed, it will help to make the internet's routing infrastructure more secure.

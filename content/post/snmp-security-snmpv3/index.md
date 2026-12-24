@@ -3,7 +3,7 @@ title: "SNMP e sicurezza: dalle community string a SNMPv3 con autenticazione e c
 description: "SNMP v1/v2c protegge l'accesso con una password in chiaro su UDP. Come funziona il management plane, come si enumera un dispositivo con snmpwalk, come si abusa dell'amplificazione GETBULK e come si mette in sicurezza con SNMPv3 (USM), view limitate e nftables."
 slug: "snmp-security-snmpv3"
 date: 2026-10-27T09:00:00+02:00
-lastmod: 2026-10-27T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -123,7 +123,7 @@ net-snmp-create-v3-user -ro -A 'AuthPassphrase-lunga' -a SHA \
                         -X 'PrivPassphrase-lunga' -x AES monitor
 ```
 
-```conf {hl_lines=[2,5,8,9]}
+```conf {hl_lines=[2,5,8]}
 # /etc/snmp/snmpd.conf
 agentaddress udp:10.10.0.2:161
 view  sola_lettura  included  .1.3.6.1.2.1.1
@@ -131,12 +131,13 @@ view  sola_lettura  included  .1.3.6.1.2.1.2
 rouser monitor priv -V sola_lettura
 # nessuna community v1/v2c, nessun rwuser
 sysLocation  "lab-rack-1"
-trapsink     10.10.0.10
+trapsess -v3 -l authPriv -u monitor -a SHA -A 'AuthPassphrase-lunga' -x AES -X 'PrivPassphrase-lunga' 10.10.0.10
 ```
 
 Le righe evidenziate fanno il lavoro: l'agent ascolta solo sull'IP di management, l'utente richiede `priv`
 (autenticazione **e** cifratura) ed è confinato alla view `sola_lettura` (`system` e `interfaces`, non ARP né
-routing). Si verifica dal manager:
+routing). `trapsess -v3` cifra anche le notifiche: il più comune `trapsink` le manderebbe in SNMPv1, con la community in chiaro.
+Il file contiene le passphrase, quindi va protetto con `chmod 600`. Si verifica dal manager:
 
 ```bash
 snmpwalk -v3 -l authPriv -u monitor -a SHA -A 'AuthPassphrase-lunga' \

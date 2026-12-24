@@ -3,7 +3,7 @@ title: "Frammentazione IP: overlap, evasione di IDS e firewall e come difendersi
 description: "Come funziona il riassemblaggio dei frammenti IP, perché i frammenti sovrapposti e minuscoli ingannano firewall e IDS, e come nftables, il kernel Linux e Suricata chiudono la superficie."
 slug: "ip-fragmentation-attacks"
 date: 2026-11-19T09:00:00+02:00
-lastmod: 2026-11-19T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -45,7 +45,7 @@ Un datagramma IP più grande dell'MTU del percorso viene spezzato in **frammenti
 
 ## Come funziona
 
-Ogni frammento porta `Identification` (stesso valore per tutto il datagramma), `Fragment Offset` (in unità di 8 byte) e il flag `MF` (*More Fragments*). Il ricevitore raccoglie i pezzi con stessa terna (src, dst, ID, protocollo) e li ricompone. Con payload $P$ e MTU $M$, header da 20 byte, il numero di frammenti è
+Ogni frammento porta `Identification` (stesso valore per tutto il datagramma), `Fragment Offset` (in unità di 8 byte) e il flag `MF` (*More Fragments*). Il ricevitore raccoglie i pezzi con stessa quaterna (src, dst, ID, protocollo) e li ricompone. Con payload $P$ e MTU $M$, header da 20 byte, il numero di frammenti è
 
 $$n = \left\lceil \frac{P}{8\,\lfloor (M-20)/8 \rfloor} \right\rceil, \qquad P = 4000,\ M = 1500 \Rightarrow n = 3$$
 
@@ -82,7 +82,7 @@ send([f1, f2], verbose=False)
 send(fragment(IP(dst=DST)/TCP(dport=22,flags="S")/Raw("A"*32), fragsize=8))
 ```
 
-Con `nmap -f` (frammenti da 8 byte) o `-ff` (16 byte) si ottiene lo stesso effetto in scansione: vedi [Port scanning con Nmap]({{< relref "post/port-scanning-nmap-detection" >}}). Esiste anche l'uso opposto, il **fragment flood** contro la memoria di riassemblaggio: frammenti mai completati occupano buffer fino al timeout (famoso `teardrop`, e oggi i CVE sul reassembly dei kernel).
+Con `nmap -f` (frammenti da 8 byte) o `-ff` (16 byte) si ottiene lo stesso effetto in scansione: vedi [Port scanning con Nmap]({{< relref "post/port-scanning-nmap-detection" >}}). Esiste anche l'uso opposto, il **fragment flood** contro la memoria di riassemblaggio: frammenti mai completati occupano buffer fino al timeout (diverso dal vecchio `teardrop`, che mandava in crash il sistema con frammenti sovrapposti).
 
 ## La difesa
 
@@ -97,19 +97,22 @@ net.ipv4.ipfrag_time        = 15
 
 **2. Scartare ciò che non serve.** Su un perimetro moderno quasi nessun traffico legittimo ha bisogno di frammenti (PMTUD e TCP MSS evitano la frammentazione, vedi [ICMP]({{< relref "post/icmp-security-filtering" >}})):
 
-```nft {hl_lines=[4,5,6]}
+```nft {hl_lines=[4,5,9]}
 table inet filter {
-  chain input {
-    type filter hook input priority 0; policy drop;
+  chain frammenti {
+    type filter hook prerouting priority -450; policy accept;   # prima della deframmentazione
     ip frag-off & 0x1fff != 0 ip protocol { tcp, udp } drop
     ip frag-off & 0x2000 != 0 ip frag-off & 0x1fff == 0 meta length < 120 drop
+  }
+  chain input {
+    type filter hook input priority 0; policy drop;
     ct state invalid drop
     ct state established,related accept
   }
 }
 ```
 
-La riga 4 scarta i frammenti non iniziali verso TCP/UDP, la 5 i primi frammenti troppo piccoli per contenere gli header L4, la 6 i segmenti fuori stato. In IPv6 la regola equivalente è sull'header `frag`; [RFC 5722](https://www.rfc-editor.org/rfc/rfc5722) impone di scartare l'intero datagramma se i frammenti si sovrappongono.
+La riga 4 scarta i frammenti non iniziali verso TCP/UDP, la 5 i primi frammenti troppo piccoli per contenere gli header L4, la 9 i segmenti fuori stato. Le prime due stanno in una catena `prerouting` con priorità -450: conntrack ricompone i pacchetti a -400, quindi in `input` i frammenti non si vedono più. Attenzione: scartare tutti i frammenti UDP può rompere risposte DNS grandi e alcuni tunnel; prova prima con `counter` al posto di `drop`. In IPv6 la regola equivalente è sull'header `frag`; [RFC 5722](https://www.rfc-editor.org/rfc/rfc5722) impone di scartare l'intero datagramma se i frammenti si sovrappongono.
 
 **3. IDS con reassembly coerente.** Suricata ha il motore `defrag` con politica per SO di destinazione; imposta quella corretta per ogni rete:
 

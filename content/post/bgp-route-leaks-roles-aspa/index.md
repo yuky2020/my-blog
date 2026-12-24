@@ -3,7 +3,7 @@ title: "BGP route leak: ruoli RFC 9234, attributo OTC e ASPA"
 description: "Un route leak non è un hijack: l'annuncio è valido, ma viaggia dove non dovrebbe. Come funzionano le relazioni customer/provider/peer, come BGP Roles e l'attributo OTC bloccano il leak sul singolo link e come ASPA lo rileva lungo tutto l'AS_PATH."
 slug: "bgp-route-leaks-roles-aspa"
 date: 2026-11-04T09:00:00+02:00
-lastmod: 2026-11-04T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -97,7 +97,7 @@ Dal lato osservatore, il segnale è un `AS_PATH` in cui un AS piccolo compare tr
 ```bash
 # percorsi per un prefisso che passano per l'AS sospetto (64500) tra due transiti
 vtysh -c "show bgp ipv4 unicast 203.0.113.0/24 bestpath"
-vtysh -c "show bgp ipv4 unicast regexp _64501_64500_64502_"
+vtysh -c "show bgp ipv4 unicast regexp _64502_64500_64501_"
 ```
 
 Un `AS_PATH` come `64502 64500 64501 ...` è la firma classica: B arriva ad A passando da un cliente di entrambi.
@@ -158,7 +158,7 @@ Con [containerlab]({{< relref "post/building-a-security-homelab" >}}) crea tre n
 {{< rawhtml >}}
 <details><summary>Soluzione</summary>
 <ol>
-<li>B ha due percorsi: diretto (<code>64501</code>) e via C (<code>64500 64501</code>). Se B preferisce il secondo (local-pref o AS_PATH più corto per via di configurazioni asimmetriche), il suo traffico verso A transita sul link di C: è il leak.</li>
+<li>B ha due percorsi: diretto (<code>64501</code>) e via C (<code>64500 64501</code>). Se B preferisce il secondo (l'AS_PATH è più lungo, ma di norma una rotta imparata da un cliente ha una local-pref più alta, e quella vince), il suo traffico verso A transita sul link di C: è il leak.</li>
 <li>Le rotte che C impara da A arrivano con OTC=64501; C non le esporta a B (regola «invio a provider con OTC presente»). B vede solo il percorso diretto.</li>
 <li>Senza <code>strict-mode</code> la sessione sale anche se il vicino non invia il capability Role, e in quel caso nessun OTC viene impostato dal lato A: il leak resta possibile. Con <code>strict-mode</code> la sessione non si stabilisce, rendendo evidente la mancata adozione.</li>
 </ol>

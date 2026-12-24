@@ -3,7 +3,7 @@ title: "Revoca dei certificati: CRL, OCSP stapling e Must-Staple"
 description: "Cosa succede quando una chiave privata TLS viene compromessa: CRL e OCSP, il problema del soft-fail, OCSP stapling, Must-Staple e certificati a vita breve, con configurazioni nginx e openssl."
 slug: "certificate-revocation-ocsp-stapling"
 date: 2026-11-20T09:00:00+02:00
-lastmod: 2026-11-20T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -111,7 +111,7 @@ subjectAltName = @alt_names
 
 Attenzione: con Must-Staple un server che non riesce ad aggiornare la risposta va **offline per i client**, quindi serve monitoraggio sull'età dello staple.
 
-**3. Certificati a vita breve.** Se $L$ è la durata del certificato, l'esposizione massima senza alcuna revoca è $L$. Passando da 365 a 10 giorni la finestra si riduce di un fattore $365/10 = 36{,}5$ e il problema della revoca perde peso. È l'idea delle CA automatizzate (ACME) e di [SSH Certificates]({{< relref "post/ssh-certificates-ca" >}}). Da ricordare: alcune CA pubbliche stanno riducendo o dismettendo il servizio OCSP a favore di durate brevi e CRL, quindi verifica cosa offre la tua CA prima di basarti su Must-Staple.
+**3. Certificati a vita breve.** Se $L$ è la durata del certificato, l'esposizione massima senza alcuna revoca è $L$. Passando da 365 a 10 giorni la finestra si riduce di un fattore $365/10 = 36{,}5$ e il problema della revoca perde peso. È l'idea delle CA automatizzate (ACME) e di [SSH Certificates]({{< relref "post/ssh-certificates-ca" >}}). Da ricordare: Let's Encrypt ha spento il servizio OCSP il 6 agosto 2025 e pubblica solo CRL. Con i suoi certificati stapling e Must-Staple **non sono più disponibili**: le configurazioni qui sopra valgono per una CA interna o per le CA pubbliche che offrono ancora OCSP. Verifica che cosa offre la tua.
 
 **4. Monitorare.** Un controllo semplice, da eseguire da cron e inviare al [SIEM]({{< relref "post/siem-log-correlation" >}}):
 
@@ -134,6 +134,6 @@ openssl s_client -connect example.org:443 -status </dev/null 2>/dev/null \
 
 ## Conclusione
 
-La revoca è il punto debole storico della PKI: CRL pesanti, OCSP invadente e client in soft-fail. La combinazione che regge è stapling sul server, Must-Staple dove i client lo applicano e, soprattutto, certificati a vita breve con rinnovo automatico, perché un certificato che scade presto non ha quasi bisogno di essere revocato.
+La revoca è il punto debole storico della PKI: CRL pesanti, OCSP invadente e client in soft-fail. Dove la CA offre ancora OCSP, stapling e Must-Staple aiutano; ma la soluzione che regge ovunque sono i certificati a vita breve con rinnovo automatico, perché un certificato che scade presto non ha quasi bisogno di essere revocato.
 
 **Prossimo nella serie:** un nuovo approfondimento sul perimetro di rete · [Torna alla roadmap]({{< relref "post/network-security-roadmap" >}})

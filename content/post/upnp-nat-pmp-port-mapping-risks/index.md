@@ -3,7 +3,7 @@ title: "UPnP e NAT-PMP: porte aperte dalla LAN senza chiedere a nessuno"
 description: "Come UPnP IGD, NAT-PMP e PCP creano port mapping sul router in automatico, come un host compromesso li abusa per esporre servizi o fare pivoting, e come si disattivano o si limitano con miniupnpd e nftables, con lab e soluzione."
 slug: "upnp-nat-pmp-port-mapping-risks"
 date: 2026-12-21T09:00:00+02:00
-lastmod: 2026-12-21T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -97,13 +97,14 @@ nmap -sU -p 1900 --script upnp-info 192.168.1.0/24
 
 La regola di fondo: **UPnP/NAT-PMP spenti** sul gateway, e mapping statici e documentati dove servono. Se un caso d'uso li richiede (gaming, videoconferenza), si limita con `miniupnpd` in modo che solo gli host autorizzati possano chiedere solo certe porte:
 
-```ini {hl_lines=[2,5,6,7]}
+```ini {hl_lines=[2,8,9]}
 # /etc/miniupnpd/miniupnpd.conf
 secure_mode=yes          # un host puo' mappare solo verso se stesso
 enable_natpmp=no
 enable_upnp=yes
 ext_ifname=eth0
 listening_ip=192.168.1.1/24
+port=5000                # porta HTTP fissa, cosi' il firewall puo' filtrarla
 allow 40000-40100 192.168.1.20/32 40000-40100
 deny  0-65535 0.0.0.0/0 0-65535
 ```
@@ -117,7 +118,8 @@ table inet filter {
     iifname { "vlan-iot", "vlan-guest" } udp dport { 1900, 5351 } counter drop
     iifname { "vlan-iot", "vlan-guest" } ip daddr 239.255.255.250 counter drop
     ct state established,related accept
-    iifname "vlan-lan" udp dport 5351 accept
+    iifname "vlan-lan" udp dport 1900 accept
+    iifname "vlan-lan" tcp dport 5000 accept   # SOAP di miniupnpd
   }
 }
 ```

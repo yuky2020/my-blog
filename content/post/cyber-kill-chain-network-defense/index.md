@@ -3,7 +3,7 @@ title: "La Cyber Kill Chain applicata alla rete: dove intercettare un attacco"
 description: "Le sette fasi della Lockheed Martin Cyber Kill Chain mappate su controlli di rete reali: cosa vede un firewall, un IDS o un DNS resolver in ciascuna fase, e perché rompere la catena una sola volta basta a fermare l'attacco."
 slug: "cyber-kill-chain-network-defense"
 date: 2026-12-07T09:00:00+02:00
-lastmod: 2026-12-07T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -104,13 +104,17 @@ La tabella che segue mappa ogni fase di rete a un controllo già discusso nella 
 
 La configurazione che muove di più l'ago è spesso la più semplice: **default-deny in uscita**. Un impianto C2 che non riesce a raggiungere il suo server esterno è inerte, qualunque exploit abbia usato per arrivare fin lì.
 
-```nftables {hl_lines=[4,5]}
+```nftables {hl_lines=[7,8]}
 table inet filter {
+    set allowlist_egress { type ipv4_addr; elements = { 198.51.100.20 } }
+    set dns_resolver_aziendale { type ipv4_addr; elements = { 10.0.0.53 } }
+
     chain egress {
         type filter hook output priority filter; policy drop;
         tcp dport { 80, 443 } ip daddr @allowlist_egress accept
         udp dport 53 ip daddr @dns_resolver_aziendale accept
         ct state established,related accept
+        oif "lo" accept
         log prefix "EGRESS-DENY: " drop
     }
 }
@@ -142,4 +146,4 @@ Dato questo estratto di log Zeek (`conn.log`, campi semplificati), identifica la
 
 La Cyber Kill Chain non predice quale exploit userà un attaccante, e non deve: dice dove guardare. Ogni fase che tocca la rete — ricognizione, delivery, C2, exfiltration — lascia un segnale osservabile da un controllo che probabilmente hai già (DNS, firewall, IDS, NetFlow). Rompere la catena in un solo punto basta a fermare l'attacco: il compito della difesa in profondità è assicurarsi che ci sia più di un punto dove questo può succedere.
 
-**Prossimo nella serie:** · [Torna alla roadmap]({{< relref "post/network-security-roadmap" >}})
+[Torna alla roadmap]({{< relref "post/network-security-roadmap" >}})

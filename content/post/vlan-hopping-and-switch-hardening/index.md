@@ -3,7 +3,7 @@ title: "VLAN hopping e hardening degli switch"
 description: "Le VLAN separano le reti, ma due errori di configurazione — DTP attivo e VLAN nativa condivisa — permettono di saltare da una all'altra. Double tagging, switch spoofing e come chiuderli."
 slug: "vlan-hopping-and-switch-hardening"
 date: 2026-08-11T09:00:00+02:00
-lastmod: 2026-08-11T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -90,6 +90,7 @@ Nel lab con Open vSwitch si riproduce configurando le porte e inviando un frame 
 
 ```bash
 # porta attaccante: access sulla VLAN nativa 1; porta vittima: trunk con VLAN 20
+# nota: Open vSwitch scarta i frame con tag che entrano da una porta access
 ovs-vsctl set port p-attacker tag=1
 ovs-vsctl set port p-victim   trunks=1,20
 ```
@@ -103,10 +104,10 @@ sendp(frame, iface="eth1")
 
 ## La difesa: hardening dello switch
 
-Quattro regole chiudono entrambi gli attacchi. Le prime due riguardano il double tagging, le
-ultime due lo switch spoofing.
+Quattro regole chiudono entrambi gli attacchi. La prima ferma lo switch spoofing, la
+seconda e la terza il double tagging, la quarta toglie all'attaccante le porte libere.
 
-```text {hl_lines=[2,5]}
+```text {hl_lines=[3,5]}
 ! 1. spegni esplicitamente DTP su tutte le porte di accesso
 switchport mode access
 switchport nonegotiate
@@ -132,8 +133,8 @@ sempre spento a mano.
 1. Con Open vSwitch, configurate `p-attacker` come access VLAN 1 e `p-victim` come trunk con VLAN 20.
 2. Da `victim`, catturate il traffico sulla VLAN 20 (`tcpdump -i eth1.20`).
 3. Da `attacker`, inviate il frame a doppio tag con lo script scapy.
-4. Verificate che l'ICMP arrivi sulla VLAN 20, pur partendo dalla VLAN 1.
-5. Cambiate la VLAN nativa del trunk (`ovs-vsctl set port p-victim ... tag`) e ripetete.
+4. L'ICMP **non** arriva: Open vSwitch scarta i frame già taggati che entrano da una porta access. È la difesa in azione. L'attacco riesce solo su switch che accettano quel frame e hanno la VLAN nativa in comune con il trunk.
+5. Se avete uno switch fisico da laboratorio, ripetete la prova lì, prima con la nativa 1 e poi con la nativa 999.
 
 {{< rawhtml >}}
 <details>

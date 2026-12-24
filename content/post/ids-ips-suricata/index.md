@@ -1,9 +1,9 @@
 ---
 title: "IDS e IPS con Suricata"
-description: "Il firewall decide chi passa, Suricata guarda cosa passa. Modalità IDS e IPS, come leggere e scrivere una regola, e come riconoscere l'ARP spoofing e lo scan dei capitoli precedenti."
+description: "Il firewall decide chi passa, Suricata guarda cosa passa. Modalità IDS e IPS, come leggere e scrivere una regola, e come riconoscere lo scan dei capitoli precedenti."
 slug: "ids-ips-suricata"
 date: 2026-08-25T09:00:00+02:00
-lastmod: 2026-08-25T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -106,8 +106,8 @@ Il formato è lo stesso di Snort, quindi gran parte delle regole è interscambia
 ## Riconoscere gli attacchi dei capitoli precedenti
 
 Suricata non vede l'ARP spoofing del [capitolo 02]({{< relref "post/layer2-attacks-arp-spoofing" >}})
-con una regola sul contenuto — ARP è a livello 2 — ma ha un modulo dedicato che segnala quando lo
-stesso IP cambia MAC di continuo. Lo scan `nmap -sS` invece si riconosce dalla frequenza:
+con una regola sul contenuto — ARP è a livello 2 — e non ha un controllo che segnali quando lo
+stesso IP cambia MAC: per quello si affianca uno strumento dedicato come `arpwatch`. Lo scan `nmap -sS` invece si riconosce dalla frequenza:
 
 ```text
 alert tcp any any -> $HOME_NET any (msg:"Possibile port scan SYN"; \

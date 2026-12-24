@@ -3,7 +3,7 @@ title: "PKI interna con ACME e step-ca: certificati a vita breve per i servizi p
 description: "Come costruire una CA privata con step-ca e il protocollo ACME (RFC 8555): root offline, intermedia online, Name Constraints, rinnovo automatico e hardening della CA, con lab e soluzione."
 slug: "internal-pki-acme-step-ca"
 date: 2026-12-15T09:00:00+02:00
-lastmod: 2026-12-15T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -93,7 +93,7 @@ Senza l'estensione `X509v3 Name Constraints` l'intermedia è, di fatto, una CA u
 
 ```bash
 step certificate create "Corp Intermediate CA" intermediate_ca.crt intermediate_ca.key \
-  --profile intermediate-ca --ca root_ca.crt --ca-key root_ca.key \
+  --ca root_ca.crt --ca-key root_ca.key \
   --not-after 43800h \
   --template nameconstraints.tpl
 ```
@@ -138,7 +138,7 @@ Il template `nameconstraints.tpl` contiene:
 step ca renew --daemon --expires-in 8h app.crt app.key   # 24h × 1/3 ≈ 8h residue
 ```
 
-**4. Hardening della CA.** Chiave dell'intermedia in un KMS/HSM, `nftables` che ammette la porta 9000 solo dalle subnet dei server, log di ogni emissione inviati al [SIEM]({{< relref "post/siem-log-correlation" >}}) e monitoraggio con [Certificate Transparency]({{< relref "post/certificate-transparency" >}}) o un log interno per intercettare emissioni anomale. Per SSH vale lo stesso principio: [SSH Certificates]({{< relref "post/ssh-certificates-ca" >}}). Per distribuire l'identità ai workload si veda anche [SPIFFE e SPIRE]({{< relref "post/spiffe-e-spire" >}}).
+**4. Hardening della CA.** Chiave dell'intermedia in un KMS/HSM, `nftables` che ammette la porta 9000 solo dalle subnet dei server, log di ogni emissione inviati al [SIEM]({{< relref "post/siem-log-correlation" >}}) e un confronto periodico con l'inventario per intercettare emissioni anomale. I log pubblici di [Certificate Transparency]({{< relref "post/certificate-transparency" >}}) non vedono i certificati di una CA privata: servono però ad accorgersi se qualcuno ne ottiene uno pubblico per i vostri domini. Per SSH vale lo stesso principio: [SSH Certificates]({{< relref "post/ssh-certificates-ca" >}}). Per distribuire l'identità ai workload si veda anche [SPIFFE e SPIRE]({{< relref "post/spiffe-e-spire" >}}).
 
 ## Lab
 

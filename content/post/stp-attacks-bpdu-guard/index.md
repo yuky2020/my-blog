@@ -3,7 +3,7 @@ title: "Spanning Tree sotto attacco: root takeover, BPDU Guard e Root Guard"
 description: "STP evita i loop di layer 2 ma si fida di chiunque parli BPDU. Come funziona l'elezione del root bridge, come un attaccante la dirotta per intercettare il traffico e come difendersi con PortFast, BPDU Guard e Root Guard."
 slug: "stp-attacks-bpdu-guard"
 date: 2026-10-28T09:00:00+02:00
-lastmod: 2026-10-28T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -57,7 +57,7 @@ il percorso a costo minimo verso il root, dove il costo cumulato lungo un cammin
 
 $$C_{\text{path}} = \sum_{i \in \text{link}} c(i)$$
 
-con $c(i)$ legato alla velocità della porta (in RSTP: 2.000.000 per 10 Mb/s, fino a 2 per 10 Gb/s). Le
+con $c(i)$ legato alla velocità della porta (in RSTP: 2.000.000 per 10 Mb/s, fino a 2.000 per 10 Gb/s). Le
 porte che creerebbero un ciclo vengono messe in stato *blocking* (STP) o *discarding* (RSTP).
 
 ```mermaid

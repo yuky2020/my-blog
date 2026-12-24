@@ -3,7 +3,7 @@ title: "Rate limiting e ban automatici: nftables, fail2ban e CrowdSec"
 description: "Come limitare i tentativi ripetuti contro un servizio esposto: token bucket in nftables, ban dinamici da log con fail2ban, decisioni condivise con CrowdSec e il calcolo del tempo di brute force."
 slug: "rate-limiting-fail2ban-crowdsec"
 date: 2026-11-23T09:00:00+02:00
-lastmod: 2026-11-23T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -61,14 +61,14 @@ Il token bucket ha capacità $b$ (burst) e rinnovo $r$ token al secondo. In una 
 
 $$N(T) = b + r\,T$$
 
-richieste. Con $r = 6/\text{min} = 0{,}1/\text{s}$ e $b = 5$, in un'ora si ottengono al più $5 + 360 = 365$ tentativi per sorgente. Contro uno spazio di $K$ password candidate, il tempo atteso per esaurirlo è $T \approx (K - b)/r$: con $K = 10^6$ si passa da pochi minuti (senza limite, a migliaia di tentativi/s) a $\approx 10^7$ secondi, circa 115 giorni, per singolo IP. Il limite per IP si aggira però distribuendo l'attacco su molti indirizzi: per questo serve anche il livello di reputazione.
+richieste. Con $r = 6/\text{min} = 0{,}1/\text{s}$ e $b = 5$, in un'ora si ottengono al più $5 + 360 = 365$ tentativi per sorgente. (Attenzione: il firewall conta le **connessioni**. SSH accetta fino a `MaxAuthTries` password per connessione, 6 di default: abbassarlo fa parte della difesa.) Contro uno spazio di $K$ password candidate, il tempo atteso per esaurirlo è $T \approx (K - b)/r$: con $K = 10^6$ si passa da pochi minuti (senza limite, a migliaia di tentativi/s) a $\approx 10^7$ secondi, circa 115 giorni, per singolo IP. Il limite per IP si aggira però distribuendo l'attacco su molti indirizzi: per questo serve anche il livello di reputazione.
 
 ## L'attacco
 
 Il traffico da contenere è il *credential stuffing* o il brute force su un servizio. Per **verificare la propria difesa** su un sistema di laboratorio che controlli tu, basta generare molti tentativi di login falliti:
 
 ```bash
-# Solo su host di lab: 30 tentativi SSH falliti in sequenza
+# Solo su host di lab: 30 connessioni SSH fallite in sequenza (BatchMode non invia password)
 for i in $(seq 1 30); do
   ssh -o BatchMode=yes -o ConnectTimeout=2 -o PreferredAuthentications=password \
       utente-finto@10.10.0.20 true 2>/dev/null
@@ -78,13 +78,13 @@ done
 journalctl -u ssh -n 20 --no-pager | grep -i "failed\|invalid"
 ```
 
-Senza protezioni, ogni tentativo viene valutato e finisce nei log; il numero di righe `Failed password` è la metrica da osservare prima e dopo la difesa.
+Senza protezioni, ogni tentativo viene valutato e finisce nei log; il numero di righe `Invalid user` è la metrica da osservare prima e dopo la difesa. Le righe `Failed password` compaiono solo quando il client invia davvero una password.
 
 ## La difesa
 
 **1. Limite per sorgente in nftables**, con un set dinamico che banna per 10 minuti chi supera la soglia:
 
-```nft {hl_lines=[3,4,9,10]}
+```nft {hl_lines=[2,3,9,10]}
 table inet filter {
     set ssh_abusers {
         type ipv4_addr; flags dynamic, timeout; timeout 10m
@@ -141,11 +141,11 @@ Due avvertenze. Dietro NAT o proxy molti utenti condividono un IP: limita per ac
 
 1. Avvia una VM con `sshd` e le regole nftables sopra. Dal client esegui il ciclo di 30 tentativi: dopo quanti tentativi la connessione viene scartata?
 2. Controlla `nft list set inet filter ssh_abusers` e l'elemento con il suo timeout.
-3. Installa fail2ban con la jail sopra e ripeti con `PubkeyAuthentication=no`. Quanti `Failed password` compaiono nel log prima del ban? Calcola $N(T)$ per $b=5$, $r=0{,}1/\text{s}$, $T=60$ s.
+3. Installa fail2ban con la jail sopra e togli le regole nftables e ripeti. Quante righe `Invalid user` compaiono nel log prima del ban? Calcola $N(T)$ per $b=5$, $r=0{,}1/\text{s}$, $T=60$ s.
 
 {{< rawhtml >}}
 <details><summary>Soluzione</summary>
-<p>Con <code>burst 5</code> e <code>6/minute</code> i primi 5 nuovi collegamenti passano, poi il sesto in rapida successione supera il limite: l'IP finisce in <code>ssh_abusers</code> con timeout di 10 minuti e i pacchetti successivi sono scartati. Con fail2ban il ban scatta dopo <code>maxretry = 4</code> fallimenti nella finestra <code>findtime</code>: nel log compaiono quindi 4 righe <code>Failed password</code>, poi l'IP viene inserito nel set. Per il calcolo: $N(60) = 5 + 0{,}1 \cdot 60 = 11$ richieste al massimo in un minuto.</p>
+<p>Con <code>burst 5</code> e <code>6/minute</code> i primi 5 nuovi collegamenti passano, poi il sesto in rapida successione supera il limite: l'IP finisce in <code>ssh_abusers</code> con timeout di 10 minuti e i pacchetti successivi sono scartati. Con fail2ban il ban scatta dopo <code>maxretry = 4</code> fallimenti nella finestra <code>findtime</code>: nel log compaiono quindi circa 4 righe <code>Invalid user</code> (qualcuna in più se il ciclo è più veloce della lettura del log), poi l'IP viene bloccato. Per il calcolo: $N(60) = 5 + 0{,}1 \cdot 60 = 11$ richieste al massimo in un minuto.</p>
 </details>
 {{< /rawhtml >}}
 

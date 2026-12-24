@@ -3,7 +3,7 @@ title: "IKEv2 e IPsec hardening: PSK, cookie e proposal con strongSwan"
 description: "Come si attacca un VPN IPsec (PSK craccabile offline, aggressive mode IKEv1, half-open SA flood, downgrade degli algoritmi) e come si blinda IKEv2 con certificati, cookie, proposal rigide e PFS in strongSwan, con lab e soluzione."
 slug: "ikev2-ipsec-hardening-strongswan"
 date: 2026-12-17T09:00:00+02:00
-lastmod: 2026-12-17T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -67,7 +67,7 @@ Il punto debole della PSK è matematico. Se l'`AUTH` è un MAC sulla PSK, chi lo
 
 $$t \approx \frac{A^{L}}{2R}$$
 
-Con $A=62$, $R=10^{10}$ H/s (un piccolo cluster GPU) e $L=8$ si ha $t \approx 62^8 / (2\cdot 10^{10}) \approx 1{,}1\cdot 10^{4}$ s, circa tre ore. Con $L=20$ si superano i $10^{26}$ anni. Una PSK umana ("Azienda2024!") cade in secondi con un dizionario: l'entropia reale è molto minore di $\log_2 A^L$.
+Con $A=62$, $R=10^{10}$ H/s (un piccolo cluster GPU) e $L=8$ si ha $t \approx 62^8 / (2\cdot 10^{10}) \approx 1{,}1\cdot 10^{4}$ s, circa tre ore. Con $L=20$ si superano i $10^{18}$ anni. Una PSK umana ("Azienda2024!") cade in secondi con un dizionario: l'entropia reale è molto minore di $\log_2 A^L$.
 
 ## L'attacco
 
@@ -103,7 +103,7 @@ send(pkt, loop=1, inter=0.001)
 
 **2. Proposal rigide e PFS.** Si permette un solo insieme moderno (RFC 8247) e si impone Perfect Forward Secrecy anche sulle CHILD SA, così la compromissione di una chiave non apre il traffico passato. Per resistere a un attaccante quantistico futuro, vedi [crittografia post-quantum]({{< relref "post/crittografia-post-quantum" >}}) e RFC 8784.
 
-```text {hl_lines=[4,5,10,11,15]}
+```text {hl_lines=[4,5,9,10,13]}
 # /etc/swanctl/swanctl.conf (strongSwan)
 connections {
   site-a {
@@ -111,6 +111,7 @@ connections {
     proposals = aes256gcm16-prfsha384-x25519
     local_addrs = 203.0.113.1
     remote_addrs = 198.51.100.7
+    dpd_delay = 30s
     local  { auth = pubkey; certs = gw-a.pem }
     remote { auth = pubkey; id = "C=IT, O=Example, CN=gw-b" }
     children {
@@ -159,7 +160,7 @@ Obiettivo: verificare cosa espone un gateway strongSwan di test. In [containerla
 <details>
 <summary>Soluzione</summary>
 
-<p>(1) Con il proposal rigido <code>aes256gcm16-prfsha384-x25519</code> <code>ike-scan</code> riceve un <code>NO-PROPOSAL-CHOSEN</code> per le trasformazioni legacy e mostra come accettata solo quella configurata; con proposal permissivi elencherebbe anche 3DES/SHA-1.</p>
+<p>(1) Nessuna: <code>ike-scan</code> parla IKEv1, e con <code>version = 2</code> il gateway non completa l'handshake (al massimo risponde con una notifica di errore). L'opzione <code>--ikev2</code>, sperimentale, propone algoritmi vecchi e riceve <code>NO_PROPOSAL_CHOSEN</code>. Un gateway che accettasse ancora IKEv1 mostrerebbe invece la trasformazione scelta, per esempio 3DES/SHA-1.</p>
 <p>(2) <code>pass1234</code> sta in qualunque wordlist: il cracking richiede secondi. Passando a certificati (<code>auth = pubkey</code>) non c'è alcun segreto da attaccare offline.</p>
 <p>(3) $t \approx 62^{10} / (2\cdot 10^{10}) \approx 4{,}2\cdot 10^{7}$ s, circa 1,3 anni di media: accettabile, ma con $L=20$ il problema scompare. La PSK deve comunque essere casuale e non una parola.</p>
 </details>

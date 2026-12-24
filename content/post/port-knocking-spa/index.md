@@ -3,7 +3,7 @@ title: "Port knocking e Single Packet Authorization: nascondere SSH dietro il fi
 description: "Una porta chiusa non si scansiona e non si attacca. Come funzionano port knocking e Single Packet Authorization, perché il knock classico è replayable, come implementarlo con nftables e come fwknop lo rende robusto con HMAC e AES."
 slug: "port-knocking-spa"
 date: 2026-10-14T09:00:00+02:00
-lastmod: 2026-10-14T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -101,7 +101,8 @@ for p in 7000 8000 9000; do nc -z -w1 203.0.113.10 $p; done
 ssh utente@203.0.113.10
 ```
 
-Il knock classico ha altri limiti: la sequenza è fissa (nessun nonce), il tempo tra i colpi può essere
+Il knock classico ha altri limiti: la sequenza è fissa (nessun nonce), una scansione in ordine crescente
+apre da sola porte come 7000, 8000, 9000 (meglio una sequenza non ordinata), il tempo tra i colpi può essere
 perturbato, e un pacchetto SYN casuale non può essere autenticato perché non porta payload. Per questo
 la SPA mette il segreto *dentro* il pacchetto.
 
@@ -173,7 +174,7 @@ Con due container (o due VM) e `nftables` sul server:
 <li><code>nmap</code> riporta <code>filtered</code>: la policy <code>drop</code> non risponde nemmeno con un RST, quindi lo scanner non distingue una porta chiusa da un host spento.</li>
 <li>Per 30 secondi (<code>timeout</code> di <code>ssh_ok</code>) si possono aprire nuove connessioni; <code>nft list set inet filter ssh_ok</code> mostra l'IP e il tempo residuo. Le connessioni già stabilite non vengono chiuse.</li>
 <li>No. La porta 9000 richiede l'IP in <code>k2</code>, e <code>k2</code> si popola solo dopo un colpo valido su 8000 con l'IP in <code>k1</code>. L'ordine sbagliato non fa avanzare la macchina a stati.</li>
-<li>Il replay funziona dal terzo host solo se ha l'IP sorgente giusto o se il server non lega il knock a nulla di più che l'IP: dimostra che la sequenza è un segreto <em>riutilizzabile</em>. Con fwknop lo stesso test fallisce, perché il pacchetto contiene un nonce e il server scarta i duplicati.</li>
+<li>Il replay funziona: il firewall apre la porta all'IP che ha bussato, cioè a quello del terzo host. Dimostra che la sequenza è un segreto <em>riutilizzabile</em>. Con fwknop lo stesso test fallisce, perché il pacchetto contiene un nonce e il server scarta i duplicati.</li>
 </ol>
 </details>
 {{< /rawhtml >}}

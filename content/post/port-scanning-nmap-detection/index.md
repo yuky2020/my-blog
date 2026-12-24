@@ -3,7 +3,7 @@ title: "Port scanning con Nmap: come funziona la ricognizione e come rilevarla"
 description: "Prima di ogni attacco c'è una scansione. Come funzionano SYN scan, connect scan e UDP scan, cosa vede Nmap nelle risposte, quanto tempo serve e come rilevare e rallentare gli scanner con nftables e Suricata."
 slug: "port-scanning-nmap-detection"
 date: 2026-10-19T09:00:00+02:00
-lastmod: 2026-10-19T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -115,9 +115,11 @@ Non si può impedire a qualcuno di mandare un SYN, ma si può **ridurre ciò che
 necessari, `policy drop` sul resto) e **penalizzare chi sonda troppo**. Con nftables un set dinamico
 raccoglie gli IP che colpiscono troppe porte non servite e li blocca per un po':
 
-```nft {hl_lines=[2,7,10]}
+```nft {hl_lines=[2,9,12]}
 table inet filter {
     set scanners { type ipv4_addr; flags dynamic,timeout; timeout 10m; size 65535; }
+
+    set conta    { type ipv4_addr; flags dynamic,timeout; timeout 1m; size 65535; }
 
     chain input {
         type filter hook input priority 0; policy drop;
@@ -125,7 +127,7 @@ table inet filter {
         ip saddr @scanners drop
         tcp dport { 22, 443 } ct state new accept
         # arriva qui solo chi tocca porte non servite
-        ct state new add @scanners { ip saddr limit rate over 5/second burst 10 packets } log prefix "scan: " drop
+        ct state new add @conta { ip saddr limit rate over 5/second burst 10 packets } add @scanners { ip saddr } log prefix "scan: " drop
     }
 }
 ```
@@ -134,8 +136,11 @@ Le porte legittime vengono accettate prima, quindi solo i pacchetti verso porte 
 contatore. Chi ne tocca più di 5 al secondo finisce in `@scanners` e viene scartato per dieci minuti
 (i dettagli su set e conntrack in [stateful firewall con nftables]({{< relref "post/stateful-firewalls-nftables" >}})).
 
+Attenzione ai SYN con sorgente falsificata: chiunque può far finire in `@scanners` l'IP di un vostro cliente.
+Timeout breve e una lista di indirizzi da non bloccare mai riducono il danno.
+
 Una soglia sul rate non vede però la scansione lenta. Per quella serve una finestra più lunga: in
-Suricata una regola con `threshold` conta i SYN distinti verso lo stesso target e porta l'allarme al
+Suricata una regola con `threshold` conta i SYN per sorgente e porta l'allarme al
 [SIEM]({{< relref "post/siem-log-correlation" >}}).
 
 ```suricata

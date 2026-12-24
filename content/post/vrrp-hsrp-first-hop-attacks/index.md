@@ -3,7 +3,7 @@ title: "VRRP e HSRP sotto attacco: dirottare il default gateway"
 description: "I protocolli di first hop redundancy rendono il gateway ridondante, ma chi parla VRRP o HSRP sul segmento può diventare il gateway. Come funziona l'elezione del master, perché l'assenza di autenticazione permette il dirottamento e come difendersi con GTSM, filtri e nftables."
 slug: "vrrp-hsrp-first-hop-attacks"
 date: 2026-10-30T09:00:00+02:00
-lastmod: 2026-10-30T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -23,9 +23,9 @@ image: "cover.png"
 toc: true
 math: true
 links:
-  - title: "RFC 5798 — Virtual Router Redundancy Protocol (VRRP) Version 3"
+  - title: "RFC 9568 — Virtual Router Redundancy Protocol (VRRP) Version 3"
     description: La specifica di VRRP per IPv4 e IPv6, con elezione del master, timer e regole di validazione dei pacchetti.
-    website: https://www.rfc-editor.org/rfc/rfc5798
+    website: https://www.rfc-editor.org/rfc/rfc9568
   - title: "RFC 2281 — Cisco Hot Standby Router Protocol (HSRP)"
     description: Descrizione informativa di HSRP, il protocollo proprietario Cisco equivalente a VRRP.
     website: https://www.rfc-editor.org/rfc/rfc2281
@@ -41,7 +41,7 @@ links:
 
 Un host ha un solo default gateway. Se quel router si guasta, l'intera VLAN perde l'uscita. I protocolli di
 **first hop redundancy** risolvono il problema facendo condividere a due o più router un indirizzo IP
-virtuale: VRRP (RFC 5798) è lo standard aperto, HSRP (RFC 2281) è l'equivalente Cisco. Gli host puntano
+virtuale: VRRP (RFC 9568, che sostituisce la 5798) è lo standard aperto, HSRP (RFC 2281) è l'equivalente Cisco. Gli host puntano
 all'IP virtuale e non si accorgono di quale router lo serva davvero.
 
 Il rovescio è che l'elezione del router attivo si basa su messaggi multicast scambiati sul segmento, e
@@ -106,30 +106,32 @@ stesso sforzo di cattura.
 
 La prima regola è la stessa del [control plane]({{< relref "post/control-plane-policing" >}}): VRRP
 deve arrivare solo da chi ci si aspetta su quel link. I pacchetti legittimi hanno sempre TTL 255 — il
-GTSM di RFC 5082 applicato implicitamente — quindi un pacchetto con TTL inferiore non ha mai attraversato
-un solo hop ed è già un indicatore d'allarme, anche se non impedisce un intruso già presente sulla VLAN.
+GTSM di RFC 5082 applicato implicitamente — quindi un pacchetto con TTL inferiore ha attraversato
+almeno un router ed è già un indicatore d'allarme, anche se non impedisce un intruso già presente sulla VLAN.
 Per quello serve restringere *chi* può generare traffico verso il protocollo 112/UDP 1985 con nftables,
 accettandolo solo dalle interfacce verso i router del gruppo:
 
 ```nft {hl_lines=[4,5]}
-table inet vrrp_guard {
+table bridge vrrp_guard {
     chain forward {
         type filter hook forward priority 0;
-        ip protocol vrrp iifname != { "eth-r1", "eth-r2" } drop
+        ip protocol 112 iifname != { "eth-r1", "eth-r2" } drop
         ip daddr 224.0.0.18 iifname != { "eth-r1", "eth-r2" } drop
     }
 }
 ```
 
+La tabella è di tipo `bridge` perché questo traffico resta nella stessa VLAN: una tabella `inet` non lo vedrebbe.
 Le due righe evidenziate scartano qualunque pacchetto VRRP (protocollo 112) o diretto al gruppo
 multicast `224.0.0.18` che non arrivi dalle sole porte verso cui ci si aspetta un router del gruppo:
 una porta d'accesso verso un host normale non dovrebbe mai generare o ricevere questo traffico, esattamente
 come una porta d'accesso non dovrebbe mai parlare STP ([BPDU Guard]({{< relref "post/stp-attacks-bpdu-guard" >}})).
 Con `keepalived`, l'implementazione VRRP più comune su Linux, conviene inoltre:
 
-```conf {hl_lines=[3]}
+```conf {hl_lines=[3,4]}
 vrrp_instance VI_10 {
     state MASTER
+    unicast_src_ip 10.0.10.3
     unicast_peer { 10.0.10.2 }   # niente multicast: solo i peer noti si parlano
     interface eth0
     virtual_router_id 10
@@ -138,7 +140,7 @@ vrrp_instance VI_10 {
 }
 ```
 
-Impostare `unicast_peer` (RFC 9568) elimina il multicast sul segmento: gli advertisement diventano
+Impostare `unicast_peer` (una funzione di `keepalived`, non dello standard) elimina il multicast sul segmento: gli advertisement diventano
 pacchetti unicast tra gli IP reali dei router del gruppo, già filtrabili per sorgente con una semplice
 ACL, e un host qualunque sulla VLAN non li vede nemmeno passare.
 
@@ -151,7 +153,8 @@ Con tre nodi Linux sulla stessa rete (containerlab o namespace di rete vanno ben
    compare l'IP virtuale. Interrompi il processo `keepalived` sul master e verifica il tempo di
    failover rispetto a $T_{down}$ calcolato sopra.
 2. Applica la regola nftables mostrata in difesa sulla porta del terzo nodo e verifica con
-   `tcpdump -i eth0 proto 112` che i suoi pacchetti verso `224.0.0.18` non escano più dall'interfaccia.
+   `tcpdump -i eth0 proto 112`, **sui router**, che i suoi pacchetti verso `224.0.0.18` non arrivino più. (Sul terzo
+   nodo si vedono ancora: il filtro sta sullo switch.)
 3. Passa `keepalived` a `unicast_peer` su entrambi i router del gruppo: cosa succede ora se il terzo
    nodo genera traffico multicast verso `224.0.0.18`, e perché non è più lo stesso attacco di prima?
 
@@ -169,7 +172,8 @@ quella porta.</li>
 <li>In modalità <code>unicast_peer</code> i router del gruppo non ascoltano più il gruppo multicast
 <code>224.0.0.18</code>: si scambiano advertisement solo con gli IP peer configurati esplicitamente.
 Il traffico multicast del terzo nodo non ha più nessun destinatario che lo elabori, perché nessun
-router è in ascolto su quell'indirizzo: l'attacco perde il suo canale, non solo il filtro che lo blocca.</li>
+router è in ascolto su quell'indirizzo: l'attacco multicast perde il suo canale. Resta possibile un
+advertisement unicast con la sorgente del peer falsificata: per questo il filtro sulle porte serve comunque.</li>
 </ol>
 </details>
 {{< /rawhtml >}}

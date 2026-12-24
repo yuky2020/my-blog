@@ -3,7 +3,7 @@ title: "BFD sotto attacco: far cadere i vicini BGP e OSPF con un pacchetto"
 description: "BFD rileva i guasti di link in decine di millisecondi, ma un pacchetto UDP forgiato basta ad abbattere la sessione e con lei BGP e OSPF. Come funziona, come si attacca e come si difende con GTSM e autenticazione."
 slug: "bfd-security-authentication"
 date: 2026-12-23T09:00:00+02:00
-lastmod: 2026-12-23T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -127,7 +127,7 @@ table inet bfd_guard {
 ```
 
 Le righe evidenziate scartano BFD single hop con TTL diverso da 255 o da sorgenti non attese, e
-restringono il multihop al solo peer previsto. Con FRRouting l'autenticazione si attiva così:
+restringono il multihop al solo peer previsto. Con FRRouting si agisce sui timer:
 
 ```conf {hl_lines=[4,5]}
 bfd
@@ -169,8 +169,8 @@ sono gli stessi valori che <code>tcpdump -i eth1 udp port 3784</code> rivela in 
 <li>La sessione BFD passa a <code>down</code> alla ricezione del pacchetto con stato Down, e FRR
 chiude subito l'adiacenza BGP: <code>show bgp summary</code> mostra il vicino in <code>Idle</code>
 senza che sia scaduto alcun hold time.</li>
-<li>Con la regola attiva, il pacchetto dal terzo nodo non è nella lista dei vicini e viene scartato.
-Se l'attaccante sta due hop più in là il TTL arriva a 253 o meno e <code>ip ttl != 255</code> lo
+<li>Sullo stesso segmento non cambia nulla: lo script usa come sorgente l'IP del vicino e TTL 255, quindi
+il pacchetto supera entrambi i filtri. Lì servono l'autenticazione BFD o MACsec. Se l'attaccante sta due hop più in là il TTL arriva a 253 o meno e <code>ip ttl != 255</code> lo
 scarta comunque: il controllo GTSM rende irraggiungibile il single hop da remoto.</li>
 </ol>
 </details>

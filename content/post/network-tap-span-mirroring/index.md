@@ -3,7 +3,7 @@ title: "Network TAP, SPAN e port mirroring: dare gli occhi a IDS e NSM"
 description: "Come si porta il traffico a un sensore: TAP, SPAN, mirroring con tc su Linux, oversubscription e punti ciechi, e come proteggere la porta di monitoraggio da sniffing e da evasione."
 slug: "network-tap-span-mirroring"
 date: 2026-11-25T09:00:00+02:00
-lastmod: 2026-11-25T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -88,7 +88,7 @@ Infine, errori classici di configurazione: SPAN dimenticato su una porta di prod
 
 Sullo switch si limita il mirror a ciò che serve e si mette la destinazione in una VLAN morta:
 
-```text {hl_lines=[1,2,3]}
+```text {hl_lines=[1,2]}
 monitor session 1 source interface Gi0/1 - 2 both
 monitor session 1 destination interface Gi0/24
 !
@@ -97,7 +97,7 @@ interface Gi0/24
  switchport mode access
  switchport access vlan 999
  spanning-tree bpdufilter enable
- shutdown
+ no shutdown
 ```
 
 Su Linux (hypervisor, lab, sensore software) il mirroring con `tc` e l'hardening dell'interfaccia di cattura:
