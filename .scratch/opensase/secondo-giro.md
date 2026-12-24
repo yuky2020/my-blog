@@ -1,6 +1,6 @@
 # Dentro OpenSASE, secondo giro (capitoli 14–33)
 
-Fonti su `origin/main` di yuky2020/opensase, verificate il 2026-12-23. Stato: scritti, non ancora pubblicati.
+Fonti su `origin/main` di yuky2020/opensase, verificate il 2026-12-23. Stato: scritti, pubblicati il 24 dicembre 2026.
 
 - 14 `opensase-regole-non-linguaggio`: ADR-0005
 - 15 `opensase-chiave-ispezione`: ADR-0018
