@@ -65,7 +65,7 @@ sequenceDiagram
     Note over A,S: ...altri tentativi...
     A->>S: ultimo byte = 9c
     S-->>A: valido
-    Note over A: 9c XOR 01 = byte decifrato
+    Note over A: 9c XOR 01 = byte prima dello XOR
 ```
 
 A quel punto sa che `decifra(blocco) XOR 9c` fa `01`, e ricava il valore decifrato. Con lo XOR del *vero* blocco

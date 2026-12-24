@@ -1,9 +1,9 @@
 ---
 title: "I cinque principi dello Zero Trust"
-description: "Zero Trust non è un prodotto ma un insieme di principi. NIST 800-207 li mette nero su bianco: verifica esplicita, minimo privilegio, assunzione di breccia. Cosa significano davvero e come distinguere lo Zero Trust reale dal marketing."
+description: "Zero Trust non è un prodotto ma un insieme di principi. Verifica esplicita, minimo privilegio, assunzione di breccia: da dove vengono, cosa significano davvero e come distinguere lo Zero Trust reale dal marketing."
 slug: "zero-trust-i-cinque-principi"
 date: 2026-05-19T09:00:00+02:00
-lastmod: 2026-05-19T09:00:00+02:00
+lastmod: 2026-12-24T17:00:00+01:00
 categories:
     - Security
     - Networking
@@ -23,6 +23,9 @@ links:
   - title: "NIST SP 800-207 — Zero Trust Architecture"
     description: I sette tenets ufficiali dello Zero Trust secondo il NIST.
     website: https://csrc.nist.gov/pubs/sp/800/207/final
+  - title: "Microsoft: che cos'è Zero Trust"
+    description: "La formula in tre principi: verifica esplicita, minimo privilegio, assumere la breccia."
+    website: https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview
 ---
 
 ## Perché conta
@@ -30,8 +33,12 @@ links:
 Prima di configurare qualunque cosa, bisogna sapere cosa stiamo costruendo. Lo Zero Trust è spesso
 venduto come un prodotto da installare; in realtà è un insieme di **principi** che guidano le
 decisioni di architettura. Se non si parte dai principi, si finisce per comprare un firewall nuovo e
-chiamarlo "Zero Trust". Questo capitolo distilla i tenets del [NIST 800-207]({{< relref "post/zero-trust-la-serie" >}})
-in cinque principi operativi, il metro con cui giudicare ogni scelta successiva della serie.
+chiamarlo "Zero Trust". 
+
+I cinque di questo capitolo sono una sintesi, non un elenco ufficiale. Il
+[NIST SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final) ne elenca sette, più dettagliati. Microsoft li
+riassume in tre: verifica esplicita, minimo privilegio, assumere la breccia. Qui li raccogliamo in cinque, il
+metro con cui giudicare ogni scelta successiva della serie.
 
 ## 1. Non fidarsi mai, verificare sempre
 
@@ -58,7 +65,7 @@ flowchart LR
 ## 3. Minimo privilegio
 
 Ogni identità ottiene **solo** l'accesso che le serve, per il tempo che le serve. Niente permessi
-"nel caso serva". Si declina in accesso Just-in-Time e Just-enough-access (cap. 10): i privilegi
+"nel caso serva". Si declina in accesso Just-in-Time e Just-enough-access ([capitolo 10]({{< relref "post/least-privilege-e-jit" >}})): i privilegi
 sono concessi al momento e revocati subito dopo. Riduce la superficie che un account compromesso può
 toccare.
 
@@ -74,7 +81,8 @@ limita il danno di quando entra.
 
 L'accesso non è un cancello che si apre una volta, ma una condizione che si rivaluta nel tempo. Se
 il rischio cambia — il dispositivo perde la conformità, il comportamento diventa anomalo — l'accesso
-si restringe o si revoca, senza aspettare il prossimo login (cap. 15).
+si restringe o si revoca, senza aspettare il prossimo login
+([capitolo 15]({{< relref "post/verifica-continua-e-accesso-adattivo" >}})).
 
 ## Il metro: prodotto o architettura?
 
@@ -100,6 +108,16 @@ dipendente che apre un gestionale da casa) e mappatelo sui cinque principi:
 4. Se quel PC fosse compromesso, cosa raggiungerebbe? (principio 4)
 5. L'accesso viene rivalutato dopo il login? (principio 5)
 
+Un esempio compilato, per un'azienda con una VPN classica:
+
+| Principio | Oggi | Divario |
+|---|---|---|
+| 1. Non fidarsi della rete | chi è in VPN raggiunge tutta la LAN | accesso alla singola applicazione |
+| 2. Verifica esplicita | password e codice, il PC non viene controllato | stato del dispositivo nella decisione |
+| 3. Minimo privilegio | il dipendente vede anche l'area contabile | ruoli rivisti, permessi a tempo |
+| 4. Assumere la breccia | da quel PC si arriva ai backup | segmentare, a partire dai backup |
+| 5. Verifica continua | la sessione dura fino a sera | rivalutare quando cambia il rischio |
+
 Le risposte sono la vostra baseline: i capitoli successivi colmano i divari che emergono.
 
 {{< rawhtml >}}
@@ -120,5 +138,5 @@ fatto bene, è più fluido perché commisura la verifica al rischio reale.</p>
 
 Cinque principi: verificare sempre, verificare con tutti i segnali, dare il minimo privilegio,
 assumere la breccia, rivalutare di continuo. Non sono slogan ma criteri di progetto, e sono il metro
-con cui leggere tutto il resto della serie. Nel prossimo capitolo vediamo cosa stiamo lasciando alle
+con cui leggere tutto il resto della serie. Nel [prossimo capitolo]({{< relref "post/oltre-il-perimetro" >}}) vediamo cosa stiamo lasciando alle
 spalle: il modello perimetrale e perché ha smesso di funzionare.

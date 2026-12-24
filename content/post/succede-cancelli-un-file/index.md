@@ -1,6 +1,6 @@
 ---
 title: "Cancellato non vuol dire sparito"
-description: "Svuotate il cestino e il disco non cambia nemmeno un byte. Si strappa solo una riga dell'indice, e il resto rimane lì ad aspettare."
+description: "Svuotate il cestino e il contenuto del file resta dov'era. Si strappa solo una riga dell'indice, e il resto rimane lì ad aspettare."
 slug: "succede-cancelli-un-file"
 date: 2026-12-24T11:30:00+01:00
 lastmod: 2026-12-24T11:30:00+01:00

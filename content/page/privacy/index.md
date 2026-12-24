@@ -14,7 +14,7 @@ Questo è un blog personale di Matteo Bianchi. Non ha statistiche di visita, non
 
 Il sito salva due cose nella memoria locale del browser: il tema scelto, chiaro o scuro, e l'elenco dei capitoli letti. Non vengono inviate a nessuno. Si cancellano svuotando i dati del sito.
 
-La ricerca e il terminale funzionano nel browser: quello che scrivi lì non viene trasmesso.
+La ricerca, il terminale e i laboratori con il pulsante "Esegui" funzionano nel browser: quello che scrivi lì non viene trasmesso.
 
 ## Chi riceve il tuo indirizzo IP
 

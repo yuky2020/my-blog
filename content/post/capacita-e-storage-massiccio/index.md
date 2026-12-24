@@ -3,7 +3,7 @@ title: "Storage massiccio: SD, SSD e capienze folli"
 description: "Con l'adattatore iFlash Quad e quattro microSD puoi mettere oltre un terabyte in un iPod del 2007 — l'intera discografia che ascolterai nella vita, offline, senza abbonamenti. Ma c'è un tetto reale: il limite del firmware, la lentezza del database con decine di migliaia di brani, e perché a volte 'meno è meglio'."
 slug: "capacita-e-storage-massiccio"
 date: 2025-09-09T09:00:00+02:00
-lastmod: 2025-09-09T09:00:00+02:00
+lastmod: 2026-12-24T17:00:00+01:00
 categories:
     - Making
 tags:
@@ -46,8 +46,11 @@ spazio di avanzo. È la versione estrema del sogno iPod: tutta la musica, offlin
 
 ## Il tetto del firmware: 128 GB per i conti di Apple
 
-Qui serve attenzione. Il firmware originale Apple gestisce bene volumi grandi, ma con enormi capacità e
-decine di migliaia di brani emergono due attriti:
+Qui serve attenzione. Con il firmware Apple, i Classic di 6ª e 6.5ª generazione vedono al massimo circa
+**128 GB**: oltre, lo spazio in più non compare ([iFlash lo spiega qui](https://www.iflash.xyz/troubleshooting-guide/)).
+Prima di comprare le schede, controlla quale modello hai.
+
+Anche dove lo spazio si vede tutto, con decine di migliaia di brani emergono altri attriti:
 
 ```text {hl_lines=[1,3]}
 1. Firmware Apple: diventa lento a costruire/aggiornare il database con >20-30 mila brani.

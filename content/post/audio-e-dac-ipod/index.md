@@ -3,7 +3,7 @@ title: "Audio, DAC e line-out"
 description: "L'iPod ha un segreto che gli audiofili conoscono: l'uscita del dock (line-out) salta l'amplificatore interno e dà un segnale pulito a volume fisso, pronto per un ampli esterno. Qui entra il chip Wolfson, la differenza tra cuffia e line-out, e perché un iPod Video più un piccolo DAC/ampli batte molti lettori moderni."
 slug: "audio-e-dac-ipod"
 date: 2025-09-23T09:00:00+02:00
-lastmod: 2025-09-23T09:00:00+02:00
+lastmod: 2026-12-24T17:00:00+01:00
 categories:
     - Making
 tags:
@@ -48,8 +48,8 @@ interno. È così che un iPod diventa una sorgente "da impianto".
 ## Il chip Wolfson e cosa aspettarsi
 
 Come visto nel [capitolo sulla scelta del modello]({{< relref "post/scegliere-ipod-da-moddare" >}}), i
-Video 5/5.5 gen e i Classic 6ª gen usano un DAC **Wolfson**, apprezzato per un suono "caldo". Ma fissiamo
-le aspettative:
+Video 5/5.5 gen usano un DAC **Wolfson**, apprezzato per un suono "caldo", mentre i Classic montano un
+**Cirrus Logic**. Ma fissiamo le aspettative:
 
 ```text {hl_lines=[2]}
 - La differenza tra chip Wolfson e Cirrus è reale ma sottile.
