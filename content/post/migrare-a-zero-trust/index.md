@@ -3,7 +3,7 @@ title: "Migrare a Zero Trust: maturità, roadmap, errori comuni"
 description: "Lo Zero Trust non si compra e non si accende: si costruisce per gradi, su ciò che hai già. Un modello di maturità, una roadmap per fasi che dà valore subito, e gli errori che fanno fallire i progetti. Il capitolo che mette insieme la serie."
 slug: "migrare-a-zero-trust"
 date: 2026-09-22T09:00:00+02:00
-lastmod: 2026-09-22T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -109,7 +109,7 @@ Un esercizio di pianificazione, il più utile della serie:
 1. Prendete il [modello di maturità CISA](https://www.cisa.gov/zero-trust-maturity-model) e valutate
    la vostra organizzazione su ciascun pilastro, onestamente.
 2. Identificate il pilastro più debole e l'azione di fase 1 che lo migliora di più.
-3. Scegliete **una** applicazione o un **un** sistema critico come pilota e applicategli i primi
+3. Scegliete **una** applicazione o **un** sistema critico come pilota e applicategli i primi
    passi (identità forte + accesso per-app).
 4. Definite come misurerete il successo del pilota prima di estendere.
 

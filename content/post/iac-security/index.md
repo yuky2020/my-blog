@@ -3,7 +3,7 @@ title: "Sicurezza dell'Infrastructure as Code"
 description: "Se l'infrastruttura nasce da codice, i suoi errori nascono da codice — e si ripetono identici su ogni ambiente. Scanner come Checkov e tfsec trovano il bucket pubblico e il security group aperto nel Terraform, prima del deploy. Scanning statico dell'IaC e gestione sicura dello state."
 slug: "iac-security"
 date: 2026-06-16T09:00:00+02:00
-lastmod: 2026-06-16T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - DevOps
@@ -56,7 +56,7 @@ colpo. L'IaC amplifica sia gli errori sia le correzioni.
 
 ## Cosa trova lo scanning dell'IaC
 
-Gli scanner statici (Checkov, tfsec, Terrascan, KICS) applicano centinaia di regole, spesso allineate
+Gli scanner statici (Checkov, KICS, Trivy, che ha assorbito tfsec) applicano centinaia di regole, spesso allineate
 ai **CIS Benchmark**, cercando le configurazioni pericolose più comuni:
 
 ```hcl {hl_lines=[3,4]}

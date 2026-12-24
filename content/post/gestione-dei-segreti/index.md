@@ -3,7 +3,7 @@ title: "Gestione dei segreti: mai nel codice"
 description: "Chiavi API, password e token nel repository sono la fuga di dati più banale e più comune. Secret scanning, secret manager, segreti dinamici a vita breve: come togliere i segreti dal codice e ridurre il danno quando uno trapela comunque."
 slug: "gestione-dei-segreti"
 date: 2026-04-07T09:00:00+02:00
-lastmod: 2026-04-07T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - DevOps
@@ -63,7 +63,7 @@ flowchart TD
 
 1. **Prevenzione**: uno scanner (gitleaks, trufflehog) come hook di pre-commit e nella pipeline
    blocca il segreto *prima* che entri nella history.
-2. **Centralizzazione**: un **secret manager** (Vault, AWS Secrets Manager, cloud KMS) custodisce i
+2. **Centralizzazione**: un **secret manager** (Vault, AWS Secrets Manager, Google Secret Manager) custodisce i
    segreti; l'applicazione li recupera a runtime con una propria identità, non li porta nel codice.
 3. **Riduzione del danno**: i **segreti dinamici** — credenziali generate su richiesta e valide
    pochi minuti — fanno sì che un segreto trapelato valga quasi nulla, perché scade subito.

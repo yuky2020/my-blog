@@ -3,7 +3,7 @@ title: "Patch e dipendenze: il debito che matura"
 description: "Le dipendenze non aggiornate sono la via d'ingresso più sfruttata in assoluto. Ma aggiornare a mano non scala e aggiornare alla cieca rompe. Automazione con bot, immagini base ricostruite di continuo, patch virtuale per guadagnare tempo: come gestire il flusso infinito di CVE senza bruciare il team."
 slug: "dependency-patch-management"
 date: 2026-08-11T09:00:00+02:00
-lastmod: 2026-08-11T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - DevOps
@@ -112,7 +112,7 @@ scaricando esattamente l'artefatto atteso, e la verifica di provenienza (SLSA/Si
 controllo sull'origine. Ora il rovescio: non automatizzare significa che gli aggiornamenti si accumulano
 perché "non c'è tempo", il debito matura, e finisci per girare mesi con CVE <em>noti e con exploit
 pubblici</em> — un rischio molto più certo e sfruttato di una release compromessa che la quarantena
-intercetta. Il patching manuale fallisce per omissione, in silenzio, ed è il vettore numero uno delle
+intercetta. Il patching manuale fallisce per omissione, in silenzio, ed è uno dei vettori più comuni nelle
 violazioni reali. L'automazione ben calibrata riduce quel rischio enorme e certo, al prezzo di un rischio
 piccolo e gestibile con quarantena, test e provenienza. La domanda giusta non è "mi fido del bot?" ma
 "mi fido dei miei controlli automatici più di quanto mi fidi del fatto che qualcuno aggiorni a mano in

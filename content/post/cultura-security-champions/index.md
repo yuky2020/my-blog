@@ -30,7 +30,7 @@ links:
 
 ## Perché conta
 
-Abbiamo attraversato trenta capitoli di strumenti, controlli e metriche. Ma tutto quanto —
+Abbiamo attraversato ventotto capitoli di strumenti, controlli e metriche. Ma tutto quanto —
 [SAST]({{< relref "post/sast-analisi-statica" >}}), [firma]({{< relref "post/firma-artefatti-sigstore" >}}),
 [gate]({{< relref "post/security-gates" >}}), [metriche]({{< relref "post/metriche-devsecops" >}}) —
 poggia su un presupposto che nessuno strumento può fornire: che le persone *vogliano* la sicurezza. Un
@@ -90,7 +90,7 @@ materiale su cui lavorare o se tutto viene insabbiato fino all'incidente grande.
 
 ## Chiusura della serie
 
-Trenta capitoli, un unico filo: portare la sicurezza *dentro* il ciclo di sviluppo invece di
+Ventinove capitoli, un unico filo: portare la sicurezza *dentro* il ciclo di sviluppo invece di
 appiccicarla alla fine. Dal [perché]({{< relref "post/cos-e-devsecops" >}}) dello shift-left, ai
 controlli di build, alla [supply chain]({{< relref "post/supply-chain-slsa" >}}), alla pipeline, al
 runtime di Kubernetes, all'operare nel tempo. Gli strumenti che abbiamo nominato cambieranno — tra due
@@ -132,7 +132,7 @@ dopo giorno, la scelta facile e conveniente. Si parte dagli atti, e la cultura s
 
 La cultura è ciò che regge tutto il resto: sicurezza come abilitatore e non come freno, security
 champions che moltiplicano la competenza nei team, default sicuri che fanno della via giusta la via
-facile, blameless come norma che rende visibili i rischi. Gli strumenti dei trenta capitoli funzionano
+facile, blameless come norma che rende visibili i rischi. Gli strumenti della serie funzionano
 solo dentro questa cornice — e la cornice si costruisce con atti concreti, non con proclami. Qui la
 serie DevSecOps si chiude: la sicurezza migliore non è quella che si aggiunge alla fine, è quella che
 nessuno nota più perché è semplicemente *come si lavora*.

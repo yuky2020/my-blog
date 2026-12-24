@@ -3,7 +3,7 @@ title: "Device trust e postura: l'altro metà dell'identità"
 description: "Un utente legittimo su un dispositivo compromesso è comunque un rischio. Lo Zero Trust verifica anche il dispositivo: identità hardware, cifratura, patch, EDR. Come la postura entra nella decisione di accesso e perché cambia tutto."
 slug: "device-trust-e-posture"
 date: 2026-07-14T09:00:00+02:00
-lastmod: 2026-07-14T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -61,7 +61,7 @@ L'identità forte di un dispositivo si àncora all'hardware. Il **TPM (Trusted P
 chip che custodisce chiavi che non lasciano il dispositivo e può **attestare** lo stato di avvio
 (secure boot, misura dei componenti caricati). Un certificato legato al TPM diventa l'identità del
 dispositivo — l'equivalente, per la macchina, di una
-[passkey]({{< relref "post/mfa-resistente-al-phishing" >}}) per l'utente: non trasferibile, non
+[chiave di sicurezza hardware]({{< relref "post/mfa-resistente-al-phishing" >}}) per l'utente: non trasferibile, non
 clonabile.
 
 Questa identità si usa per l'accesso alla rete via [802.1X / EAP-TLS]({{< relref "post/nac-8021x" >}})
@@ -117,8 +117,9 @@ nel software. Un agente software su una macchina pienamente compromessa <em>può
 per questo i segnali più forti non vengono dall'agente ma dall'<strong>attestazione hardware</strong>.
 Il TPM misura la catena di avvio e firma quelle misure con una chiave che il malware non può estrarre:
 un sistema con bootkit o secure boot disattivato produce un'attestazione che non combacia, e lo si
-rileva a prescindere da cosa dichiari l'agente. I segnali software (patch, EDR) restano utili come
-strato aggiuntivo, ma non sono la radice della fiducia. Il principio è lo stesso di
+rileva a prescindere da cosa dichiari l'agente. C'è però un limite: quelle misure descrivono l'<em>avvio</em>. Un malware
+che entra dopo, a sistema acceso, non le cambia. Per questo i segnali software (patch, EDR) restano necessari, anche se
+non sono la radice della fiducia. Il principio è lo stesso di
 <a href="/p/mfa-resistente-al-phishing/">FIDO2</a>: la prova nasce in un elemento sicuro che il
 software compromesso non controlla. Dove l'hardware di attestazione non c'è (vecchi dispositivi, BYOD),
 lo si tratta onestamente come meno fidato e si concede meno — invece di fingere una garanzia che non

@@ -3,7 +3,7 @@ title: "Logging e detection per DevSecOps"
 description: "Non puoi rispondere a ciò che non vedi. Audit log del cluster, log della pipeline, eventi di runtime: quali segnali raccogliere, come renderli a prova di manomissione e come trasformarli in detection azionabili invece che in un data lake che nessuno guarda."
 slug: "logging-detection-pipeline"
 date: 2026-09-01T09:00:00+02:00
-lastmod: 2026-09-01T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - DevOps
@@ -54,7 +54,7 @@ I quattro flussi che contano in DevSecOps:
 
 - **Audit log di Kubernetes**: ogni chiamata all'API — chi ha creato cosa, chi ha letto quali
   secret, chi ha fatto `exec` in un pod. È la fonte primaria per investigare una compromissione del
-  cluster.
+  cluster. Verifica che sia **acceso**: in molti cluster, anche gestiti, non lo è di default.
 - **Log della pipeline**: chi ha innescato quale deploy, chi ha acceduto a quali segreti, quali
   eccezioni ai gate sono state usate. La pipeline è un bersaglio: va osservata.
 - **Eventi di runtime** (Falco/eBPF): i comportamenti anomali dei container.
@@ -108,7 +108,7 @@ sistema è lento o rotto</em>: latenze, code, stack trace. La detection ha bisog
 debugging spesso non raccoglie affatto — chi ha letto quale secret, chi ha fatto exec in quale pod, quali
 RBAC sono cambiati, quali eccezioni ai gate sono state usate — e che vanno registrati anche quando tutto
 "funziona", perché un attacco riuscito spesso non rompe nulla. Terzo asse, la ritenzione e la conformità.
-Un incidente si scopre in media mesi dopo: i log di sicurezza devono sopravvivere molto più a lungo dei
+Un incidente si scopre a volte settimane o mesi dopo: i log di sicurezza devono sopravvivere molto più a lungo dei
 log operativi, spesso per obblighi normativi, con garanzie di conservazione che l'observability non ha.
 Detto questo, non significa costruire due infrastrutture che si ignorano: i dati di observability sono
 una <em>fonte</em> preziosa per la detection (un picco anomalo di errori può essere un attacco), e molte

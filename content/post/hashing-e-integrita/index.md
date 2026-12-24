@@ -3,7 +3,7 @@ title: "Hashing e integrità"
 description: "Una funzione di hash trasforma dati di qualsiasi dimensione in un'impronta fissa. Sembra semplice, ma le proprietà che la rendono crittografica — resistenza alle collisioni, effetto valanga — sono sottili, e usare l'hash giusto per lo scopo giusto evita errori che si pagano caro."
 slug: "hashing-e-integrita"
 date: 2026-08-18T09:00:00+02:00
-lastmod: 2026-08-18T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Cryptography
@@ -70,8 +70,8 @@ Una buona funzione di hash ha l'**effetto valanga**: cambiare un solo bit dell'i
 *metà* dei bit dell'output, in modo imprevedibile.
 
 ```text
-H("crittografia")  = 1a2b3c... (256 bit)
-H("Crittografia")  = f9e8d7... (completamente diverso, pur cambiando 1 bit)
+SHA-256("crittografia")  = fc06e4498a55234c...
+SHA-256("Crittografia")  = 40c05bb421be431c...   (tra "c" e "C" cambia un solo bit)
 ```
 
 Questo rende impossibile "avvicinarsi" a un digest per tentativi incrementali: non c'è correlazione

@@ -3,7 +3,7 @@ title: "Admission control: il buttafuori del cluster"
 description: "L'admission control è l'ultimo punto in cui dire 'no' prima che un pod parta. Validare e mutare le richieste all'API server significa rifiutare immagini non firmate, container privilegiati e configurazioni fuori policy. Kyverno e OPA Gatekeeper come PEP del cluster."
 slug: "admission-control"
 date: 2026-07-14T09:00:00+02:00
-lastmod: 2026-07-14T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - DevOps
@@ -67,7 +67,7 @@ Rifiuta se:
   - container privilegiato / runAsRoot / hostPath pericolosi
   - manca il limite di risorse, usa tag :latest, namespace sbagliato
 Muta per imposizione:
-  - aggiungi securityContext sicuro di default, label owner, networkpolicy
+  - aggiungi securityContext sicuro di default, label owner
 ```
 
 La verifica della firma è l'esempio più nitido: la [firma]({{< relref "post/firma-artefatti-sigstore" >}})
@@ -84,12 +84,18 @@ Due approcci allo stesso ruolo di PEP:
   Più potente ed espressivo, a costo di imparare Rego, e con il vantaggio di condividere lo *stesso*
   linguaggio di policy tra pipeline e cluster.
 
+Per le regole semplici oggi non serve installare nulla: Kubernetes include le **ValidatingAdmissionPolicy**, scritte in CEL
+ed eseguite dall'API server stesso, senza webhook.
+
 ## Pipeline e cluster: due reti, non una
 
 L'admission control e il controllo in pipeline si rafforzano a vicenda. La pipeline cattura presto e
 dà feedback allo sviluppatore (shift-left); l'admission control cattura *tutto* ciò che arriva
 all'API, incluso ciò che bypassa la pipeline — un `kubectl apply` manuale, un operator, un attaccante
-con credenziali. Fare entrambi significa feedback precoce **e** enforcement inaggirabile.
+con credenziali. Fare entrambi significa feedback precoce **e** enforcement molto più difficile da aggirare.
+
+Non impossibile, però. Un webhook con `failurePolicy: Ignore` lascia passare tutto quando è spento, chi può modificare i
+webhook può disattivarli, e i pod statici, letti dal disco del nodo, partono senza chiedere il permesso all'API server.
 
 {{< rawhtml >}}
 <details>

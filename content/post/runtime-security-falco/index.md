@@ -3,7 +3,7 @@ title: "Runtime security: vedere l'attacco mentre accade"
 description: "La prevenzione fallisce prima o poi: qualcosa passa. La runtime security osserva il comportamento reale dei container — una shell inattesa, una connessione sospetta, un file di sistema modificato — e allerta o blocca in tempo reale. Falco, eBPF e il modello del comportamento atteso."
 slug: "runtime-security-falco"
 date: 2026-07-21T09:00:00+02:00
-lastmod: 2026-07-21T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - DevOps
@@ -48,7 +48,7 @@ flowchart TD
     ENG --> N{Comportamento<br/>atteso?}
     N -->|sì| OK[Normale]
     N -->|no| AL["ALLERTA:<br/>shell in un container web,<br/>connessione a IP ignoto,<br/>scrittura su /etc"]
-    AL --> ACT[Notifica / blocca / isola]
+    AL --> ACT[Notifica; con altri<br/>strumenti isola]
     style AL fill:#fde2e4,stroke:#e63946
 ```
 
@@ -83,6 +83,9 @@ Due modalità, con un compromesso:
   legittimo, ma richiede qualcuno (o un'automazione) che reagisca in fretta.
 - **Enforce (blocca/isola)**: ferma il processo o isola il pod automaticamente. Reazione immediata,
   ma un falso positivo può interrompere un servizio.
+
+Attenzione: **Falco da solo avvisa, non blocca**. Per reagire serve un componente in più, come Falco Talon, che agisce dopo
+l'allerta. Strumenti come Tetragon possono invece fermare l'operazione direttamente nel kernel.
 
 La pratica comune: partire in detect per *imparare* il comportamento normale e tarare le regole,
 riducendo i falsi positivi, e passare a enforce solo sulle anomalie ad alta confidenza. Le allerte

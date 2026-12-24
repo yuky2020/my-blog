@@ -3,7 +3,7 @@ title: "SAST: analizzare il codice senza eseguirlo"
 description: "L'analisi statica legge il codice sorgente alla ricerca di pattern vulnerabili — SQL injection, path traversal, uso di crypto debole — prima ancora di compilarlo. Come funziona, perché genera falsi positivi e come integrarlo nella pull request senza seppellire il team di rumore."
 slug: "sast-analisi-statica"
 date: 2026-04-14T09:00:00+02:00
-lastmod: 2026-04-14T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - DevOps
@@ -75,7 +75,7 @@ Il SAST ingenuo è famoso per il rumore. Un tool che segnala 500 problemi di cui
 viene disattivato in una settimana. Le contromisure in una pipeline sana:
 
 ```yaml {hl_lines=[4,5,6]}
-# esempio di gate SAST ragionevole nella CI
+# schema illustrativo: i nomi delle opzioni cambiano da strumento a strumento
 sast:
   fail_on: high          # blocca solo su severità alta, non su tutto
   diff_aware: true       # analizza solo il codice cambiato nella PR

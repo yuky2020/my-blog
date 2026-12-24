@@ -3,7 +3,7 @@ title: "Incident response nel mondo DevSecOps"
 description: "L'allerta è scattata: e adesso? In ambienti immutabili e automatizzati la risposta cambia forma — si isola e si rimpiazza invece di riparare, si usa la provenienza per capire cosa è compromesso, si automatizza il contenimento. Le fasi dell'IR e come il blameless postmortem chiude il ciclo."
 slug: "incident-response-devsecops"
 date: 2026-09-08T09:00:00+02:00
-lastmod: 2026-09-08T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - DevOps
@@ -61,7 +61,7 @@ non sai cosa l'attaccante ha toccato, quindi non puoi fidarti di nessuna pulizia
 cloud-native è diverso:
 
 ```text {hl_lines=[2,3]}
-Contenimento:  isola il pod/nodo compromesso (network policy, cordon)
+Contenimento:  isola il pod/nodo compromesso (network policy; cordon ferma solo i NUOVI pod)
                → preservalo per la forense, NON spegnerlo subito
 Eradicazione:  rimpiazza con un'istanza NUOVA da un artefatto PULITO e firmato
                → non riparare il compromesso, sostituiscilo
@@ -69,6 +69,8 @@ Eradicazione:  rimpiazza con un'istanza NUOVA da un artefatto PULITO e firmato
 
 Il contenimento sfrutta la [microsegmentazione]({{< relref "post/microsegmentazione-nello-zero-trust" >}}):
 una network policy che taglia il pod dal resto del cluster lo ferma senza distruggere le prove.
+In più, togli al pod l'etichetta che lo lega al suo Deployment: il sistema ne crea subito uno sano, e quello compromesso
+resta lì da analizzare.
 L'eradicazione sfrutta gli artefatti [firmati]({{< relref "post/firma-artefatti-sigstore" >}}) e
 immutabili: si ridistribuisce una versione pulita verificabile, con la certezza di cosa contiene.
 

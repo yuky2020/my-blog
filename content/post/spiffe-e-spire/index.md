@@ -3,7 +3,7 @@ title: "SPIFFE e SPIRE: dare un'identità a ogni workload"
 description: "Se i servizi devono autenticarsi con certificati, qualcuno deve emetterli in modo sicuro e automatico. SPIFFE standardizza l'identità dei workload, SPIRE la emette senza segreti pre-condivisi, risolvendo il problema del bootstrap."
 slug: "spiffe-e-spire"
 date: 2026-08-04T09:00:00+02:00
-lastmod: 2026-08-04T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -97,7 +97,7 @@ applicato ai servizi.
 
 Gli SVID hanno vita breve e SPIRE li **ruota** di continuo, trasparente al workload. Questo rende
 pratico ciò che il capitolo mTLS richiedeva: certificati a vita breve senza gestione manuale. Un
-SVID rubato vale per minuti, non per sempre.
+SVID rubato vale al massimo per la sua durata, un'ora con le impostazioni predefinite, non per sempre.
 
 ## Lab
 

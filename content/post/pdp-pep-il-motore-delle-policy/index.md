@@ -3,7 +3,7 @@ title: "PDP e PEP: il motore che decide e applica le policy"
 description: "Nello Zero Trust ogni accesso passa da una decisione. Il Policy Decision Point la prende, il Policy Enforcement Point la applica davanti alla risorsa. Come questa separazione, descritta da NIST 800-207, diventa il cuore dell'architettura."
 slug: "pdp-pep-il-motore-delle-policy"
 date: 2026-06-16T09:00:00+02:00
-lastmod: 2026-06-16T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -69,11 +69,11 @@ La separazione sembra accademica, ma è ciò che rende lo Zero Trust gestibile:
 
 ## Il piano di controllo e il piano dati
 
-NIST aggiunge un terzo elemento, il **Policy Administrator**, che traduce il verdetto del PDP in
-azioni concrete: stabilisce o chiude la sessione, emette le credenziali che il PEP userà. La
+NIST divide il PDP in due parti: il **Policy Engine**, che prende la decisione, e il **Policy Administrator**, che la
+traduce in azioni concrete: stabilisce o chiude la sessione, emette le credenziali che il PEP userà. La
 distinzione chiave è tra:
 
-- **Piano di controllo**: dove si prendono le decisioni (PDP + administrator). Non tocca i dati.
+- **Piano di controllo**: dove si prendono le decisioni (il PDP, con le sue due parti). Non tocca i dati.
 - **Piano dati**: dove scorre il traffico vero (client → PEP → risorsa).
 
 Mantenere il piano di controllo separato dal piano dati significa che chi compromette un flusso di

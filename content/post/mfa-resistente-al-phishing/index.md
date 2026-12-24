@@ -3,7 +3,7 @@ title: "MFA resistente al phishing: FIDO2 e WebAuthn"
 description: "Non tutta l'MFA è uguale. OTP e push si fanno rubare col phishing e col MFA fatigue. FIDO2/WebAuthn lega la credenziale al dominio e la rende non trasferibile: come funzionano le passkey e perché fermano il phishing."
 slug: "mfa-resistente-al-phishing"
 date: 2026-06-09T09:00:00+02:00
-lastmod: 2026-06-09T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -54,7 +54,8 @@ indirizzato verso il posto sbagliato.
 
 FIDO2/WebAuthn usa la **crittografia a chiave pubblica** e lega la credenziale all'**origine** (il
 dominio) per cui è stata creata. La chiave privata vive in un autenticatore (chiave di sicurezza,
-TPM, Secure Enclave del telefono) e **non lascia mai** il dispositivo; al sito va solo una firma.
+TPM, Secure Enclave del telefono) e **non viene mai data al sito**, che riceve solo una firma. (Le passkey sincronizzate passano da un
+dispositivo all'altro, ma cifrate dal gestore di password.)
 
 ```mermaid
 sequenceDiagram
@@ -69,8 +70,8 @@ sequenceDiagram
 ```
 
 Il punto decisivo: il browser include l'**origine reale** nella firma. Se l'utente è su un sito di
-phishing (`banca-login.evil.com`), la firma è per *quel* dominio, e il sito vero (`banca.it`) la
-rifiuta. La credenziale **non è trasferibile** a un dominio diverso. Il phishing smette di
+phishing (`banca-login.evil.com`), il browser non propone nemmeno la credenziale di `banca.it`, e una firma fatta per un altro dominio verrebbe
+comunque rifiutata dal sito vero. La credenziale **non è trasferibile** a un dominio diverso. Il phishing smette di
 funzionare non perché l'utente è più attento, ma perché la tecnica è inefficace.
 
 ## Passkey: FIDO2 usabile
@@ -132,7 +133,7 @@ recupero va progettato forte quanto l'accesso.</p>
 ## Conclusione
 
 La MFA conta solo se è resistente al phishing: OTP e push si fanno rubare perché non sanno a chi si
-consegnano, FIDO2/WebAuthn no perché lega la credenziale al dominio e non la fa mai uscire dal
-dispositivo. È il fattore che lo Zero Trust richiede per utenti e, a maggior ragione, per gli
+consegnano, FIDO2/WebAuthn no perché lega la credenziale al dominio e non consegna mai la chiave a nessun
+sito. È il fattore che lo Zero Trust richiede per utenti e, a maggior ragione, per gli
 amministratori. Autenticata l'identità, serve il motore che decide cosa può fare: PDP e PEP, il
 prossimo capitolo.

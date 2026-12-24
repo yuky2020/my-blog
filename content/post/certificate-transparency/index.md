@@ -3,7 +3,7 @@ title: "Certificate Transparency: un registro pubblico contro i certificati fals
 description: "Una CA compromessa può emettere certificati validi per il tuo dominio senza che tu lo sappia. Certificate Transparency rende ogni emissione pubblica e verificabile: come funziona il Merkle tree, come monitorarlo e come difendersi con CAA."
 slug: "certificate-transparency"
 date: 2026-10-09T09:00:00+02:00
-lastmod: 2026-10-09T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -74,8 +74,11 @@ Il log è un **Merkle tree**: le foglie sono gli hash dei certificati, ogni nodo
 Con $n$ voci, la **inclusion proof** di un certificato richiede solo $\lceil \log_2 n \rceil$ hash:
 
 $$
-\text{root} = H\big(H(\ldots H(H(0x00 \parallel c) \parallel h_1)\ldots) \parallel h_k\big), \qquad k = \lceil \log_2 n \rceil
+\text{root} = H\big(1 \parallel H(1 \parallel \ldots H(1 \parallel H(0 \parallel c) \parallel h_1)\ldots) \parallel h_k\big), \qquad k = \lceil \log_2 n \rceil
 $$
+
+I prefissi 0 e 1 sono un byte che distingue le foglie dai nodi interni: senza, si potrebbe spacciare un nodo per una
+foglia. (A ogni livello il vicino $h_i$ può stare a sinistra o a destra.)
 
 Con un miliardo di certificati bastano circa 30 hash per dimostrare che uno di essi è nel log, e una
 **consistency proof** dimostra che il log non ha riscritto la storia: il nuovo albero contiene
@@ -98,7 +101,7 @@ finisce nel log nel giro di minuti, e un monitor lo trova:
 ```bash
 # ispeziona un certificato sospetto: emittente, SAN, SCT incorporati
 openssl s_client -connect www.example.com:443 -servername www.example.com </dev/null 2>/dev/null \
-  | openssl x509 -noout -issuer -ext subjectAltName
+  | openssl x509 -noout -issuer -ext subjectAltName,ct_precert_scts
 ```
 
 La lezione per il red team è che i nomi interni *non vanno* in certificati pubblici; per il blue team

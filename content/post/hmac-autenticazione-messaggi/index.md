@@ -3,7 +3,7 @@ title: "HMAC e autenticazione dei messaggi"
 description: "Un hash dimostra l'integrità, non chi ha prodotto i dati. Il MAC lega l'integrità a una chiave segreta: solo chi la possiede può generare o verificare il tag. Perché 'hash della chiave + messaggio' è una trappola, come HMAC la evita e perché il confronto va fatto a tempo costante."
 slug: "hmac-autenticazione-messaggi"
 date: 2026-08-25T09:00:00+02:00
-lastmod: 2026-08-25T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Cryptography
@@ -85,8 +85,8 @@ if tag_ricevuto == tag_atteso: ...
 if hmac.compare_digest(tag_ricevuto, tag_atteso): ...
 ```
 
-Un confronto che termina prima quando trova un byte diverso perde pochi microsecondi in meno: misurando
-quei tempi, un attaccante ricostruisce il tag byte per byte (**timing attack**). Le librerie offrono un
+Un confronto che termina prima quando trova un byte diverso impiega qualche nanosecondo in meno: misurando
+moltissime volte quei tempi, un attaccante ricostruisce il tag byte per byte (**timing attack**). Le librerie offrono un
 confronto *a tempo costante* apposta: va usato sempre per dati segreti.
 
 ## MAC o firma?
