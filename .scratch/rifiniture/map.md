@@ -1,6 +1,6 @@
 # Rifiniture del sito
 
-Status: pronte sul branch `rifiniture`, da pubblicare
+Status: pubblicate il 24 dicembre 2026
 
 - `data/percorsi.yaml`: i tre ingressi di "Da dove comincio?" in home.
 - `scripts/make-cover.py`: copertine al neon, stessi parametri di prima. `scripts/rifai-copertine.py` le rifà in blocco.
