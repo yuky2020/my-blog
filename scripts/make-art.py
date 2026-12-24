@@ -127,8 +127,73 @@ def ipod(p):
     return b
 
 
-SCENE = dict(cavo=cavo, varco=varco, chiave=chiave, ingranaggi=ingranaggi, vaso=vaso, nuvola=nuvola, pinguino=pinguino, ipod=ipod)
-ZOOM = dict(cavo=1.75, varco=1.5, chiave=1.55, ingranaggi=1.5, vaso=1.45, nuvola=1.5, pinguino=1.5, ipod=1.6)
+def robot(p):
+    p = rot(rot(p, "y", 0.45), "x", -0.1)
+    m = p.copy(); m[0] = np.abs(m[0])
+    head = box(at(p, 0, .38), .78, .56, .52, .16)
+    head = np.maximum(head, -box(at(p, 0, .4, -.55), .6, .36, .12, .08))
+    eye = U(ball(at(m, .26, .46, -.46), .13), box(at(p, 0, .2, -.45), .24, .035, .05, .02))
+    ant = U(cyl(np.stack([p[0], p[2], p[1] - 1.08]), .035, .2), ball(at(p, 0, 1.32), .11))
+    ear = cyl(np.stack([m[2], p[1] - .38, m[0] - .84]), .2, .09)
+    body = box(at(p, 0, -.78), .56, .4, .38, .12)
+    arm = box(rot(at(m, .74, -.74), "z", .22), .1, .36, .12, .08)
+    neck = cyl(np.stack([p[0], p[2], p[1] + .28]), .16, .14)
+    return U(head, eye, ant, ear, body, arm, neck)
+
+
+def chip(p):
+    p = rot(rot(rot(p, "z", 0.25), "y", 0.6), "x", -0.55)
+    b = box(p, .86, .86, .1, .04)
+    core = box(at(p, 0, 0, -.12), .46, .46, .08, .03)
+    q = p.copy(); q[:2] = np.abs(q[:2])
+    pins = [box(at(q, x, 1.0, .02), .05, .2, .035, .01) for x in (.12, .36, .6)] + [box(at(q, 1.0, x, .02), .2, .05, .035, .01) for x in (.12, .36, .6)]
+    return U(b, core, *pins)
+
+
+def seg(p, a, b, r):
+    a = np.array(a, dtype=np.float32)[:, None]; b = np.array(b, dtype=np.float32)[:, None]
+    pa, ba = p - a, b - a
+    h = np.clip((pa * ba).sum(0) / (ba * ba).sum(0), 0, 1)
+    return np.sqrt(((pa - ba * h) ** 2).sum(0)) - r
+
+
+def rete(p):
+    p = rot(rot(p, "y", 0.5), "x", -0.15)
+    strati = [[(-1.1, y, 0) for y in (-.7, 0, .7)], [(0, y, 0) for y in (-1.05, -.35, .35, 1.05)], [(1.1, y, 0) for y in (-.45, .45)]]
+    d = [ball(at(p, *n), .2) for s in strati for n in s]
+    d += [seg(p, a, b, .026) for s, t in zip(strati, strati[1:]) for a in s for b in t]
+    return U(*d)
+
+
+def amo(p):
+    p = rot(at(p, .1, .1), "y", 0.55)
+    q = at(p, 0, -.55)
+    curva = np.where(q[1] < 0, torus(q, .55, .1), 9)
+    capo = np.sqrt((np.abs(q[0]) - .55) ** 2 + q[1] ** 2 + q[2] ** 2) - .1
+    gambo = seg(p, (.55, -.55, 0), (.55, .95, 0), .1)
+    occhio = torus(at(p, .55, 1.17), .17, .065)
+    punta = seg(p, (-.55, -.55, 0), (-.55, -.1, 0), .1)
+    barba = seg(p, (-.55, -.02, 0), (-.27, -.38, 0), .06)
+    filo = seg(p, (.55, 1.3, 0), (.2, 2.4, 0), .03)
+    return U(curva, capo, gambo, occhio, punta, barba, filo)
+
+
+def blocchi(p):
+    p = rot(rot(p, "y", 0.65), "x", -0.42)
+    d = []
+    for x, y, z in ((-.5, -.75, 0), (.5, -.75, 0), (0, 0, 0)):
+        d.append(box(at(p, x, y, z), .47, .33, .47, .05))
+        d += [cyl(np.stack([p[0] - x - i, p[2] - z - j, p[1] - y - .38]), .13, .07) for i in (-.22, .22) for j in (-.22, .22)]
+    r = rot(at(p, .3, .95, -.05), "z", -.35)
+    d.append(box(r, .47, .33, .47, .05))
+    d += [cyl(np.stack([r[0] - i, r[2] - j, r[1] - .38]), .13, .07) for i in (-.22, .22) for j in (-.22, .22)]
+    return U(*d)
+
+
+SCENE = dict(cavo=cavo, varco=varco, chiave=chiave, ingranaggi=ingranaggi, vaso=vaso, nuvola=nuvola, pinguino=pinguino, ipod=ipod,
+             robot=robot, chip=chip, rete=rete, amo=amo, blocchi=blocchi)
+ZOOM = dict(cavo=1.75, varco=1.5, chiave=1.55, ingranaggi=1.5, vaso=1.45, nuvola=1.5, pinguino=1.5, ipod=1.6,
+            robot=1.55, chip=1.5, rete=1.5, amo=1.6, blocchi=1.6)
 
 
 def march(f, w, h, zoom):

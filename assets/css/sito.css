@@ -185,6 +185,7 @@ dt{color:var(--segno);font:400 15px/1.85 var(--mono)}
 .serie>.scheda:first-child:nth-last-child(4n+1) p{grid-row:3;grid-column:2;font-size:1.15rem}
 .serie>.scheda:first-child:nth-last-child(4n+1) .quanti{grid-row:4;grid-column:2}
 @media(max-width:700px){.serie>.scheda:first-child:nth-last-child(4n+1){display:block}}
+@media(min-width:1001px){.serie>.scheda:first-child:nth-last-child(4n+2),.serie>.scheda:first-child:nth-last-child(4n+2)+.scheda{grid-column:span 2}.serie>.scheda:first-child:nth-last-child(4n+2) .tavola,.serie>.scheda:first-child:nth-last-child(4n+2)+.scheda .tavola{aspect-ratio:2/1}.serie>.scheda:first-child:nth-last-child(4n+2) .disegno,.serie>.scheda:first-child:nth-last-child(4n+2)+.scheda .disegno{mask-size:contain;-webkit-mask-size:contain;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;mask-position:center;-webkit-mask-position:center}}
 @media(max-width:1000px){.serie{grid-template-columns:repeat(2,1fr)}.vetrina-griglia{grid-template-columns:1fr;gap:48px}.aree-grandi{grid-template-columns:repeat(2,1fr)}.presentazione{grid-template-columns:240px 1fr;gap:40px}.piede-griglia{grid-template-columns:repeat(3,1fr)}.piede-nome{grid-column:1/-1}}
 @media(max-width:760px){
 .apri{display:grid}.testata-riga{height:60px;gap:8px;background:inherit}
