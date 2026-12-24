@@ -1,8 +1,9 @@
 ---
-title: "Beyond the Perimeter: An Introduction to Network Security Mesh Architecture"
-description: "A look at a new approach to security that provides a more flexible and scalable way to protect today's distributed networks."
+title: "Oltre il perimetro: introduzione alla network security mesh architecture"
+description: "Un approccio alla sicurezza che offre un modo più flessibile e scalabile di proteggere le reti distribuite di oggi."
 slug: "network-security-mesh-architecture"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
     - Security
@@ -13,31 +14,27 @@ tags:
 image: "cover.png"
 ---
 
-## The Limitations of the Traditional Perimeter
+## I limiti del perimetro tradizionale
 
-The traditional approach to network security has been to build a strong perimeter to keep attackers out. However, in today's world of cloud computing, mobile devices, and remote work, the traditional network perimeter is dissolving. This makes it difficult to protect an organization's valuable assets using the traditional perimeter-based approach.
+L'approccio tradizionale alla sicurezza di rete consiste nel costruire un perimetro robusto che tenga fuori gli attaccanti. Con il cloud computing, i dispositivi mobili e il lavoro da remoto, molti utenti e molte risorse si trovano ormai fuori da quel perimetro, che quindi non può più essere l'unica protezione.
 
-## What is a Network Security Mesh Architecture?
+## Che cos'è una network security mesh architecture?
 
-A network security mesh architecture is a new approach to security that provides a more flexible and scalable way to protect today's distributed networks. In a network security mesh architecture, security controls are distributed and applied at the individual device level, rather than at a central point in the network. This creates a more resilient and adaptable security posture that can better protect against today's sophisticated attacks.
+Il termine viene da Gartner, che la chiama cybersecurity mesh. In questa architettura i controlli di sicurezza sono distribuiti e collocati vicino a ogni risorsa, invece di essere concentrati in un punto centrale della rete. Policy e identità restano centrali, così i controlli distribuiti seguono le stesse regole.
 
-## Key Principles of a Network Security Mesh Architecture
+## Principi di una network security mesh architecture
 
-A network security mesh architecture is based on several key principles:
+*   **Sicurezza basata sull'identità:** le policy dipendono dall'identità dell'utente o del dispositivo, non dalla sua posizione nella rete.
+*   **Privilegio minimo:** utenti e dispositivi ricevono solo l'accesso necessario per il proprio lavoro.
+*   **Zero trust:** nessun utente o dispositivo è considerato affidabile per impostazione predefinita, che si trovi dentro o fuori la rete aziendale.
+*   **Enforcement distribuito:** i controlli si applicano vicino a ogni risorsa, mentre le policy si definiscono centralmente.
 
-*   **Identity-based security:** Security policies are based on the identity of the user or device, rather than on their location in the network.
-*   **Least privilege access:** Users and devices are only granted the minimum level of access they need to perform their jobs.
-*   **Zero trust:** No user or device is trusted by default, regardless of whether they are inside or outside the corporate network.
-*   **Distributed enforcement:** Security controls are enforced at the individual device level, rather than at a central point in the network.
+## Vantaggi di una network security mesh architecture
 
-## Benefits of a Network Security Mesh Architecture
+*   **Più sicurezza:** un controllo vicino alla risorsa continua a proteggerla anche quando un attaccante è già dentro la rete.
+*   **Maggiore flessibilità:** le risorse si possono proteggere ovunque si trovino, in un data center o in un cloud, e l'architettura si adatta più facilmente ai cambiamenti.
+*   **Meno complessità:** un unico modo di definire le policy può sostituire regole separate per ogni strumento, a patto che gli strumenti si possano integrare tra loro.
 
-A network security mesh architecture can provide a number of benefits, including:
+## Conclusione
 
-*   **Improved Security:** A network security mesh architecture can provide a more resilient and adaptable security posture that can better protect against today's sophisticated attacks.
-*   **Increased Flexibility:** A network security mesh architecture is more flexible than the traditional perimeter-based approach, and it can be more easily adapted to changing business needs.
-*   **Reduced Complexity:** A network security mesh architecture can help to reduce the complexity of security by providing a single, unified way to manage security across the entire organization.
-
-## Conclusion
-
-A network security mesh architecture is a new and innovative approach to security that is well-suited to the challenges of the modern IT landscape. By moving beyond the traditional perimeter-based model and embracing a more distributed and identity-based approach to security, organizations can significantly improve their security posture and reduce their risk of a data breach.
+Una security mesh sposta i controlli vicino alle risorse e tiene policy e identità in un unico posto. È adatta alle organizzazioni i cui utenti e sistemi non stanno più dietro un solo perimetro.

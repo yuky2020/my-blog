@@ -1,8 +1,9 @@
 ---
-title: "A Deep Dive into the ETSI NFV Architecture"
-description: "A technical exploration of the ETSI NFV architecture, a standardized framework for network function virtualization."
+title: "L'architettura ETSI NFV"
+description: "Il framework ETSI per la virtualizzazione delle funzioni di rete: NFVI, VNF, MANO e i reference point che li collegano."
 slug: "etsi-nfv-architecture"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
 tags:
@@ -12,50 +13,50 @@ tags:
 image: "cover.png"
 ---
 
-## Introduction to ETSI NFV
+## Introduzione a ETSI NFV
 
-The European Telecommunications Standards Institute (ETSI) has developed a standardized framework for Network Function Virtualization (NFV). The ETSI NFV architecture is a high-level functional architecture that defines the key components of an NFV solution and the interfaces between them.
+L'European Telecommunications Standards Institute (ETSI) ha sviluppato un framework standardizzato per la Network Function Virtualization (NFV). È un'architettura funzionale di alto livello che definisce i componenti principali di una soluzione NFV e le interfacce tra di essi.
 
-This article will provide a technical deep dive into the ETSI NFV architecture, exploring its key components, reference points, and how it is being used to build the next generation of telecommunications networks.
+## Il framework architetturale ETSI NFV
 
-## ETSI NFV Architectural Framework
+Il framework è composto da tre domini principali:
 
-The ETSI NFV architectural framework is made up of three main domains:
-
-*   **Network Functions Virtualization Infrastructure (NFVI):** The NFVI is the foundation of the NFV architecture. It is made up of the physical hardware and software resources that are used to run the virtualized network functions.
-*   **Virtualized Network Functions (VNFs):** VNFs are the software implementations of network functions, such as firewalls, load balancers, and routers.
-*   **Management and Orchestration (MANO):** The MANO domain is responsible for managing and orchestrating the NFVI and the VNFs.
+*   **Network Functions Virtualization Infrastructure (NFVI):** le risorse fisiche hardware e quelle software su cui girano le funzioni di rete virtualizzate.
+*   **Virtualized Network Functions (VNF):** le implementazioni software di funzioni di rete come firewall, load balancer e router.
+*   **Management and Orchestration (MANO):** il dominio che gestisce e orchestra la NFVI e le VNF.
 
 ## Network Functions Virtualization Infrastructure (NFVI)
 
-The NFVI is made up of three main components:
+La NFVI è composta da tre elementi principali:
 
-*   **Hardware Resources:** The hardware resources include the compute, storage, and networking resources that are used to run the VNFs.
-*   **Virtualization Layer:** The virtualization layer is responsible for abstracting the hardware resources and for creating a virtual environment for the VNFs. This is typically a hypervisor, such as KVM or VMware ESXi.
-*   **Virtualization Infrastructure Manager (VIM):** The VIM is responsible for managing the hardware and software resources of the NFVI.
+*   **Risorse hardware:** le risorse di calcolo, storage e rete usate per eseguire le VNF.
+*   **Livello di virtualizzazione:** astrae le risorse hardware e crea un ambiente virtuale per le VNF. In genere è un hypervisor, come KVM o VMware ESXi.
+*   **Risorse virtuali:** calcolo, storage e rete virtuali che il livello di virtualizzazione mette a disposizione delle VNF.
 
-## Virtualized Network Functions (VNFs)
+Il Virtualized Infrastructure Manager (VIM), che controlla queste risorse, non fa parte della NFVI: appartiene al MANO.
 
-VNFs are the software implementations of network functions. They are designed to run on top of the NFVI, and they can be instantiated and scaled on demand.
+## Virtualized Network Functions (VNF)
 
-VNFs are typically packaged as virtual machines (VMs) or containers. They are managed by a VNF Manager (VNFM), which is responsible for the lifecycle management of the VNF.
+Le VNF girano sopra la NFVI e possono essere istanziate e scalate su richiesta. In genere sono pacchettizzate come macchine virtuali (VM) o container. Il loro ciclo di vita è gestito da un VNF Manager (VNFM).
 
 ## Management and Orchestration (MANO)
 
-The MANO domain is responsible for managing and orchestrating the NFVI and the VNFs. It is made up of three main components:
+Il MANO è composto da tre elementi principali:
 
-*   **NFV Orchestrator (NFVO):** The NFVO is responsible for the overall orchestration of the NFV solution. It is responsible for instantiating and scaling the VNFs, and for managing the network services.
-*   **VNF Manager (VNFM):** The VNFM is responsible for the lifecycle management of the VNFs. This includes things like instantiating, scaling, and terminating the VNFs.
-*   **Virtualization Infrastructure Manager (VIM):** The VIM is responsible for managing the hardware and software resources of the NFVI.
+*   **NFV Orchestrator (NFVO):** gestisce il ciclo di vita dei servizi di rete, che combinano più VNF, e autorizza l'uso delle risorse della NFVI.
+*   **VNF Manager (VNFM):** gestisce il ciclo di vita delle VNF, compresi istanziazione, scaling e terminazione.
+*   **Virtualized Infrastructure Manager (VIM):** gestisce le risorse hardware e software della NFVI.
 
-## ETSI NFV Reference Points
+## Reference point ETSI NFV
 
-The ETSI NFV architecture defines a number of reference points, which are the interfaces between the different components of the architecture. Some of the most important reference points include:
+I reference point sono le interfacce tra i componenti dell'architettura. I più importanti sono:
 
-*   **Vi-Vnfm:** This reference point is between the VIM and the VNFM. It is used by the VNFM to manage the lifecycle of the VNFs.
-*   **Vn-Nfvo:** This reference point is between the VNFM and the NFVO. It is used by the NFVO to orchestrate the VNFs.
-*   **Or-Vi:** This reference point is between the NFVO and the VIM. It is used by the NFVO to manage the resources of the NFVI.
+*   **Or-Vnfm:** tra NFVO e VNFM. L'NFVO lo usa per coordinare con il VNFM il ciclo di vita delle VNF.
+*   **Vi-Vnfm:** tra VIM e VNFM. Il VNFM lo usa per le risorse virtuali di cui le VNF hanno bisogno.
+*   **Or-Vi:** tra NFVO e VIM. L'NFVO lo usa per gestire le risorse della NFVI.
+*   **Ve-Vnfm:** tra la VNF, o il suo Element Manager (EM), e il VNFM.
+*   **Nf-Vi:** tra NFVI e VIM.
 
-## Conclusion
+## Conclusione
 
-The ETSI NFV architecture is a standardized framework for network function virtualization. It is a high-level functional architecture that defines the key components of an NFV solution and the interfaces between them. The ETSI NFV architecture is being used by a number of service providers and enterprises to build the next generation of telecommunications networks.
+L'architettura ETSI separa l'infrastruttura (NFVI), le funzioni di rete (VNF) e la loro gestione (MANO). I reference point definiscono come queste parti comunicano tra loro. Service provider e aziende la usano come modello comune per costruire reti virtualizzate.

@@ -1,8 +1,9 @@
 ---
-title: "A Deep Dive into CNI Plugins: Calico vs. Flannel"
-description: "A technical comparison of two of the most popular CNI plugins for Kubernetes: Calico and Flannel."
+title: "Plugin CNI: Calico e Flannel a confronto"
+description: "Confronto tecnico tra due plugin CNI molto diffusi per Kubernetes: Calico e Flannel."
 slug: "cni-plugins-calico-vs-flannel"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
     - Cloud
@@ -14,71 +15,68 @@ tags:
 image: "cover.png"
 ---
 
-## Introduction to CNI Plugins
+## Introduzione ai plugin CNI
 
-The Container Network Interface (CNI) is a specification for configuring network interfaces for Linux containers. It is used by Kubernetes to configure the network for pods. There are a number of different CNI plugins available, each of which provides a different set of features.
-
-This article will provide a technical comparison of two of the most popular CNI plugins for Kubernetes: Calico and Flannel.
+La Container Network Interface (CNI) è una specifica per configurare le interfacce di rete dei container Linux. Kubernetes la usa per configurare la rete dei pod. Esistono diversi plugin CNI, ognuno con funzionalità differenti. Calico e Flannel sono due dei più diffusi.
 
 ## Calico
 
-Calico is a CNI plugin that provides a high-performance and scalable network for Kubernetes. It is a pure Layer 3 network, and it uses BGP to route traffic between pods. This makes Calico a very efficient and scalable CNI plugin.
+Calico è un plugin CNI che fornisce a Kubernetes una rete Layer 3. Può instradare il traffico tra i pod con BGP, senza incapsulamento, oppure usare un overlay VXLAN o IP-in-IP. Offre anche un data plane eBPF opzionale.
 
-### Calico Architecture
+### Architettura di Calico
 
-The Calico architecture is made up of a number of different components:
+I componenti principali sono:
 
-*   **Felix:** Felix is a daemon that runs on each node in the Kubernetes cluster. It is responsible for programming the network on the node.
-*   **BGP Speaker:** The BGP speaker is responsible for advertising the routes to the pods on the node to the other nodes in the cluster.
-*   **etcd:** etcd is a distributed key-value store that is used to store the state of the Calico network.
+*   **Felix:** daemon che gira su ogni nodo del cluster e programma la rete di quel nodo.
+*   **BGP Speaker:** quando si usa BGP, annuncia agli altri nodi del cluster le rotte verso i pod del proprio nodo.
+*   **Datastore:** conserva lo stato della rete Calico. Oggi il default è l'API di Kubernetes; etcd è opzionale.
 
-### Calico Features
+### Funzionalità di Calico
 
-Calico provides a number of features, including:
+Calico offre:
 
-*   **High performance:** Calico is a very high-performance CNI plugin. It can achieve line-rate performance with a very low latency.
-*   **Scalability:** Calico is a very scalable CNI plugin. It can support thousands of nodes and tens of thousands of pods.
-*   **Security:** Calico provides a number of security features, including network policies and encryption.
-*   **Interoperability:** Calico is interoperable with a wide range of other networking solutions, such as Istio and MetalLB.
+*   **Prestazioni:** senza overlay non c'è overhead di incapsulamento, e il data plane eBPF è disponibile come opzione.
+*   **Sicurezza:** applica le network policy e supporta la cifratura.
+*   **Interoperabilità:** funziona con altre soluzioni di rete, come Istio e MetalLB.
 
 ## Flannel
 
-Flannel is a CNI plugin that provides a simple and easy-to-use network for Kubernetes. It is a Layer 2 network, and it uses a variety of different backends to route traffic between pods.
+Flannel è un plugin CNI che fornisce a Kubernetes una rete semplice. Assegna a ogni nodo una subnet, da cui i pod prendono i loro indirizzi, e trasporta il traffico tra i nodi con un overlay, oppure con semplici rotte se si usa il backend host-gw.
 
-### Flannel Architecture
+### Architettura di Flannel
 
-The Flannel architecture is made up of a number of different components:
+I componenti principali sono:
 
-*   **flanneld:** flanneld is a daemon that runs on each node in the Kubernetes cluster. It is responsible for creating a virtual network for the pods on the node.
-*   **etcd:** etcd is a distributed key-value store that is used to store the state of the Flannel network.
+*   **flanneld:** daemon che gira su ogni nodo del cluster, ottiene la subnet del nodo e configura la rete verso gli altri nodi.
+*   **Datastore:** conserva lo stato della rete Flannel. Oggi il default è l'API di Kubernetes; etcd è opzionale.
 
-### Flannel Backends
+### Backend di Flannel
 
-Flannel supports a variety of different backends, including:
+Flannel supporta diversi backend, tra cui:
 
-*   **VXLAN:** VXLAN is a network virtualization overlay technology that encapsulates Layer 2 Ethernet frames in Layer 3 UDP packets.
-*   **host-gw:** host-gw is a backend that uses the host's routing table to route traffic between pods.
-*   **UDP:** UDP is a backend that uses UDP to route traffic between pods.
+*   **VXLAN:** overlay di virtualizzazione di rete che incapsula frame Ethernet Layer 2 in pacchetti UDP.
+*   **host-gw:** usa la tabella di routing dell'host per instradare il traffico tra i pod, senza incapsulamento.
+*   **UDP:** incapsula il traffico in pacchetti UDP e serve solo per il debug.
 
-### Flannel Features
+### Funzionalità di Flannel
 
-Flannel provides a number of features, including:
+Flannel offre:
 
-*   **Simplicity:** Flannel is a very simple and easy-to-use CNI plugin.
-*   **Flexibility:** Flannel supports a variety of different backends, which makes it a very flexible CNI plugin.
-*   **Interoperability:** Flannel is interoperable with a wide range of other networking solutions.
+*   **Semplicità:** è facile da installare e da usare.
+*   **Flessibilità:** supporta diversi backend.
+*   **Interoperabilità:** funziona con altre soluzioni di rete.
 
-## Calico vs. Flannel
+Flannel non applica le NetworkPolicy. È questa la principale differenza pratica rispetto a Calico.
 
-| Feature | Calico | Flannel |
+## Calico e Flannel a confronto
+
+| Caratteristica | Calico | Flannel |
 |---|---|---|
-| Network Model | Layer 3 | Layer 2 |
-| Routing | BGP | VXLAN, host-gw, UDP |
-| Performance | High | Medium |
-| Scalability | High | Medium |
-| Security | High | Medium |
-| Simplicity | Medium | High |
+| Modello di rete | Layer 3, con routing o overlay | Una subnet per nodo, overlay o semplici rotte |
+| Routing | BGP, VXLAN, IP-in-IP | VXLAN, host-gw, UDP (solo debug) |
+| Sicurezza | NetworkPolicy: sì | NetworkPolicy: no |
+| Semplicità | Media | Alta |
 
-## Conclusion
+## Conclusione
 
-Calico and Flannel are two of the most popular CNI plugins for Kubernetes. They both have their own strengths and weaknesses. Calico is a good choice for users who need a high-performance and scalable network. Flannel is a good choice for users who need a simple and easy-to-use network. The best CNI plugin for you will depend on your specific needs.
+Calico è adatto ai cluster che richiedono network policy, routing BGP o un numero elevato di nodi. Flannel è adatto ai cluster in cui basta una rete semplice. Se le NetworkPolicy devono essere applicate, Flannel da solo non è sufficiente.

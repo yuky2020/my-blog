@@ -84,7 +84,7 @@ upnpc -a 192.168.1.50 22 2222 TCP 0
 nmap -Pn -p 2222 203.0.113.7
 
 # lo stesso via NAT-PMP: richiesta di mapping al gateway
-natpmpc -a 2222 22 tcp 0
+natpmpc -a 2222 22 tcp 3600
 ```
 
 Con un malware lo scenario tipico è l'apertura di un canale di **C2 o reverse shell inbound** senza che il perimetro la veda come tale; si abbina bene al [pivoting via SSH]({{< relref "post/ssh-tunneling-pivoting" >}}). C'è anche un secondo problema: i **bug dell'implementazione**. *CallStranger* (CVE-2020-12695) sfrutta l'header `CALLBACK` di `SUBSCRIBE` in UPnP: il dispositivo fa richieste HTTP verso un URL scelto dall'attaccante, quindi SSRF, scansione della LAN ed esfiltrazione. Con `nmap` si vede cosa risponde un dispositivo:

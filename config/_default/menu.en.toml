@@ -1,0 +1,33 @@
+# Menu in testata. Il piè di pagina è in layouts/partials/footer.html.
+[[testata]]
+name = "OpenSASE"
+url = "/en/p/opensase-la-serie/"
+weight = 1
+
+[[testata]]
+name = "Series"
+url = "/en/#serie"
+weight = 2
+
+[[testata]]
+name = "Topics"
+url = "/en/categories/"
+weight = 3
+
+[[testata]]
+name = "Archive"
+url = "/en/archives/"
+weight = 4
+
+[[testata]]
+name = "About me"
+url = "/en/about-me/"
+weight = 5
+
+[[social]]
+name = "GitHub"
+url = "https://github.com/yuky2020"
+
+[[social]]
+name = "LinkedIn"
+url = "https://www.linkedin.com/in/matteobianchi-sec/"

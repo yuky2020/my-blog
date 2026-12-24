@@ -1,7 +1,7 @@
 {{ if gt .TotalPages 1 }}
-<nav class="pagine" aria-label="Pagine">
-  {{ if .HasPrev }}<a class="bottone" href="{{ .Prev.URL }}">Più recenti</a>{{ end }}
-  <span>Pagina {{ .PageNumber }} di {{ .TotalPages }}</span>
-  {{ if .HasNext }}<a class="bottone" href="{{ .Next.URL }}">Meno recenti</a>{{ end }}
+<nav class="pagine" aria-label="{{ T "pagine" }}">
+  {{ if .HasPrev }}<a class="bottone" href="{{ .Prev.URL }}">{{ T "piu_recenti" }}</a>{{ end }}
+  <span>{{ T "pagina" }} {{ .PageNumber }} {{ T "di" }} {{ .TotalPages }}</span>
+  {{ if .HasNext }}<a class="bottone" href="{{ .Next.URL }}">{{ T "meno_recenti" }}</a>{{ end }}
 </nav>
 {{ end }}

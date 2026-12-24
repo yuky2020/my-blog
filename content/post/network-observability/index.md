@@ -1,8 +1,9 @@
 ---
-title: "Beyond Monitoring: An Introduction to Network Observability"
-description: "A look at how network observability is providing deeper insights into the health and performance of today's complex networks."
+title: "Oltre il monitoraggio: introduzione alla network observability"
+description: "Come la network observability permette di capire più a fondo lo stato e le prestazioni delle reti complesse di oggi."
 slug: "network-observability"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
 tags:
@@ -12,35 +13,33 @@ tags:
 image: "cover.png"
 ---
 
-## The Limitations of Traditional Network Monitoring
+## I limiti del monitoraggio di rete tradizionale
 
-Traditional network monitoring is focused on collecting data from network devices, such as routers and switches. This data can be used to track the health and performance of the network, but it does not provide a complete picture of what is happening on the network.
+Il monitoraggio di rete tradizionale raccoglie dati da apparati come router e switch. Basta per seguirne lo stato e le prestazioni, ma non dà un quadro completo di quello che succede sulla rete.
 
-## What is Network Observability?
+## Che cos'è la network observability?
 
-Network observability is a new approach to network monitoring that is designed to provide deeper insights into the health and performance of today's complex networks. Network observability goes beyond traditional network monitoring by collecting data from a variety of sources, including:
+La network observability estende il monitoraggio combinando dati da più fonti:
 
-*   **Network devices:** Network observability collects data from network devices, such as routers and switches.
-*   **Applications:** Network observability collects data from applications, such as web servers and databases.
-*   **Users:** Network observability collects data from users, such as their location and device type.
+*   **Apparati di rete:** dati da router e switch, compresi i flow record (NetFlow/IPFIX), che mostrano chi parla con chi, e la streaming telemetry (gNMI), in cui è l'apparato a inviare i dati in modo continuo invece di aspettare di essere interrogato.
+*   **Applicazioni:** dati da applicazioni come web server e database.
+*   **Utenti:** dati sugli utenti, come la posizione e il tipo di dispositivo.
 
-## The Three Pillars of Observability
+## I tre pilastri dell'observability
 
-Network observability is based on the three pillars of observability:
+L'observability viene di solito descritta attraverso tre tipi di dati:
 
-*   **Metrics:** Metrics are numerical measurements of the health and performance of the network.
-*   **Traces:** Traces are records of the path that a request takes through the network.
-*   **Logs:** Logs are records of events that have occurred on the network.
+*   **Metriche:** misure numeriche dello stato e delle prestazioni.
+*   **Trace:** registrazioni del percorso che una richiesta compie tra i componenti di un'applicazione. Appartengono alle applicazioni, non alla rete: per la rete, i flow record sono la fonte più vicina a un'informazione sulle singole conversazioni.
+*   **Log:** registrazioni degli eventi avvenuti.
 
-## Benefits of Network Observability
+## Vantaggi della network observability
 
-Network observability can provide a number of benefits, including:
+*   **Comprensione più profonda:** i dati di fonti diverse si possono correlare, invece di leggerli un apparato alla volta.
+*   **Troubleshooting più rapido:** un quadro più completo aiuta a trovare il punto in cui si trova un problema.
+*   **Prestazioni migliori:** alcuni problemi si possono individuare e risolvere prima che tocchino gli utenti.
+*   **Più sicurezza:** il traffico insolito si può notare e analizzare prima.
 
-*   **Deeper insights:** Network observability can provide deeper insights into the health and performance of the network.
-*   **Faster troubleshooting:** Network observability can help to speed up troubleshooting by providing a more complete picture of what is happening on the network.
-*   **Improved performance:** Network observability can help to improve the performance of the network by identifying and resolving problems before they impact users.
-*   **Enhanced security:** Network observability can help to enhance security by identifying and responding to threats in real time.
+## Conclusione
 
-## Conclusion
-
-Network observability is a new and innovative way to monitor complex networks. It offers a number of benefits over the traditional approach, including deeper insights, faster troubleshooting, and improved performance. As networks continue to become more complex, network observability is likely to become an increasingly popular option for monitoring them.
+La network observability non sostituisce il monitoraggio: aggiunge altre fonti e le collega tra loro. Per la rete, le aggiunte più utili sono i flow record e la streaming telemetry, da leggere insieme a metriche, log e trace delle applicazioni.

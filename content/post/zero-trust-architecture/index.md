@@ -1,8 +1,9 @@
 ---
-title: "Zero Trust Architecture: A New Paradigm for Network Security"
-description: "Moving beyond the traditional perimeter-based security model to a world where no user or device is trusted by default."
+title: "Zero Trust Architecture: un nuovo paradigma per la sicurezza di rete"
+description: "Dal modello di sicurezza basato sul perimetro a uno in cui nessun utente o dispositivo è considerato attendibile per impostazione predefinita."
 slug: "zero-trust-architecture"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
     - Security
@@ -14,35 +15,35 @@ tags:
 image: "cover.png"
 ---
 
-## The Flaw in the Castle-and-Moat Model
+## Il difetto del modello castello e fossato
 
-For decades, network security has been dominated by the "castle-and-moat" model. This approach assumes that everything inside the corporate network is trusted, while everything outside is untrusted. A strong perimeter defense, like a firewall, is built to keep attackers out. However, once an attacker breaches the perimeter, they have relatively free rein to move laterally within the network.
+Per decenni la sicurezza di rete ha seguito il modello "castle-and-moat" (castello e fossato): tutto ciò che è dentro la rete aziendale è attendibile, tutto ciò che è fuori non lo è. Una forte difesa perimetrale, come un firewall, tiene fuori gli attaccanti. Una volta superato il perimetro, però, un attaccante può muoversi lateralmente nella rete con pochi ostacoli.
 
-In today's world of remote work, cloud computing, and mobile devices, the traditional network perimeter is dissolving. The castle-and-moat model is no longer effective at protecting an organization's valuable assets.
+Con il lavoro da remoto, il cloud e i dispositivi mobili il perimetro stesso si sta dissolvendo, e questo modello non basta più a proteggere le risorse di un'organizzazione.
 
-## What is Zero Trust Architecture?
+## Che cos'è la Zero Trust Architecture?
 
-Zero Trust Architecture (ZTA) is a new paradigm for network security that is based on the principle of "never trust, always verify." In a Zero Trust model, no user or device is trusted by default, regardless of whether they are inside or outside the corporate network. Every access request is treated as if it originates from an untrusted network, and is strictly verified before being granted.
+La Zero Trust Architecture (ZTA) si basa sul principio "never trust, always verify" (mai fidarsi, verificare sempre). Nessun utente o dispositivo è considerato attendibile per impostazione predefinita, che si trovi dentro o fuori la rete aziendale. Ogni richiesta di accesso viene trattata come se arrivasse da una rete non attendibile e viene verificata prima di essere concessa. Il documento di riferimento è il NIST SP 800-207.
 
-## Core Principles of Zero Trust
+## I principi fondamentali di Zero Trust
 
-The Zero Trust model is based on several core principles:
+Il modello si basa su pochi principi fondamentali:
 
-*   **Identity Verification:** All users and devices must be authenticated and authorized before being granted access to resources. This is often done using multi-factor authentication (MFA) and other strong authentication methods.
-*   **Least Privilege Access:** Users and devices should only be granted the minimum level of access they need to perform their jobs. This helps to limit the damage that can be done if an account is compromised.
-*   **Micro-segmentation:** The network is divided into small, isolated segments. This prevents attackers from moving laterally within the network if they manage to breach one segment.
-*   **Continuous Monitoring:** All network traffic is continuously monitored for suspicious activity. This allows security teams to quickly detect and respond to threats.
+*   **Verifica dell'identità:** tutti gli utenti e i dispositivi devono essere autenticati e autorizzati prima di accedere alle risorse, spesso con l'autenticazione a più fattori (MFA) e altri metodi di autenticazione forte.
+*   **Privilegio minimo:** utenti e dispositivi ricevono solo l'accesso minimo necessario al loro lavoro. Questo limita i danni se un account viene compromesso.
+*   **Micro-segmentazione:** la rete è divisa in piccoli segmenti isolati. Questo limita il movimento laterale di un attaccante che viola un segmento, anche se non lo impedisce del tutto.
+*   **Monitoraggio continuo:** il traffico di rete viene monitorato di continuo alla ricerca di attività sospette, in modo che i team di sicurezza possano rilevare le minacce e rispondere rapidamente.
 
-## Implementing Zero Trust
+## Implementare Zero Trust
 
-Implementing a Zero Trust Architecture is a journey, not a destination. It requires a phased approach that involves:
+Zero Trust si introduce per fasi, non con un singolo progetto:
 
-1.  **Identifying sensitive data and assets:** The first step is to identify the data and assets that need to be protected.
-2.  **Mapping data flows:** The next step is to map how data flows across the network.
-3.  **Architecting a Zero Trust network:** This involves implementing micro-segmentation and other Zero Trust controls.
-4.  **Creating Zero Trust policies:** This involves defining the rules that govern who can access what resources.
-5.  **Monitoring and maintaining the environment:** The final step is to continuously monitor the environment and make adjustments as needed.
+1.  **Identificare dati e risorse sensibili:** stabilire che cosa va protetto.
+2.  **Mappare i flussi di dati:** capire come i dati si muovono nella rete.
+3.  **Progettare una rete Zero Trust:** introdurre la micro-segmentazione e gli altri controlli Zero Trust.
+4.  **Creare le policy Zero Trust:** definire le regole che stabiliscono chi può accedere a quali risorse.
+5.  **Monitorare e mantenere l'ambiente:** continuare a monitorare l'ambiente e adattarlo quando serve.
 
-## Conclusion
+## Conclusione
 
-Zero Trust Architecture is a powerful new approach to network security that is well-suited to the challenges of the modern IT landscape. By moving beyond the traditional perimeter-based model and embracing the principle of "never trust, always verify," organizations can significantly improve their security posture and reduce their risk of a data breach.
+Zero Trust sostituisce la fiducia basata sulla posizione in rete con una verifica esplicita di ogni richiesta di accesso. Non rende impossibili le violazioni, ma ne riduce la probabilità e ne limita l'impatto. Un buon punto di partenza è il NIST SP 800-207, insieme a un inventario dei dati e delle risorse da proteggere.

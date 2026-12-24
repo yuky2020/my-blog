@@ -1,8 +1,9 @@
 ---
-title: "The Network Engineer of Tomorrow: The Future of Network Engineering"
-description: "A look at how the role of the network engineer is changing in the age of cloud, automation, and AI."
+title: "Il futuro del network engineering"
+description: "Come cambia il ruolo del network engineer con cloud, automazione e AI."
 slug: "future-of-network-engineering"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
 tags:
@@ -12,23 +13,23 @@ tags:
 image: "cover.png"
 ---
 
-## The Traditional Network Engineer
+## Il network engineer tradizionale
 
-The traditional network engineer was a hardware-focused professional who was responsible for racking and stacking routers and switches. They were experts in the command-line interface (CLI), and they spent their days manually configuring, managing, and troubleshooting network devices.
+Il network engineer tradizionale si concentrava sull'hardware: montare e cablare router e switch nei rack. Era esperto di command-line interface (CLI) e passava le giornate a configurare, gestire e diagnosticare i dispositivi a mano.
 
-## The Changing Role of the Network Engineer
+## Come cambia il ruolo del network engineer
 
-The role of the network engineer is changing. In the age of cloud, automation, and AI, the network engineer is no longer just a hardware-focused professional. They are now a software-focused professional who is responsible for designing, building, and operating programmable networks.
+Con cloud, automazione e AI il ruolo non riguarda più soltanto l'hardware. Si sposta verso il software: progettare, costruire e gestire reti programmabili.
 
-## The Skills of the Network Engineer of Tomorrow
+## Le competenze del network engineer di domani
 
-The network engineer of tomorrow will need a wide range of skills, including:
+Il ruolo richiederà competenze ampie, tra cui:
 
-*   **Software development:** The network engineer of tomorrow will need to be able to write code. This is because they will be responsible for automating and orchestrating network services.
-*   **Cloud computing:** The network engineer of tomorrow will need to be an expert in cloud computing. This is because more and more organizations are moving their applications and data to the cloud.
-*   **Security:** The network engineer of tomorrow will need to be an expert in security. This is because the network is a critical part of the security posture of any organization.
-*   **Data analysis:** The network engineer of tomorrow will need to be able to analyze data. This is because they will be responsible for monitoring the health and performance of the network.
+*   **Sviluppo software:** scrivere codice per automatizzare e orchestrare i servizi di rete.
+*   **Cloud computing:** conoscere bene le piattaforme cloud, perché sempre più organizzazioni vi spostano applicazioni e dati.
+*   **Sicurezza:** conoscere bene la sicurezza, perché la rete è una parte critica della postura di sicurezza di qualsiasi organizzazione.
+*   **Analisi dei dati:** analizzare i dati per monitorare lo stato di salute e le prestazioni della rete.
 
-## The Future of Network Engineering
+## Il futuro del network engineering
 
-The future of network engineering is bright. The network is becoming more and more important, and the demand for skilled network engineers is growing. The network engineer of tomorrow will be a highly sought-after professional who is responsible for designing, building, and operating the networks of the future.
+Le reti diventano sempre più importanti, e con loro le persone capaci di progettarle, costruirle e gestirle. Il lavoro si sposta dalla configurazione manuale al software. Chi affianca alle conoscenze di rete competenze di sviluppo, cloud, sicurezza e dati sarà nella posizione migliore.

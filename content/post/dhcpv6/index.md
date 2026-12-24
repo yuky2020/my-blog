@@ -1,8 +1,9 @@
 ---
-title: "A Deep Dive into DHCPv6"
-description: "A technical exploration of DHCPv6, a stateful address autoconfiguration protocol for IPv6."
+title: "Come funziona DHCPv6"
+description: "DHCPv6 in dettaglio: lo scambio a quattro messaggi, i tipi di messaggio, le opzioni e il rapporto con SLAAC e Router Advertisement."
 slug: "dhcpv6"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
 tags:
@@ -12,52 +13,54 @@ tags:
 image: "cover.png"
 ---
 
-## Introduction to DHCPv6
+## Introduzione a DHCPv6
 
-Dynamic Host Configuration Protocol for IPv6 (DHCPv6) is a stateful address autoconfiguration protocol for IPv6. It is a client-server protocol that is used to assign IPv6 addresses and other configuration information to IPv6 hosts.
+Il Dynamic Host Configuration Protocol per IPv6 (DHCPv6) è un protocollo client-server che assegna agli host IPv6 indirizzi e altre informazioni di configurazione. Può essere stateful, quando il server assegna gli indirizzi e tiene traccia dei lease, oppure stateless, quando fornisce solo opzioni come i server DNS.
 
-This article will provide a technical deep dive into DHCPv6, exploring how it works, the different types of messages that are used in DHCPv6, and the benefits that it provides.
+DHCPv6 non fornisce il default gateway: gli host lo ricavano dai Router Advertisement.
 
-## How DHCPv6 Works
+## Come funziona DHCPv6
 
-DHCPv6 works by using a four-step process called DORA (Discover, Offer, Request, Acknowledge). The following is a step-by-step overview of how DHCPv6 works:
+L'assegnazione di un indirizzo usa uno scambio di quattro messaggi, spesso abbreviato in SARR (Solicit, Advertise, Request, Reply). DORA (Discover, Offer, Request, Acknowledge) è l'equivalente in DHCPv4. I client usano la porta UDP 546, i server la porta UDP 547.
 
-1.  **Discover:** An IPv6 host sends a Solicit message to the all-DHCP-servers multicast address.
-2.  **Offer:** The DHCPv6 servers on the network respond with an Advertise message. The Advertise message contains an IPv6 address and other configuration information.
-3.  **Request:** The IPv6 host sends a Request message to the DHCPv6 server that it wants to get an address from.
-4.  **Acknowledge:** The DHCPv6 server responds with a Reply message. The Reply message contains the IPv6 address and other configuration information that the host has been assigned.
+1.  **Solicit:** l'host invia un messaggio Solicit a `ff02::1:2`, l'indirizzo multicast di tutti i relay agent e server DHCP.
+2.  **Advertise:** i server DHCPv6 rispondono con un messaggio Advertise, che contiene un indirizzo IPv6 e altre informazioni di configurazione.
+3.  **Request:** l'host invia un messaggio Request che identifica il server scelto.
+4.  **Reply:** il server scelto risponde con un messaggio Reply, che contiene l'indirizzo IPv6 assegnato e le altre informazioni di configurazione.
 
-## DHCPv6 Messages
+## Messaggi DHCPv6
 
-DHCPv6 uses a number of different messages to communicate between the client and the server. Some of the most important DHCPv6 messages include:
+I messaggi DHCPv6 più importanti sono:
 
-*   **Solicit:** The Solicit message is sent by a client to discover the DHCPv6 servers on the network.
-*   **Advertise:** The Advertise message is sent by a server to a client to offer an IPv6 address and other configuration information.
-*   **Request:** The Request message is sent by a client to a server to request an IPv6 address and other configuration information.
-*   **Reply:** The Reply message is sent by a server to a client to assign an IPv6 address and other configuration information.
-*   **Renew:** The Renew message is sent by a client to a server to renew its lease on an IPv6 address.
-*   **Rebind:** The Rebind message is sent by a client to a server to rebind to a new server if its current server is unavailable.
-*   **Release:** The Release message is sent by a client to a server to release its lease on an IPv6 address.
-*   **Decline:** The Decline message is sent by a client to a server to decline an offer of an IPv6 address.
+*   **Solicit:** inviato da un client per scoprire i server DHCPv6.
+*   **Advertise:** inviato da un server per offrire un indirizzo IPv6 e altre informazioni di configurazione.
+*   **Request:** inviato da un client per richiedere un indirizzo e altre informazioni di configurazione al server scelto.
+*   **Reply:** inviato da un server per assegnare un indirizzo e altre informazioni di configurazione.
+*   **Renew:** inviato da un client al server che ha assegnato l'indirizzo, per prolungare il lease.
+*   **Rebind:** inviato da un client a qualsiasi server disponibile per prolungare il lease, quando il server originale non risponde al Renew.
+*   **Release:** inviato da un client per rinunciare al lease di un indirizzo.
+*   **Decline:** inviato da un client per comunicare al server che l'indirizzo assegnato è già in uso sul link.
 
-## DHCPv6 Options
+## Opzioni DHCPv6
 
-DHCPv6 uses options to carry configuration information. There are a number of different DHCPv6 options, each of which is used to carry a different type of configuration information. Some of the most important DHCPv6 options include:
+DHCPv6 trasporta le informazioni di configurazione nelle opzioni. Le più importanti sono:
 
-*   **IA_NA (Identity Association for Non-temporary Addresses):** The IA_NA option is used to carry an IPv6 address.
-*   **IA_TA (Identity Association for Temporary Addresses):** The IA_TA option is used to carry a temporary IPv6 address.
-*   **IA_PD (Identity Association for Prefix Delegation):** The IA_PD option is used to delegate a prefix to a router.
-*   **DNS_SERVERS:** The DNS_SERVERS option is used to carry the IP addresses of the DNS servers.
-*   **DOMAIN_SEARCH:** The DOMAIN_SEARCH option is used to carry the domain search list.
+*   **IA_NA (Identity Association for Non-temporary Addresses):** trasporta indirizzi IPv6 non temporanei.
+*   **IA_TA (Identity Association for Temporary Addresses):** trasporta indirizzi IPv6 temporanei.
+*   **IA_PD (Identity Association for Prefix Delegation):** delega un prefisso a un router.
+*   **DNS_SERVERS:** trasporta gli indirizzi IPv6 dei server DNS.
+*   **DOMAIN_SEARCH:** trasporta la lista dei domini di ricerca.
 
-## Benefits of DHCPv6
+## Vantaggi di DHCPv6
 
-DHCPv6 provides a number of benefits, including:
+DHCPv6 offre:
 
-*   **Centralized management:** DHCPv6 provides a centralized way to manage the assignment of IPv6 addresses and other configuration information.
-*   **More control:** DHCPv6 provides more control over the address allocation process than SLAAC.
-*   **More features:** DHCPv6 provides a number of features that are not available in SLAAC, such as prefix delegation and temporary addresses.
+*   **Gestione centralizzata:** indirizzi e altre informazioni di configurazione si gestiscono in un unico punto.
+*   **Maggiore controllo:** l'amministratore controlla l'assegnazione degli indirizzi più di quanto possa fare con SLAAC.
+*   **Prefix delegation:** un router può ricevere un intero prefisso, cosa che SLAAC non permette. Gli indirizzi temporanei, invece, non sono un'esclusiva di DHCPv6: esistono anche in SLAAC (RFC 8981).
 
-## Conclusion
+Un limite conta nella pratica: Android non supporta l'assegnazione di indirizzi tramite DHCPv6 (IA_NA), quindi una rete che si affida solo a DHCPv6 per gli indirizzi esclude quei dispositivi.
 
-DHCPv6 is a stateful address autoconfiguration protocol for IPv6. It is a client-server protocol that is used to assign IPv6 addresses and other configuration information to IPv6 hosts. DHCPv6 provides a number of benefits, including centralized management, more control, and more features. A deep understanding of DHCPv6 is essential for anyone who is responsible for managing an IPv6 network.
+## Conclusione
+
+DHCPv6 offre un controllo centralizzato su indirizzi, opzioni e prefissi delegati. Non sostituisce i Router Advertisement, che restano necessari per il default gateway. Prima di sceglierlo come unica fonte di indirizzi conviene verificare quali client sono presenti in rete, perché Android non supporta IA_NA.

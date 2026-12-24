@@ -3,3 +3,13 @@ languageName = "Italiano"
 languagedirection = "ltr"
 title = "Matteo Bianchi"
 weight = 1
+
+[en]
+languageName = "English"
+languageCode = "en"
+languagedirection = "ltr"
+title = "Matteo Bianchi"
+weight = 2
+
+[en.params]
+description = "Networks, security and cryptography: notes, series and labs by Matteo Bianchi."

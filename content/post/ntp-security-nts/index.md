@@ -109,7 +109,7 @@ def spoof(pkt):
 sniff(filter="udp port 123", prn=spoof)
 ```
 
-I client moderni scartano salti enormi (chrony con `makestep` limitato, ntpd con il panic threshold di 1000 s),
+I client moderni resistono ai salti enormi (chrony con `makestep` limitato li corregge solo gradualmente e con `maxchange` può rifiutarli, ntpd si ferma oltre il panic threshold di 1000 s),
 ma spostamenti piccoli e graduali passano, e un host appena avviato accetta quasi tutto.
 
 ## La difesa
@@ -164,7 +164,7 @@ Con tre container (client, server `chrony`, attaccante) sulla stessa bridge:
 <details><summary>Soluzione</summary>
 <ol>
 <li>Con NTP in chiaro <code>chronyc tracking</code> mostra <code>Reference ID</code> del server e uno scarto di pochi millisecondi.</li>
-<li>Il client rifiuta o non converge su un salto di 3600 s: chrony scarta le risposte come <em>falseticker</em> se manca il quorum (<code>minsources</code>) o se il salto supera la soglia di <code>makestep</code>. Per spostarlo bisogna procedere a piccoli passi graduali, oppure agire su un host appena avviato.</li>
+<li>Il client non salta di 3600 s. chrony scarta la fonte come <em>falseticker</em> se è in disaccordo con la maggioranza, e non si sincronizza se le fonti valide sono meno di <code>minsources</code>. Superati i primi aggiornamenti, <code>makestep</code> non permette più salti: un errore accettato viene corretto solo gradualmente, e per rifiutarlo serve <code>maxchange</code>. Per spostarlo bisogna procedere a piccoli passi graduali, oppure agire su un host appena avviato.</li>
 <li>Compare un handshake TLS su TCP/4460, poi i pacchetti UDP/123 più lunghi (extension field con cookie e autenticatore). Le risposte forgiate non hanno un autenticatore valido e vengono scartate: <code>chronyc -N authdata</code> mostra i contatori di cookie e la modalità NTS.</li>
 </ol>
 </details>

@@ -22,7 +22,7 @@ toc: true
 links:
   - title: "NIST SP 800-61 — Incident Handling"
     description: "La guida NIST alla gestione degli incidenti di sicurezza."
-    website: https://csrc.nist.gov/pubs/sp/800/61/r2/final
+    website: https://csrc.nist.gov/pubs/sp/800/61/r3/final
   - title: "SANS Incident Handler's Handbook"
     description: "Le fasi operative della risposta agli incidenti."
     website: https://www.sans.org/

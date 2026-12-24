@@ -1,5 +1,5 @@
 {{- /* Invito a sostenere il blog. Spento finché in params.toml manca "kofi". È un link: nessuno script esterno. */ -}}
 {{- with site.Params.kofi }}
-<aside class="sostieni"><p><b>Ti è servito?</b> Il blog è gratuito e senza pubblicità. Se vuoi, puoi offrirmi un caffè.</p>
-<a class="bottone pieno" href="https://ko-fi.com/{{ . }}" rel="noopener">Offrimi un caffè su Ko-fi</a></aside>
+<aside class="sostieni"><p><b>{{ T "servito" }}</b> {{ T "invito" }}</p>
+<a class="bottone pieno" href="https://ko-fi.com/{{ . }}" rel="noopener">{{ T "kofi" }}</a></aside>
 {{ end -}}

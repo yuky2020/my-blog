@@ -22,7 +22,7 @@ links:
   - title: "CISA — Zero Trust Maturity Model"
     description: Il modello di maturità Zero Trust della CISA, utile a misurare il percorso.
     website: https://www.cisa.gov/zero-trust-maturity-model
-  - title: "NIST SP 800-207 — Migrating to Zero Trust"
+  - title: "NIST SP 800-207 — Zero Trust Architecture"
     description: Le indicazioni del NIST su come avvicinarsi allo Zero Trust in modo incrementale.
     website: https://csrc.nist.gov/pubs/sp/800/207/final
 ---

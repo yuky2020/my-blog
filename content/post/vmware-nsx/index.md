@@ -1,8 +1,9 @@
 ---
-title: "A Deep Dive into VMware NSX"
-description: "A technical exploration of VMware NSX, a network virtualization and security platform for the software-defined data center."
+title: "Panoramica su VMware NSX"
+description: "Architettura, virtualizzazione di rete con GENEVE, micro-segmentazione e automazione in VMware NSX."
 slug: "vmware-nsx"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
 tags:
@@ -12,50 +13,45 @@ tags:
 image: "cover.png"
 ---
 
-## Introduction to VMware NSX
+## Introduzione a VMware NSX
 
-VMware NSX is a network virtualization and security platform for the software-defined data center (SDDC). It is a key component of VMware's SDDC architecture, and it is used to create a more agile, secure, and efficient network for virtualized workloads.
+VMware NSX (sviluppato da VMware, parte di Broadcom dal novembre 2023) è una piattaforma di virtualizzazione e sicurezza di rete per il software-defined data center (SDDC). Disaccoppia le reti virtuali dallo switching e dal routing fisici, permettendo di gestire in modo centralizzato i carichi virtualizzati.
 
-This article will provide a technical deep dive into VMware NSX, exploring its architecture, key components, and how it is being used to build the networks of the future.
+## Architettura di VMware NSX
 
-## VMware NSX Architecture
+NSX crea reti virtuali sopra una rete fisica esistente. Le reti virtuali sono isolate tra loro e configurabili in modo indipendente, ma continuano a dipendere dall'underlay fisico per il trasporto del traffico.
 
-The VMware NSX architecture is based on the concept of network virtualization. Network virtualization is the process of creating a virtual network on top of a physical network. This virtual network is completely isolated from the physical network, and it can be managed and configured independently.
+L'architettura si basa su tre componenti principali:
 
-The NSX architecture is made up of a number of key components, including:
+*   **NSX Manager:** il cluster centralizzato che riunisce management plane e control plane. A partire da NSX-T 2.4 (oggi la piattaforma si chiama semplicemente NSX), le funzioni di controller sono state integrate nel cluster NSX Manager, che gestisce configurazione, applicazione delle policy, monitoraggio e stato del routing e dello switching virtuali.
+*   **NSX Edge:** fornisce le funzioni di gateway e forwarding tra le reti virtuali e la rete fisica.
+*   **Distributed Firewall:** un firewall integrato nell'hypervisor che applica le policy di sicurezza direttamente a livello di macchina virtuale.
 
-*   **NSX Manager:** The NSX Manager is the centralized management plane for the NSX platform. It is responsible for all aspects of the platform, including configuration, policy enforcement, and monitoring.
-*   **NSX Controller:** The NSX Controller is the centralized control plane for the NSX platform. It is responsible for managing the virtual networks and for providing services such as routing and switching.
-*   **NSX Edge:** The NSX Edge is the data plane for the NSX platform. It is responsible for forwarding traffic between the virtual networks and the physical network.
-*   **Distributed Firewall:** The Distributed Firewall is a key security feature of NSX. It is a firewall that is built into the hypervisor, and it can be used to enforce security policies at the virtual machine level.
+## Virtualizzazione di rete
 
-## Network Virtualization
+La virtualizzazione di rete permette di definire più reti logiche su una stessa infrastruttura fisica. Ogni rete virtuale è isolata dalle altre e gestita in autonomia, pur appoggiandosi sempre alla rete fisica sottostante per trasportare il traffico overlay.
 
-Network virtualization is the key to the power and flexibility of VMware NSX. It allows you to create a virtual network on top of a physical network. This virtual network is completely isolated from the physical network, and it can be managed and configured independently.
+NSX (in precedenza NSX-T) usa GENEVE come protocollo di incapsulamento overlay per realizzare reti Layer 2 virtuali su un underlay Layer 3. VXLAN, che incapsula frame Ethernet Layer 2 in pacchetti UDP Layer 3, era invece utilizzato da NSX for vSphere, arrivato a end of support nel gennaio 2022.
 
-NSX uses a technology called VXLAN to create the virtual networks. VXLAN is a network virtualization overlay technology that encapsulates Layer 2 Ethernet frames in Layer 3 UDP packets. This allows you to create a Layer 2 network on top of a Layer 3 network.
+## Micro-segmentazione
 
-## Micro-segmentation
+La micro-segmentazione permette di applicare policy di sicurezza granulari alle singole macchine virtuali, anziché affidarsi solo a controlli perimetrali a livello di rete.
 
-Micro-segmentation is a key security feature of VMware NSX. It is the ability to create fine-grained security policies for individual virtual machines. This is in contrast to traditional networking, where security policies are typically applied at the network level.
+In NSX questa funzione è affidata al Distributed Firewall nell'hypervisor, che ispeziona il traffico e applica le regole direttamente sulle interfacce delle macchine virtuali.
 
-Micro-segmentation is made possible by the Distributed Firewall. The Distributed Firewall is a firewall that is built into the hypervisor, and it can be used to enforce security policies at the virtual machine level. This allows you to create a more secure and granular security posture for your virtualized workloads.
+## Automazione
 
-## Automation
+NSX espone una RESTful API per automatizzare il provisioning di rete e le policy di sicurezza, riducendo le configurazioni manuali. Si integra inoltre con piattaforme di automazione esterne come VCF Automation (in precedenza vRealize Automation) e Ansible.
 
-VMware NSX is a highly automated platform. It can be used to automate many of the tasks that are currently performed by network engineers. This can help to reduce costs and to improve the agility of the network.
+## Vantaggi di VMware NSX
 
-NSX provides a RESTful API that can be used to automate all aspects of the platform. It also integrates with a wide range of automation tools, such as vRealize Automation and Ansible.
+Tra i principali vantaggi operativi rientrano:
 
-## Benefits of VMware NSX
+*   **Provisioning più rapido:** reti virtuali e policy si possono distribuire insieme alle nuove applicazioni senza intervenire manualmente sugli switch fisici.
+*   **Sicurezza granulare:** l'applicazione delle regole a livello di hypervisor limita il traffico tra i carichi di lavoro (un firewall da solo non garantisce un modello completo "never trust, always verify", ma fornisce il livello di enforcement per la segmentazione).
+*   **Minore carico operativo:** l'automazione via API sostituisce molte attività manuali ripetitive.
+*   **Gestione centralizzata:** un unico cluster controlla networking virtuale e sicurezza nell'intero data center.
 
-VMware NSX can provide a number of benefits, including:
+## Conclusione
 
-*   **Increased agility:** NSX increases agility by allowing for the rapid deployment of new applications.
-*   **Improved security:** NSX improves security by providing a policy-based security model that is based on the principle of "never trust, always verify."
-*   **Reduced costs:** NSX can help to reduce costs by automating many of the tasks that are currently performed by network engineers.
-*   **Simplified management:** NSX simplifies the management of the data center network by providing a single point of management for the entire platform.
-
-## Conclusion
-
-VMware NSX is a powerful and flexible network virtualization and security platform for the software-defined data center. It is a key component of VMware's SDDC architecture, and it is used to create a more agile, secure, and efficient network for virtualized workloads. As data centers continue to become more virtualized, VMware NSX is likely to become an increasingly popular option for managing them.
+VMware NSX offre virtualizzazione di rete basata su GENEVE, micro-segmentazione a livello di hypervisor e automazione via API sopra le reti fisiche esistenti. Con i controller consolidati nel cluster NSX Manager e l'integrazione con strumenti come VCF Automation e Ansible, centralizza la gestione quotidiana del networking virtuale nel data center.

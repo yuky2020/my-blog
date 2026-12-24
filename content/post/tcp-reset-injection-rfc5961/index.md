@@ -95,7 +95,7 @@ Sul server si osserva la chiusura con `ss -tn state established '( dport = :4000
 
 ## La difesa
 
-**1. RFC 5961, già nel kernel.** Un `RST` è accettato solo con $s = RCV.NXT$ esatto; se è solo *in finestra* il ricevitore risponde con un **challenge ACK** e il vero peer, se voleva davvero resettare, rinvia il `RST` con il numero corretto. Lo spazio di ricerca torna a $2^{32}$ per pacchetto. Il rate limit dei challenge ACK va tenuto, per non creare un canale laterale:
+**1. RFC 5961, già nel kernel.** Un `RST` è accettato solo con $s = RCV.NXT$ esatto; se è solo *in finestra* il ricevitore risponde con un **challenge ACK** e il vero peer, se voleva davvero resettare, rinvia il `RST` con il numero corretto. Lo spazio di ricerca torna a $2^{32}$ per pacchetto. Attenzione al limite sui challenge ACK: quando era unico per tutto il sistema, era proprio lui il canale laterale (CVE-2016-5696). I kernel recenti lo hanno corretto, quindi basta non reintrodurlo:
 
 ```bash
 # /etc/sysctl.d/90-tcp-robust.conf

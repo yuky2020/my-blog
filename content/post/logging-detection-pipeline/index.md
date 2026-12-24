@@ -65,7 +65,7 @@ I quattro flussi che contano in DevSecOps:
 Un attaccante esperto, dopo essere entrato, cancella le proprie tracce. Se i log vivono dove gira il
 carico, può alterarli. Perciò i log di sicurezza vanno **spediti fuori** verso un deposito append-only
 e ad accesso ristretto, a cui il carico compromesso non può scrivere né cancellare. È il principio di
-non-ripudio dello STRIDE: i log servono proprio quando qualcuno vuole poter dire "non sono stato io".
+non-ripudio dello STRIDE: i log servono proprio quando qualcuno dice "non sono stato io" e bisogna poterlo verificare.
 
 ```text {hl_lines=[2]}
 Log sul nodo compromesso        → l'attaccante li cancella → cieco

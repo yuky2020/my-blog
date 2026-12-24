@@ -1,8 +1,9 @@
 ---
-title: "A Deep Dive into the OpenFlow Protocol"
-description: "A technical exploration of the OpenFlow protocol, the cornerstone of Software-Defined Networking (SDN)."
+title: "Il protocollo OpenFlow in dettaglio"
+description: "Come funziona il protocollo OpenFlow: architettura, flow table, tipi di messaggi e il suo ruolo attuale nel Software-Defined Networking (SDN)."
 slug: "openflow-protocol"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
 tags:
@@ -12,54 +13,54 @@ tags:
 image: "cover.png"
 ---
 
-## Introduction to OpenFlow
+## Introduzione a OpenFlow
 
-OpenFlow is a foundational protocol in the world of Software-Defined Networking (SDN). It provides a standardized way for a central SDN controller to communicate with the forwarding plane of network devices like switches and routers. This separation of the control plane from the data plane is the core concept of SDN, and OpenFlow is the most well-known protocol that enables it.
+OpenFlow è uno dei protocolli fondanti del Software-Defined Networking (SDN). Offre a un controller SDN centrale un modo standard per programmare il forwarding plane di dispositivi di rete come switch e router. La separazione tra control plane e data plane è l'idea centrale dell'SDN, e OpenFlow è il protocollo più noto che la realizza.
 
-This article will provide a technical deep dive into the OpenFlow protocol, exploring its architecture, message types, and how it enables programmatic control of the network.
+## Architettura di OpenFlow
 
-## OpenFlow Architecture
+L'architettura di OpenFlow ha tre componenti principali:
 
-The OpenFlow architecture consists of three main components:
+*   **Controller OpenFlow:** il software, in esecuzione su un server, che decide come inoltrare il traffico.
+*   **Switch OpenFlow:** il dispositivo di rete che inoltra il traffico secondo le regole ricevute dal controller.
+*   **Protocollo OpenFlow:** il linguaggio con cui controller e switch comunicano.
 
-*   **OpenFlow Controller:** The controller is the brain of the network. It runs on a server and is responsible for making all the decisions about how traffic should be forwarded.
-*   **OpenFlow Switch:** The switch is a network device that forwards traffic according to the rules that are pushed down to it by the controller.
-*   **OpenFlow Protocol:** The protocol is the language that the controller and the switch use to communicate with each other.
+Il canale tra controller e switch può essere protetto con TLS, ma nella specifica TLS è opzionale e spesso viene lasciato disattivato. Conviene abilitarlo: chi può scrivere su quel canale può riprogrammare la rete.
 
-The communication between the controller and the switch happens over a secure channel, which is typically a TLS connection.
+## La flow table di OpenFlow
 
-## The OpenFlow Flow Table
+Il cuore di uno switch OpenFlow è la flow table, un elenco di flow entry che indicano allo switch cosa fare con un certo tipo di traffico. Da OpenFlow 1.1 uno switch può avere più flow table, che il pacchetto attraversa in pipeline. Una flow entry ha tre parti principali:
 
-The heart of an OpenFlow switch is the flow table. The flow table is a list of flow entries, each of which tells the switch what to do with a particular type of traffic. A flow entry consists of three main parts:
+*   **Match Fields:** i campi confrontati con i pacchetti in ingresso, come indirizzi MAC sorgente e destinazione, indirizzi IP sorgente e destinazione, numeri di porta TCP/UDP e VLAN ID.
+*   **Priority:** l'ordine con cui vengono confrontate le entry. Quelle a priorità più alta prevalgono su quelle a priorità più bassa.
+*   **Instructions:** cosa fare con un pacchetto che corrisponde alla entry, per esempio inoltrarlo a una porta, scartarlo, modificarne gli header o passarlo a un'altra tabella della pipeline.
 
-*   **Match Fields:** These fields are used to match incoming packets. They can include a wide range of fields, such as the source and destination MAC addresses, the source and destination IP addresses, the TCP/UDP port numbers, and the VLAN ID.
-*   **Priority:** This field is used to determine the order in which flow entries are matched. Higher priority entries are matched before lower priority entries.
-*   **Instructions:** These fields tell the switch what to do with a packet that matches the flow entry. The instructions can include a variety of actions, such as forwarding the packet to a particular port, dropping the packet, or modifying the packet's headers.
+In OpenFlow 1.3 e successivi, un pacchetto che non corrisponde a nessuna entry viene scartato per impostazione predefinita. Per inviarlo invece al controller serve nella tabella una table-miss entry esplicita che lo preveda.
 
-## OpenFlow Message Types
+## Tipi di messaggi OpenFlow
 
-The OpenFlow protocol defines three main types of messages:
+Il protocollo definisce tre tipi di messaggi:
 
-*   **Controller-to-Switch Messages:** These messages are sent from the controller to the switch. They are used to manage the switch, to query the switch's capabilities, and to add, modify, and delete flow entries in the flow table.
-*   **Asynchronous Messages:** These messages are sent from the switch to the controller. They are used to notify the controller of events that have occurred on the switch, such as a port going down or a packet arriving that does not match any flow entry.
-*   **Symmetric Messages:** These messages can be sent from either the controller or the switch. They are used for things like keep-alive messages and error messages.
+*   **Messaggi Controller-to-Switch:** inviati dal controller per gestire lo switch, interrogarne le capacità e aggiungere, modificare o eliminare flow entry.
+*   **Messaggi asincroni:** inviati dallo switch per notificare eventi al controller, come una porta che va down o un pacchetto consegnato da una table-miss entry.
+*   **Messaggi simmetrici:** inviati da entrambe le parti, per esempio per keep-alive ed errori.
 
-## A Closer Look at Controller-to-Switch Messages
+## I messaggi Controller-to-Switch più da vicino
 
-Controller-to-Switch messages are the most important type of message in the OpenFlow protocol. They are what allow the controller to program the switch's forwarding plane. Some of the most important Controller-to-Switch messages include:
+Sono i messaggi che permettono al controller di programmare il forwarding plane. I più importanti sono:
 
-*   **OFPT_FEATURES_REQUEST:** This message is sent by the controller to the switch to query its capabilities. The switch will respond with an `OFPT_FEATURES_REPLY` message that contains information about the switch, such as the number of ports it has and the version of the OpenFlow protocol it supports.
-*   **OFPT_FLOW_MOD:** This message is used to add, modify, or delete flow entries in the flow table.
-*   **OFPT_PACKET_OUT:** This message is used to send a packet out of a particular port on the switch. This is useful for things like sending ARP requests or for injecting traffic into the network.
+*   **OFPT_FEATURES_REQUEST:** chiede allo switch le sue capacità. Lo switch risponde con un messaggio `OFPT_FEATURES_REPLY`, che descrive lo switch e le funzionalità supportate. Da OpenFlow 1.3 questa risposta non contiene più le porte: il controller le ottiene con un messaggio multipart `PORT_DESC`.
+*   **OFPT_FLOW_MOD:** aggiunge, modifica o elimina flow entry in una flow table.
+*   **OFPT_PACKET_OUT:** invia un pacchetto da una determinata porta dello switch. È utile per inviare richieste ARP o per iniettare traffico nella rete.
 
-## A Closer Look at Asynchronous Messages
+## I messaggi asincroni più da vicino
 
-Asynchronous messages are what allow the switch to communicate with the controller in a reactive way. Some of the most important Asynchronous messages include:
+I messaggi asincroni permettono allo switch di informare il controller senza essere interrogato. I più importanti sono:
 
-*   **OFPT_PACKET_IN:** This message is sent by the switch to the controller when a packet arrives that does not match any flow entry in the flow table. The controller can then decide what to do with the packet, and it can install a new flow entry in the switch to handle similar packets in the future.
-*   **OFPT_PORT_STATUS:** This message is sent by the switch to the controller when the status of a port changes, such as when a port goes down or comes up.
-*   **OFPT_FLOW_REMOVED:** This message is sent by the switch to the controller when a flow entry is removed from the flow table. This can happen for a variety of reasons, such as when the flow entry's idle timeout expires.
+*   **OFPT_PACKET_IN:** consegna un pacchetto al controller, in genere perché non corrisponde a nessun'altra entry e la table-miss entry lo invia lì. Il controller decide cosa farne e può installare una nuova flow entry per i pacchetti simili.
+*   **OFPT_PORT_STATUS:** segnala un cambiamento di stato di una porta, per esempio quando va down o torna up.
+*   **OFPT_FLOW_REMOVED:** segnala che una flow entry è stata rimossa, per esempio perché è scaduto il suo idle timeout. Lo switch lo invia solo per le entry che il controller ha installato con il flag che richiede questa notifica.
 
-## Conclusion
+## Conclusione
 
-The OpenFlow protocol is a powerful and flexible protocol that is the foundation of Software-Defined Networking. It provides a standardized way for a central SDN controller to program the forwarding plane of network devices, which enables a wide range of new and innovative applications. As SDN continues to gain traction in the networking industry, the importance of the OpenFlow protocol will only continue to grow.
+OpenFlow ha dimostrato che un controller centrale può programmare il forwarding plane di molti dispositivi con un protocollo standard. Oggi è poco usato al di fuori di Open vSwitch e della ricerca, e il suo posto è stato preso da P4, gNMI e NETCONF. Resta un buon modo per capire come l'SDN separa il controllo dall'inoltro.

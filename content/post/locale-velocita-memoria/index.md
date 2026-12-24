@@ -104,7 +104,7 @@ meno di un terzo dei dati. Va più veloce anche se il calcolo non è cambiato.
 - **Comprando un computer**, per questo uso guardate la banda della memoria prima dei core.
 - **Due banchi di RAM sono meglio di uno.** Usano due canali, e la porta raddoppia.
 - **Mezzo modello sulla scheda non va a metà velocità.** La parte lenta detta il passo. Se il 20% dei pesi resta nella RAM,
-  quasi tutto il tempo si spende lì.
+  più di metà del tempo si spende lì (con 90 e 450 GB/s, circa il 56%).
 
 ## L'eccezione: leggere
 

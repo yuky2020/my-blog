@@ -1,8 +1,9 @@
 ---
-title: "A Deep Dive into the OpenDaylight SDN Controller"
-description: "A technical exploration of the OpenDaylight SDN Controller, a powerful and flexible open source platform for network automation."
+title: "Il controller SDN OpenDaylight in dettaglio"
+description: "Un'analisi tecnica del controller SDN OpenDaylight, una piattaforma open source modulare per la network automation."
 slug: "opendaylight-sdn-controller"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
 tags:
@@ -12,54 +13,52 @@ tags:
 image: "cover.png"
 ---
 
-## Introduction to OpenDaylight
+## Introduzione a OpenDaylight
 
-OpenDaylight is a powerful and flexible open source SDN controller. It is a project of the Linux Foundation, and it has a large and active community of developers. OpenDaylight is designed to be a modular and extensible platform for network automation. It can be used to manage a wide range of network devices, from physical switches and routers to virtual switches and firewalls.
+OpenDaylight è un controller SDN open source e un progetto della Linux Foundation. È una piattaforma modulare ed estensibile per la network automation, e può gestire apparati di rete sia fisici sia virtuali.
 
-This article will provide a technical deep dive into the OpenDaylight SDN Controller, exploring its architecture, key components, and how it can be used to build a programmable network.
+## Architettura di OpenDaylight
 
-## OpenDaylight Architecture
+L'architettura è costruita attorno al Model-Driven Service Abstraction Layer (MD-SAL), un middleware incentrato sui dati. I componenti non si chiamano direttamente tra loro: comunicano attraverso dati e servizi descritti da modelli comuni.
 
-The OpenDaylight architecture is based on the concept of a Model-Driven Service Abstraction Layer (MD-SAL). The MD-SAL is a data-centric middleware that provides a common data model for all of the components of the controller. This allows the different components of the controller to communicate with each other in a standardized way.
+Le parti principali sono:
 
-The OpenDaylight architecture is also highly modular. It is made up of a number of different components, each of which provides a specific function. Some of the most important components of the OpenDaylight architecture include:
+*   **L'MD-SAL:** il cuore del controller. Fornisce a tutti gli altri componenti il modello dati comune, scritto in YANG.
+*   **I plugin southbound:** comunicano con gli apparati di rete, ciascuno tramite un protocollo specifico, e nascondono i dettagli del protocollo al resto del controller.
+*   **RESTCONF (northbound):** l'interfaccia che le applicazioni esterne usano per leggere e modificare via HTTP i dati dell'MD-SAL.
+*   **Il livello applicativo:** dove girano le applicazioni di rete, ad esempio per la virtualizzazione di rete, la sicurezza e il traffic engineering.
 
-*   **The MD-SAL:** The MD-SAL is the heart of the OpenDaylight controller. It provides a common data model for all of the components of the controller.
-*   **The Network Abstraction Layer (NAL):** The NAL is responsible for abstracting the details of the underlying network devices. This allows the controller to manage a wide range of network devices in a consistent way.
-*   **The Service Abstraction Layer (SAL):** The SAL is responsible for providing a common set of services to the applications that run on top of the controller. These services include things like topology management, inventory management, and policy management.
-*   **The Application Layer:** The application layer is where the network applications run. These applications can be used to perform a wide range of tasks, such as network virtualization, security, and traffic engineering.
+## Il Model-Driven Service Abstraction Layer (MD-SAL)
 
-## The Model-Driven Service Abstraction Layer (MD-SAL)
+L'MD-SAL si basa su YANG, un linguaggio standard per modellare dati di configurazione e di stato.
 
-The MD-SAL is the key to the flexibility and extensibility of the OpenDaylight controller. It is a data-centric middleware that provides a common data model for all of the components of the controller. The MD-SAL is based on the YANG data modeling language. YANG is a standardized language for modeling configuration and state data.
+Fornisce due data store principali:
 
-The MD-SAL provides two main types of data stores:
+*   **Il Configuration Data Store:** contiene lo stato desiderato della rete, quello che il controller cerca di raggiungere.
+*   **L'Operational Data Store:** contiene lo stato effettivo della rete, come riportato dagli apparati.
 
-*   **The Configuration Data Store:** The configuration data store contains the desired state of the network. This is the state that the controller will try to achieve.
-*   **The Operational Data Store:** The operational data store contains the actual state of the network. This is the state that is reported by the network devices.
+L'MD-SAL fornisce anche un servizio di notifica, così i componenti possono essere avvisati quando i dati cambiano.
 
-The MD-SAL also provides a notification service that allows components to be notified of changes to the data stores.
+## I plugin southbound
 
-## The Network Abstraction Layer (NAL)
+Ogni plugin southbound comunica con un particolare tipo di apparato di rete e lo presenta all'MD-SAL tramite modelli YANG. In questo modo il controller può gestire apparati diversi in maniera coerente.
 
-The NAL is responsible for abstracting the details of the underlying network devices. This allows the controller to manage a wide range of network devices in a consistent way. The NAL is made up of a number of different southbound plugins. Each southbound plugin is responsible for communicating with a particular type of network device.
+Tra i plugin supportati ci sono:
 
-OpenDaylight supports a wide range of southbound plugins, including:
+*   **OpenFlow:** gestisce gli switch che supportano OpenFlow.
+*   **NETCONF:** gestisce gli apparati che supportano il protocollo NETCONF.
+*   **OVSDB:** gestisce i database di Open vSwitch.
 
-*   **OpenFlow:** OpenDaylight has a robust OpenFlow plugin that can be used to manage OpenFlow-enabled switches.
-*   **NETCONF:** OpenDaylight has a NETCONF plugin that can be used to manage devices that support the NETCONF protocol.
-*   **OVSDB:** OpenDaylight has an OVSDB plugin that can be used to manage Open vSwitch databases.
+## Il Service Abstraction Layer (SAL)
 
-## The Service Abstraction Layer (SAL)
+Le descrizioni più vecchie di OpenDaylight citano un Service Abstraction Layer separato, con una propria API. Era il SAL API-driven (AD-SAL), rimosso anni fa. Il suo posto è stato preso dall'MD-SAL, e i servizi comuni sono ora espressi come modelli e dati YANG.
 
-The SAL is responsible for providing a common set of services to the applications that run on top of the controller. These services include things like topology management, inventory management, and policy management. The SAL is made up of a number of different service modules. Each service module provides a specific service.
+Le funzioni di solito associate a questo livello sono:
 
-Some of the most important service modules in the SAL include:
+*   **Topologia:** una mappa della rete, tenuta aggiornata dai componenti che la rilevano.
+*   **Inventario:** l'elenco degli apparati noti al controller.
+*   **Policy:** le regole da applicare sulla rete, gestite da applicazioni che girano sopra l'MD-SAL.
 
-*   **The Topology Manager:** The topology manager is responsible for discovering and maintaining a map of the network.
-*   **The Inventory Manager:** The inventory manager is responsible for keeping track of all of the devices in the network.
-*   **The Policy Manager:** The policy manager is responsible for enforcing policies on the network.
+## Conclusione
 
-## Conclusion
-
-OpenDaylight is a powerful and flexible open source SDN controller. It is a modular and extensible platform that can be used to build a programmable network. The OpenDaylight architecture is based on the MD-SAL, which provides a common data model for all of the components of the controller. This allows the different components of the controller to communicate with each other in a standardized way. As SDN continues to gain traction in the networking industry, the importance of the OpenDaylight controller will only continue to grow.
+OpenDaylight si capisce meglio partendo dall'MD-SAL: i modelli YANG al centro, i plugin southbound verso gli apparati e RESTCONF verso le applicazioni. Chi legge vecchia documentazione dovrebbe controllare se fa ancora riferimento all'AD-SAL, che non esiste più.

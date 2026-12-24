@@ -1,11 +1,11 @@
-{{- $serie := slice (dict "t" "Dentro OpenSASE" "u" "/p/opensase-la-serie/") }}
-{{- range site.Data.serie }}{{ $serie = $serie | append (dict "t" .titolo "u" (printf "/p/%s/" .slug)) }}{{ end }}
-{{- $aree := slice }}{{ range site.Taxonomies.categories.ByCount }}{{ $aree = $aree | append (dict "t" .Page.Title "u" .Page.RelPermalink "d" (printf "%d articoli" .Count)) }}{{ end }}
+{{- $serie := slice (dict "t" (T "dentro_opensase") "u" ("p/opensase-la-serie/" | relLangURL)) }}
+{{- range site.Data.serie }}{{ $serie = $serie | append (dict "t" (partial "voce.html" (dict "v" . "c" "titolo")) "u" (printf "p/%s/" .slug | relLangURL)) }}{{ end }}
+{{- $aree := slice }}{{ range site.Taxonomies.categories.ByCount }}{{ $aree = $aree | append (dict "t" .Page.Title "u" .Page.RelPermalink "d" (printf "%d %s" .Count (T "articoli"))) }}{{ end }}
 {{- $con := slice }}{{ range site.Menus.social }}{{ $con = $con | append (dict "t" .Name "u" .URL) }}{{ end }}
 {{- $j := "" }}{{ with site.GetPage "/page/search" }}{{ with .OutputFormats.Get "json" }}{{ $j = .RelPermalink }}{{ end }}{{ end }}
-<dialog id="terminale" aria-label="Terminale del sito">
-  <div class="t-cima"><span>matteo@bianchi:~</span><form method="dialog"><button class="tondo" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form></div>
+<dialog id="terminale" aria-label="{{ T "terminale_sito" }}">
+  <div class="t-cima"><span>matteo@bianchi:~</span><form method="dialog"><button class="tondo" aria-label="{{ T "chiudi" }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form></div>
   <div class="t-uscita" role="log" tabindex="0"></div>
-  <form class="t-riga"><label for="comando">$</label><input id="comando" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="Comando" placeholder="scrivi aiuto"></form>
-  <script type="application/json">{{ dict "json" $j "serie" $serie "aree" $aree "contatti" $con | jsonify | safeJS }}</script>
+  <form class="t-riga"><label for="comando">$</label><input id="comando" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="{{ T "comando" }}" placeholder="{{ T "scrivi_aiuto" }}"></form>
+  <script type="application/json">{{ dict "json" $j "io" ("about-me/" | relLangURL) "serie" $serie "aree" $aree "contatti" $con | jsonify | safeJS }}</script>
 </dialog>

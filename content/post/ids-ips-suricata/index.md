@@ -32,7 +32,7 @@ links:
 
 Il [firewall]({{< relref "post/stateful-firewalls-nftables" >}}) decide **chi** può parlare con
 chi. Ma una connessione permessa — un HTTP verso il server web in DMZ — può trasportare un
-exploit. Il firewall non lo vede: per lui è traffico sulla porta 443, consentito. Serve qualcosa
+exploit. Il firewall non lo vede: per lui è traffico sulla porta 80, consentito. Serve qualcosa
 che ispezioni il **contenuto** e riconosca gli schemi di un attacco. Questo è un IDS/IPS, e
 Suricata è lo strumento open source di riferimento.
 

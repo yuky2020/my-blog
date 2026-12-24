@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- $post := where (where site.RegularPages "Section" "post") "Params.hidden" "!=" true -}}
 <div class="largo elenco">
-  <header class="articolo-testa"><h1>Archivio</h1><p class="sommario">{{ len $post }} articoli, dal più recente.</p></header>
+  <header class="articolo-testa"><h1>{{ T "archivio" }}</h1><p class="sommario">{{ len $post }} {{ T "dal_recente" }}</p></header>
   {{ range $post.GroupByDate "2006" }}<section class="anno"><h2 id="{{ .Key }}">{{ .Key }}</h2><ul class="righe">{{ range .Pages }}{{ partial "riga.html" . }}{{ end }}</ul></section>{{ end }}
 </div>
 {{ end }}
