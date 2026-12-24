@@ -10,7 +10,7 @@ tags:
     - NaaS
     - Network-as-a-Service
     - Cloud Networking
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## The Traditional Network Procurement Model

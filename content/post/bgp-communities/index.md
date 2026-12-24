@@ -8,7 +8,7 @@ categories:
 tags:
     - BGP
     - BGP Communities
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## Introduction to BGP Communities

@@ -9,7 +9,7 @@ tags:
     - VNF Lifecycle Management
     - NFV
     - ETSI NFV
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## Introduction to VNF Lifecycle Management

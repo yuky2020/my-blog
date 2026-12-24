@@ -11,7 +11,7 @@ tags:
     - Secure Access Service Edge
     - Networking
     - Security
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## The Problem with Silos

@@ -10,7 +10,7 @@ tags:
     - Serverless Networking
     - Serverless
     - FaaS
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## The Rise of Serverless Computing

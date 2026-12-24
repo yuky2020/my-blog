@@ -10,7 +10,7 @@ tags:
     - MPLS
     - VPN
     - BGP
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## Introduction to MPLS L3VPN

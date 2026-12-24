@@ -1,0 +1,16 @@
+# "Da dove comincio?" in home: tre ingressi. Ogni voce è lo slug di un articolo o di una serie.
+- titolo: "Sono curioso"
+  testo: "Come funzionano le cose che usi ogni giorno. Si segue anche saltando il codice."
+  colore: "#ffb86c"
+  inizio: succede-paghi-col-telefono
+  poi: [succede-il-telefono-sa-dove-sei, succede-cancelli-un-file, scegliere-ipod-da-moddare]
+- titolo: "Mi interessa l'AI"
+  testo: "Agenti e modelli costruiti in piccolo, per vedere che cosa c'è sotto."
+  colore: "#8be9fd"
+  inizio: agente-ciclo
+  poi: [llm-tokenizer, locale-quanta-memoria, attacco-prompt-injection]
+- titolo: "Lavoro nella sicurezza"
+  testo: "Protocolli, attacchi e difese con comandi veri. E i bug di un progetto reale."
+  colore: "#ff79c6"
+  inizio: opensase-certificato-rubato
+  poi: [zero-trust-i-cinque-principi, layer2-attacks-arp-spoofing, rompere-padding-oracle]

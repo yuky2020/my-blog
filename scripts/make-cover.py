@@ -1,28 +1,30 @@
 #!/usr/bin/env python3
-"""Genera le cover degli articoli nei colori Dracula del tema (SVG -> PNG 1600x900).
+"""Genera le copertine degli articoli: la città al neon del sito, il titolo e un disegno (PNG 1200x675).
 
-Serve rsvg-convert; con --art serve anche ImageMagick. Font: Fira Sans Condensed e JetBrains Mono,
-con DejaVu come riserva.
+Serve rsvg-convert; con --art serve anche ImageMagick. Font: JetBrains Mono, con DejaVu come riserva.
 
 Uso:
     scripts/make-cover.py OUT.png "Titolo" [--kicker "Network Security · 03"] [--glyph shield]
-    scripts/make-cover.py OUT.png "Titolo" --kicker "OpenSASE · 01" --art chiave --colour giallo
+    scripts/make-cover.py OUT.png "Titolo" --kicker "Zero Trust · 01" --art varco --colour viola
 
---art usa un disegno di static/art al posto del glifo.
+--art usa un disegno di static/art al posto del glifo. Lo sfondo cambia da solo in base al nome del file.
 """
 import argparse
 import base64
 import pathlib
+import shutil
 import subprocess
 import textwrap
+import zlib
 from xml.sax.saxutils import escape
 
-W, H = 1600, 900
-BG, BG2 = "#1e1f29", "#282a36"
-FG, MUTED = "#f8f8f2", "#a9b2d0"
+W, H = 1200, 675
+NIGHT, FG = "#0b0c14", "#f8f8f2"
 COLOURS = {"ciano": "#8be9fd", "viola": "#bd93f9", "verde": "#50fa7b", "giallo": "#f1fa8c",
            "arancio": "#ffb86c", "rosa": "#ff79c6"}
-ART = pathlib.Path(__file__).resolve().parent.parent / "static" / "art"
+HERE = pathlib.Path(__file__).resolve().parent
+ART = HERE.parent / "static" / "art"
+MONO = "JetBrains Mono, DejaVu Sans Mono, monospace"
 
 GLYPHS = {
     # Contorni semplici disegnati in un box 240x240, tracciati con l'accento.
@@ -58,47 +60,66 @@ GLYPHS = {
 }
 
 
-def dots():
-    out = []
-    for y in range(60, H, 48):
-        for x in range(900, W, 48):
-            fade = (x - 900) / (W - 900)
-            out.append(f'<circle cx="{x}" cy="{y}" r="2" fill="{MUTED}" opacity="{0.08 + 0.22 * fade:.2f}"/>')
-    return "\n".join(out)
+def uri(data, kind):
+    return f"data:image/{kind};base64,{base64.b64encode(data).decode()}"
 
 
 def picture(glyph, art, accent):
     if not art:
-        return (f'<g transform="translate(1180 330) scale(1.3)" fill="none" stroke="{accent}" stroke-width="8" '
-                f'stroke-linejoin="round" stroke-linecap="round"><path d="{GLYPHS[glyph]}"/></g>')
-    png = subprocess.run(["magick", str(ART / f"{art}.webp"), "-fill", accent, "-colorize", "100", "png:-"],
-                         capture_output=True, check=True).stdout
-    # Il cavo e il disegno grande della home escono dal bordo destro; gli altri stanno dentro.
-    x, y, w, h = {"eroe": (820, 0, 1440, 900), "cavo": (920, 110, 680, 680)}.get(art, (900, 120, 660, 660))
-    flip = f' transform="translate({2 * x + w} 0) scale(-1 1)"' if art == "cavo" else ""
-    return (f'<image x="{x}" y="{y}" width="{w}" height="{h}"{flip} '
-            f'href="data:image/png;base64,{base64.b64encode(png).decode()}"/>')
+        d = GLYPHS[glyph]
+        stroke = 'fill="none" stroke-linejoin="round" stroke-linecap="round"'
+        return (f'<g transform="translate(850 200) scale(1.15)" {stroke}>'
+                f'<path d="{d}" stroke="{NIGHT}" stroke-width="42" opacity=".75" filter="url(#ombra)"/>'
+                f'<path d="{d}" stroke="{accent}" stroke-width="16" opacity=".55" filter="url(#alone)"/>'
+                f'<path d="{d}" stroke="{accent}" stroke-width="8"/>'
+                f'<path d="{d}" stroke="#fff" stroke-width="2.5" opacity=".8"/></g>')
+    png = subprocess.run(["magick", str(ART / f"{art}.webp"), "-resize", "430x430", "-fill", accent, "-colorize", "100",
+                          "png:-"], capture_output=True, check=True).stdout
+    flip = ' transform="translate(1950 0) scale(-1 1)"' if art == "cavo" else ""
+    img = f'<image x="760" y="130" width="430" height="430"{flip} href="{uri(png, "png")}"'
+    return f'{img} filter="url(#buio)"/>{img}/>'
 
 
-def svg(title, kicker, glyph, wrap=24, art=None, accent=COLOURS["ciano"]):
-    lines = textwrap.wrap(title, wrap)[:4]
-    size = 108 if len(lines) <= 3 else 92
-    y0 = 480 - (len(lines) - 1) * size * 0.5
-    tspans = "".join(
-        f'<tspan x="120" y="{y0 + i * size * 1.08:.0f}">{escape(l)}</tspan>' for i, l in enumerate(lines)
-    )
+def svg(title, kicker, glyph, wrap=16, art=None, accent=COLOURS["ciano"], seed=0):
+    lines = textwrap.wrap(title, wrap, break_long_words=False)
+    size = 66
+    while len(lines) > 5 or max(map(len, lines)) * size * 0.6 > 700:
+        size -= 4
+        lines = textwrap.wrap(title, int(700 / (size * 0.6)), break_long_words=False)
+        if size < 38:
+            break
+    tspans = "".join(f'<tspan x="66" y="{128 + size + i * size * 1.24:.0f}">{escape(l)}</tspan>' for i, l in enumerate(lines))
+    back = (HERE / "copertina" / f"citta-{seed % 5 + 1}.jpg").read_bytes()
+    hue = {"ciano": 0, "viola": -20, "verde": -45, "giallo": -60, "arancio": 25, "rosa": 12}
+    turn = next(hue[k] for k, v in COLOURS.items() if v == accent)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="{BG}"/><stop offset="1" stop-color="{BG2}"/></linearGradient></defs>
+<defs>
+<linearGradient id="g"><stop offset=".2" stop-color="{NIGHT}"/><stop offset=".62" stop-color="{NIGHT}" stop-opacity=".72"/>
+<stop offset="1" stop-color="{NIGHT}" stop-opacity=".2"/></linearGradient>
+<filter id="tinta"><feColorMatrix type="hueRotate" values="{turn}"/></filter>
+<filter id="alone" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="ombra" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="buio" x="-20%" y="-20%" width="140%" height="140%">
+<feColorMatrix values="0 0 0 0 .043  0 0 0 0 .047  0 0 0 0 .078  0 0 0 1 0"/><feGaussianBlur stdDeviation="9"/>
+<feComponentTransfer><feFuncA type="linear" slope="3.2"/></feComponentTransfer></filter>
+</defs>
+<rect width="{W}" height="{H}" fill="{NIGHT}"/>
+<image width="{W}" height="{H}" href="{uri(back, "jpeg")}" filter="url(#tinta)"/>
 <rect width="{W}" height="{H}" fill="url(#g)"/>
-{"" if art else dots()}
 {picture(glyph, art, accent)}
-<rect x="120" y="150" width="90" height="8" fill="{accent}"/>
-<text x="120" y="215" fill="{MUTED}" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="30"
-      letter-spacing="4">{escape(kicker.upper())}</text>
-<text fill="{FG}" font-family="Fira Sans Condensed, DejaVu Sans Condensed, sans-serif" font-weight="300" font-size="{size}">{tspans}</text>
-<text x="120" y="800" fill="{MUTED}" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="26">matteobianchi.eu</text>
-</svg>"""
+<g font-family="{MONO}" font-weight="800">
+<text x="70" y="94" fill="{accent}" font-size="30">{escape(kicker)}</text>
+<text fill="{FG}" font-size="{size}">{tspans}</text>
+<text x="70" y="{H - 54}" fill="{accent}" font-size="26">matteobianchi.eu</text>
+</g></svg>"""
+
+
+def cover(out, title, kicker="Network Security", glyph="shield", wrap=16, art=None, colour="ciano"):
+    seed = zlib.crc32(pathlib.Path(out).resolve().parent.name.encode())
+    subprocess.run(["rsvg-convert", "-w", str(W), "-h", str(H), "-o", str(out)],
+                   input=svg(title, kicker, glyph, wrap, art, COLOURS[colour], seed).encode(), check=True)
+    if shutil.which("magick"):  # stessa immagine, un quarto del peso
+        subprocess.run(["magick", str(out), "-strip", "-colors", "255", f"PNG8:{out}"], check=True)
 
 
 def main():
@@ -109,10 +130,9 @@ def main():
     p.add_argument("--glyph", default="shield", choices=GLYPHS)
     p.add_argument("--art", choices=sorted(f.stem for f in ART.glob("*.webp")), help="disegno al posto del glifo")
     p.add_argument("--colour", default="ciano", choices=COLOURS)
-    p.add_argument("--wrap", type=int, default=24, help="caratteri per riga; ridurre se il titolo tocca l'icona")
+    p.add_argument("--wrap", type=int, default=16, help="caratteri per riga")
     a = p.parse_args()
-    subprocess.run(["rsvg-convert", "-w", str(W), "-h", str(H), "-o", a.out],
-                   input=svg(a.title, a.kicker, a.glyph, a.wrap, a.art, COLOURS[a.colour]).encode(), check=True)
+    cover(a.out, a.title, a.kicker, a.glyph, a.wrap, a.art, a.colour)
 
 
 if __name__ == "__main__":

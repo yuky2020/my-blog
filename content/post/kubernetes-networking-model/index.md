@@ -10,7 +10,7 @@ tags:
     - Kubernetes Networking
     - CNI
     - Service Discovery
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## Introduction to the Kubernetes Networking Model

@@ -10,7 +10,7 @@ tags:
     - Edge Computing
     - IoT
     - 5G
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## The Centralized Cloud Model

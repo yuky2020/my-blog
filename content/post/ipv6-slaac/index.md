@@ -9,7 +9,7 @@ tags:
     - IPv6
     - SLAAC
     - Autoconfiguration
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## Introduction to IPv6 Stateless Address Autoconfiguration (SLAAC)

@@ -9,7 +9,7 @@ tags:
     - IPv6
     - DHCPv6
     - Autoconfiguration
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## Introduction to DHCPv6

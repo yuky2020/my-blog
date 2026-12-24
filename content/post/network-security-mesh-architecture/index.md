@@ -10,7 +10,7 @@ tags:
     - Security
     - Network Security
     - Security Mesh
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## The Limitations of the Traditional Perimeter

@@ -9,7 +9,7 @@ tags:
     - BGP
     - Route Reflectors
     - iBGP
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## Introduction to Route Reflectors

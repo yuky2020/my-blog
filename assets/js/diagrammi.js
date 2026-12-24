@@ -1,6 +1,6 @@
 // Diagrammi mermaid con oggetti 3D: ogni nodo riceve il disegno adatto alle parole del suo testo.
 // I disegni sono in static/ico (scripts/make-icons.py). Nel sorgente si può forzare: A["ico:server Testo"]; "ico:no" lo toglie.
-import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.2/+esm";
+import mermaid from "/lib/mermaid-11.12.2/mermaid.esm.min.js";
 
 // Le prime tre righe hanno la precedenza; tra le altre vince la parola che compare prima nel testo.
 const REGOLE = [

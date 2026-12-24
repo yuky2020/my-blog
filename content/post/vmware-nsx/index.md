@@ -9,7 +9,7 @@ tags:
     - VMware NSX
     - SDN
     - Network Virtualization
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## Introduction to VMware NSX

@@ -9,7 +9,7 @@ tags:
     - Network Slicing
     - 5G
     - Network Virtualization
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## The Problem with a One-Size-Fits-All Network

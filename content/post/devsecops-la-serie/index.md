@@ -1,6 +1,6 @@
 ---
 title: "DevSecOps in pratica: la serie"
-description: "Trenta capitoli per portare la sicurezza dentro il ciclo di sviluppo, non dopo. Dalla cultura dello shift-left alla supply chain, dalla pipeline CI/CD al runtime di Kubernetes: una mappa per costruire software sicuro senza fermare la consegna."
+description: "Ventinove capitoli per portare la sicurezza dentro il ciclo di sviluppo, non dopo. Dalla cultura dello shift-left alla supply chain, dalla pipeline CI/CD al runtime di Kubernetes: una mappa per costruire software sicuro senza fermare la consegna."
 slug: "devsecops-la-serie"
 date: 2026-03-10T09:00:00+02:00
 lastmod: 2026-03-10T09:00:00+02:00
@@ -37,7 +37,7 @@ consegna senza renderla più sicura. **DevSecOps** ribalta questo ordine: la sic
 fase del ciclo di vita, automatizzata, misurata e trattata come responsabilità di tutti — non come
 il compito di un team separato alla fine della catena.
 
-Questa serie è un percorso pratico in **30 capitoli**. Non un elenco di strumenti, ma un modo di
+Questa serie è un percorso pratico in **29 capitoli**. Non un elenco di strumenti, ma un modo di
 pensare: ogni controllo il più presto possibile (*shift left*), ogni artefatto verificabile, ogni
 decisione di rischio esplicita. Gli strumenti cambiano ogni due anni; i principi no.
 

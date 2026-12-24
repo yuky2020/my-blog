@@ -10,7 +10,7 @@ tags:
     - Container Networking
     - Docker
     - Kubernetes
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## The Rise of Containers

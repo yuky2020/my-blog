@@ -21,7 +21,6 @@ La ricerca e il terminale funzionano nel browser: quello che scrivi lì non vien
 Per mostrarti una pagina, qualcuno deve pur sapere dove spedirla. Ricevono l'indirizzo IP e i dati tecnici della richiesta:
 
 - **Netlify** e **Cloudflare**, che ospitano e distribuiscono il sito.
-- **jsDelivr**, solo nelle pagine con diagrammi o formule, perché da lì arrivano le librerie che li disegnano.
 - **YouTube** e gli altri servizi incorporati, solo nelle pagine che contengono un loro riquadro. Possono usare cookie propri.
 - **Disqus**, solo se premi "Mostra i commenti". Prima di quel momento non viene caricato niente. Disqus usa cookie propri.
 

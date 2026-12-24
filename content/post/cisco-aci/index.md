@@ -9,7 +9,7 @@ tags:
     - Cisco ACI
     - SDN
     - Data Center Networking
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## Introduction to Cisco ACI

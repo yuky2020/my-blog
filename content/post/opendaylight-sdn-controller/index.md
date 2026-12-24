@@ -9,7 +9,7 @@ tags:
     - OpenDaylight
     - SDN
     - SDN Controller
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## Introduction to OpenDaylight

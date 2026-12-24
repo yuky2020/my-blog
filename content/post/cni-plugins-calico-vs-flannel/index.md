@@ -11,7 +11,7 @@ tags:
     - Calico
     - Flannel
     - Kubernetes Networking
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## Introduction to CNI Plugins

@@ -10,7 +10,7 @@ tags:
     - API-Driven Networking
     - Network Automation
     - APIs
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## The Problem with Manual Configuration

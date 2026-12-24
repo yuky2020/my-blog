@@ -1,6 +1,6 @@
 ---
 title: "Linux Hardening in pratica: la serie"
-description: "Una serie in 25 capitoli per mettere in sicurezza un sistema Linux davvero, comando dopo comando: dal modello di permessi a SSH, sudo, PAM, systemd sandboxing, nftables, SELinux/AppArmor, auditd, LUKS, kernel hardening e CIS. Non teoria astratta ma configurazioni reali, con esempi che puoi copiare e verificare."
+description: "Una serie in 24 capitoli per mettere in sicurezza un sistema Linux davvero, comando dopo comando: dal modello di permessi a SSH, sudo, PAM, systemd sandboxing, nftables, SELinux/AppArmor, auditd, LUKS, kernel hardening e CIS. Non teoria astratta ma configurazioni reali, con esempi che puoi copiare e verificare."
 slug: "linux-hardening-la-serie"
 date: 2026-01-06T09:00:00+01:00
 lastmod: 2026-01-06T09:00:00+01:00

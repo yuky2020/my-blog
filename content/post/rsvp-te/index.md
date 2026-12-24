@@ -9,7 +9,7 @@ tags:
     - RSVP-TE
     - MPLS
     - Traffic Engineering
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## Introduction to RSVP-TE

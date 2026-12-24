@@ -1,6 +1,6 @@
 ---
 title: "Stampa 3D in pratica: la serie"
-description: "Dieci capitoli per passare dal modello all'oggetto stampato senza frustrazione: come funziona la FDM, l'anatomia della stampante, i materiali, lo slicing, il primo layer, la calibrazione, i supporti, la progettazione e il troubleshooting dei difetti. Pratica, non teoria."
+description: "Nove capitoli per passare dal modello all'oggetto stampato senza frustrazione: come funziona la FDM, l'anatomia della stampante, i materiali, lo slicing, il primo layer, la calibrazione, i supporti, la progettazione e il troubleshooting dei difetti. Pratica, non teoria."
 slug: "stampa-3d-la-serie"
 date: 2026-07-28T09:00:00+02:00
 lastmod: 2026-07-28T09:00:00+02:00
@@ -34,7 +34,7 @@ La stampa 3D è passata da hobby di nicchia a strumento in casa, in ufficio, in 
 salto tra "ho comprato una stampante" e "stampo ciò che voglio, bene, al primo tentativo" è pieno di
 frustrazioni: primo layer che non attacca, fili sottili ovunque, pezzi che si staccano, supporti
 impossibili da rimuovere. Quasi tutti questi problemi hanno una causa comprensibile e una soluzione
-precisa. Questa serie in **10 capitoli** è il percorso per capirle.
+precisa. Questa serie in **9 capitoli** è il percorso per capirle.
 
 ## L'ambito: FDM
 

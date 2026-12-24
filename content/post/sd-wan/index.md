@@ -9,7 +9,7 @@ tags:
     - SD-WAN
     - WAN
     - Networking
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## The Traditional WAN

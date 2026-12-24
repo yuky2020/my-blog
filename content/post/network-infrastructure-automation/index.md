@@ -11,7 +11,7 @@ tags:
     - Infrastructure as Code
     - IaC
     - DevOps
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## The Manual Toil of Traditional Network Management

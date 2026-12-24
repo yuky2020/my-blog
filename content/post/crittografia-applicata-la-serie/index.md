@@ -1,6 +1,6 @@
 ---
 title: "Crittografia applicata: la serie"
-description: "Dieci capitoli per capire la crittografia che usi ogni giorno senza accorgertene: cifratura simmetrica e AEAD, hashing, HMAC, password, chiavi asimmetriche, scambio di chiavi, firme, PKI e il futuro post-quantum. Pratica, non matematica fine a sé stessa."
+description: "Nove capitoli per capire la crittografia che usi ogni giorno senza accorgertene: cifratura simmetrica e AEAD, hashing, HMAC, password, chiavi asimmetriche, scambio di chiavi, firme, PKI e il futuro post-quantum. Pratica, non matematica fine a sé stessa."
 slug: "crittografia-applicata-la-serie"
 date: 2026-08-04T09:00:00+02:00
 lastmod: 2026-08-04T09:00:00+02:00
@@ -34,7 +34,7 @@ links:
 Usi la crittografia centinaia di volte al giorno senza pensarci: ogni sito in HTTPS, ogni messaggio
 cifrato, ogni password salvata, ogni aggiornamento firmato. Quando funziona è invisibile. Quando la si
 implementa male — ed è facile — i dati trapelano in silenzio, e nessun test funzionale se ne accorge.
-Questa serie in **10 capitoli** spiega la crittografia *applicata*: non le dimostrazioni matematiche,
+Questa serie in **9 capitoli** spiega la crittografia *applicata*: non le dimostrazioni matematiche,
 ma *quale* primitiva usare, *perché*, e quali errori evitare.
 
 ## La regola d'oro

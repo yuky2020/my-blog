@@ -9,7 +9,7 @@ tags:
     - Sustainable Networking
     - Green Networking
     - Energy Efficiency
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## The Environmental Impact of Networking

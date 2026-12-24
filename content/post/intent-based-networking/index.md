@@ -10,7 +10,7 @@ tags:
     - IBN
     - AI
     - Machine Learning
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## The Problem with Traditional Network Management

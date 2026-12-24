@@ -9,7 +9,7 @@ tags:
     - ETSI NFV
     - NFV
     - Network Virtualization
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## Introduction to ETSI NFV

@@ -9,7 +9,7 @@ tags:
     - OpenFlow
     - SDN
     - Networking Protocols
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## Introduction to OpenFlow

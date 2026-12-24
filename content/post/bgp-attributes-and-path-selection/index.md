@@ -9,7 +9,7 @@ tags:
     - BGP
     - BGP Attributes
     - BGP Path Selection
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## Introduction to BGP Attributes and Path Selection

@@ -9,6 +9,7 @@ tags:
     - WireGuard
     - VPN
     - Security
+image: "cover.png"
 ---
 
 ## Introduction

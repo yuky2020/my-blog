@@ -11,7 +11,7 @@ tags:
     - VPN
     - VPLS
     - VPWS
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## Introduction to MPLS L2VPN

@@ -1,6 +1,6 @@
 ---
 title: "Sicurezza Cloud in pratica: la serie"
-description: "Una serie in 20 capitoli sulla sicurezza del cloud, provider-agnostica ma con esempi concreti su AWS, Azure e GCP. Dal modello di responsabilità condivisa all'IAM, crittografia, rete, detection, postura, IaC, container, serverless, multi-account e incident response. Il percorso ordinato per mettere in sicurezza un ambiente cloud."
+description: "Una serie in 19 capitoli sulla sicurezza del cloud, provider-agnostica ma con esempi concreti su AWS, Azure e GCP. Dal modello di responsabilità condivisa all'IAM, crittografia, rete, detection, postura, IaC, container, serverless, multi-account e incident response. Il percorso ordinato per mettere in sicurezza un ambiente cloud."
 slug: "sicurezza-cloud-la-serie"
 date: 2026-06-16T09:00:00+02:00
 lastmod: 2026-06-16T09:00:00+02:00

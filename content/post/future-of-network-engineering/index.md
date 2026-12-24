@@ -9,7 +9,7 @@ tags:
     - Network Engineering
     - Careers
     - Future of Work
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## The Traditional Network Engineer

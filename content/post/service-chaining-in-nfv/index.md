@@ -9,7 +9,7 @@ tags:
     - Service Chaining
     - NFV
     - ETSI NFV
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## Introduction to Service Chaining

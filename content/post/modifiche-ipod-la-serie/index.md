@@ -1,6 +1,6 @@
 ---
 title: "Modifiche iPod: la serie"
-description: "Un iPod classico del 2007 oggi si trasforma in un lettore migliore di qualunque cosa esca di fabbrica: terabyte di musica su flash, batteria che dura giorni, firmware libero, audio pulito, Bluetooth. Questa serie in 12 capitoli ti porta dallo smontaggio alla mod più spinta, con i modelli giusti, gli attrezzi e le insidie che fanno fallire il primo tentativo."
+description: "Un iPod classico del 2007 oggi si trasforma in un lettore migliore di qualunque cosa esca di fabbrica: terabyte di musica su flash, batteria che dura giorni, firmware libero, audio pulito, Bluetooth. Questa serie in 11 capitoli ti porta dallo smontaggio alla mod più spinta, con i modelli giusti, gli attrezzi e le insidie che fanno fallire il primo tentativo."
 slug: "modifiche-ipod-la-serie"
 date: 2025-08-05T09:00:00+02:00
 lastmod: 2025-08-05T09:00:00+02:00

@@ -9,7 +9,7 @@ tags:
     - Quantum Networking
     - Quantum Computing
     - Quantum Cryptography
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## The Limitations of Classical Networking

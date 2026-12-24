@@ -10,7 +10,7 @@ tags:
     - AI
     - Automation
     - Network Management
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## Introduction to AIOps

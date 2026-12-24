@@ -10,7 +10,7 @@ tags:
     - Cloud-Native Networking
     - Kubernetes
     - Container
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## The Rise of Cloud-Native Applications

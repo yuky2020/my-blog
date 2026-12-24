@@ -10,7 +10,7 @@ tags:
     - NAT64
     - 6to4
     - IPv6 Transition
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## Introduction to IPv6 Transition Mechanisms

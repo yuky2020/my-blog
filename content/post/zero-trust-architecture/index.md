@@ -11,7 +11,7 @@ tags:
     - ZTA
     - Security
     - Network Security
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## The Flaw in the Castle-and-Moat Model

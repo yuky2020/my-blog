@@ -1,6 +1,6 @@
 ---
 title: "Zero Trust in pratica: la serie"
-description: "Una serie in 20 capitoli per capire e costruire lo Zero Trust davvero: dai cinque principi NIST all'identità come perimetro, ZTNA, microsegmentazione, mTLS, policy as code e migrazione. Mappa e ordine di lettura."
+description: "Una serie in 19 capitoli per capire e costruire lo Zero Trust davvero: dai cinque principi NIST all'identità come perimetro, ZTNA, microsegmentazione, mTLS, policy as code e migrazione. Mappa e ordine di lettura."
 slug: "zero-trust-la-serie"
 date: 2026-05-12T09:00:00+02:00
 lastmod: 2026-05-12T09:00:00+02:00
@@ -29,7 +29,7 @@ links:
 "Zero Trust" è diventato un termine di marketing: ogni prodotto lo promette, pochi lo spiegano. Ma
 sotto il rumore c'è un cambiamento di paradigma concreto e verificabile — smettere di fidarsi della
 rete e iniziare a verificare ogni accesso, sempre, in base all'identità e al contesto. Questa serie
-in 20 capitoli smonta il concetto nei suoi pezzi reali e mostra come si costruisce, con esempi di
+in 19 capitoli smonta il concetto nei suoi pezzi reali e mostra come si costruisce, con esempi di
 configurazione e laboratori riproducibili. È il seguito naturale del post introduttivo
 [Zero Trust Architecture]({{< relref "post/zero-trust-architecture" >}}).
 

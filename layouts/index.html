@@ -10,6 +10,27 @@
   </div>
 </section>
 
+<section class="largo percorsi" aria-labelledby="percorsi">
+  <h2 id="percorsi">Da dove comincio?</h2>
+  <div class="percorsi-griglia">
+    {{- range site.Data.percorsi }}
+    <div class="percorso" style="--c:{{ .colore | safeCSS }}">
+      <h3>{{ .titolo }}</h3>
+      <p>{{ .testo }}</p>
+      {{- $inizio := .inizio }}
+      {{- with site.GetPage (printf "/post/%s" $inizio) }}
+      <a class="primo" href="{{ .RelPermalink }}"><small>Inizia da qui, {{ .ReadingTime }} min</small><b>{{ .Title }}</b></a>
+      {{- else }}{{ errorf "percorsi.yaml: %s non esiste" $inizio }}{{ end }}
+      <ul>
+        {{- range $s := .poi }}{{ with site.GetPage (printf "/post/%s" $s) }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{- else }}{{ errorf "percorsi.yaml: %s non esiste" $s }}{{ end }}{{ end }}
+      </ul>
+    </div>
+    {{- end }}
+  </div>
+</section>
+
 <section class="largo presentazione">
   {{- with resources.Get "img/avatar.jpg" }}{{ $f := .Resize "680x q86" }}
   <span class="ritratto"><img src="{{ $f.RelPermalink }}" width="{{ $f.Width }}" height="{{ $f.Height }}" alt="Ritratto di Matteo Bianchi" loading="lazy"></span>{{ end }}

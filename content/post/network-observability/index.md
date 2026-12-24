@@ -9,7 +9,7 @@ tags:
     - Network Observability
     - Monitoring
     - AIOps
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## The Limitations of Traditional Network Monitoring

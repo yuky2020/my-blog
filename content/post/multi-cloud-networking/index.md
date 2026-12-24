@@ -10,7 +10,7 @@ tags:
     - Multi-Cloud
     - Cloud Networking
     - Hybrid Cloud
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## The Rise of Multi-Cloud

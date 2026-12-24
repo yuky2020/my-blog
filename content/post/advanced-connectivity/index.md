@@ -10,7 +10,7 @@ tags:
     - Wi-Fi 6
     - Wi-Fi 7
     - Wireless
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## The Evolution of Wireless

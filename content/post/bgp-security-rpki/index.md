@@ -10,7 +10,7 @@ tags:
     - BGP Security
     - RPKI
     - BGP
-image: "images/1.png"
+image: "cover.png"
 ---
 
 ## Introduction to BGP Security and RPKI
