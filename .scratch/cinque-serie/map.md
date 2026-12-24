@@ -1,6 +1,6 @@
 # Cinque serie (50 articoli) — mappa
 
-Status: scritte, da pubblicare
+Status: pubblicate il 24 dicembre 2026
 Richiesta dell'utente (2026-12-24): altri 50 articoli, "nuove serie", "cose che vanno di moda nel mondo tech e agenti in locale".
 
 - Agenti in casa (`agente-*`), Un modello sul tuo PC (`locale-*`), LLM smontati (`llm-*`),
