@@ -94,6 +94,7 @@ e il lavoro è in push sul repo.
 - [DNS cache poisoning e attacco Kaminsky](../../content/post/dns-cache-poisoning-kaminsky/index.md): TXID e porta sorgente come segreto di 32 bit, gare ripetibili con nomi inesistenti, probabilità di successo con KaTeX, scapy, randomizzazione, 0x20, DNS cookies, Unbound con validator e nftables, lab con soluzione (2026-12-22). Cover copiata da un altro post (`rsvg-convert` assente); build Hugo non verificata (hugo assente); URL esterni non verificabili da questa sessione, scelti tra fonti note.
 - [BFD sotto attacco](../../content/post/bfd-security-authentication/index.md): rilevamento guasti rapido, macchina a stati e T_detect con KaTeX, pacchetto Down forgiato con scapy, GTSM (RFC 5082) con nftables, autenticazione keyed SHA1, timer e dampening, lab FRRouting (2026-12-23).
 - [WireGuard mesh](../../content/post/wireguard-mesh-control-plane/index.md): cryptokey routing e AllowedIPs come identità, numero di tunnel con KaTeX, coordinatore compromesso che sottrae un IP, lista di peer firmata con `ssh-keygen -Y` e serial anti-rollback, nftables nella mesh, lab con soluzione (2026-12-23).
+- [Trasferimenti di zona DNS: AXFR, TSIG e XoT](../../content/post/dns-zone-transfer-axfr-tsig/index.md): AXFR aperto e secondario come anello debole, TSIG con KaTeX, chiave per coppia di server, XoT (RFC 9103), lab con soluzione provato su BIND 9.18 (2026-12-24).
 
 ## Not yet specified
 
