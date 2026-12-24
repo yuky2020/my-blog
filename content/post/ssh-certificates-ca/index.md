@@ -3,7 +3,7 @@ title: "SSH Certificates: autenticazione a breve vita senza authorized_keys da g
 description: "Le chiavi SSH statiche non scadono e non si possono revocare facilmente: ogni authorized_keys è un elenco da sincronizzare a mano su ogni host. Come funziona una CA SSH, come firmare certificati a breve vita e come eliminare la distribuzione delle chiavi."
 slug: "ssh-certificates-ca"
 date: 2026-11-11T09:00:00+02:00
-lastmod: 2026-11-11T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -22,7 +22,7 @@ image: "cover.png"
 toc: true
 math: false
 links:
-  - title: "OpenSSH — formato dei certificati (PROTOCOL.certkeys)"
+  - title: "OpenSSH — formato dei certificati (ssh-keygen, sezione CERTIFICATES)"
     description: La specifica ufficiale del formato dei certificati SSH, firma e campi critici/estensioni.
     website: https://man.openbsd.org/ssh-keygen#CERTIFICATES
   - title: "OpenSSH — manuale di ssh-keygen"
@@ -128,6 +128,10 @@ in `AuthorizedPrincipalsFile` e non scaduto. Non c'è più nessuna chiave static
 ruotare o cancellare host per host: il controllo di accesso si fa in un solo posto, al momento
 della firma.
 
+Due dettagli evitano di chiudersi fuori: il file in `/etc/ssh/principals/` deve esistere per **ogni** utente che entra con un
+certificato, e il file di `RevokedKeys` deve esistere ed essere leggibile, anche vuoto, altrimenti `sshd` rifiuta **tutte**
+le chiavi. E la scadenza vale per i nuovi accessi: una sessione già aperta resta aperta.
+
 `RevokedKeys` resta una rete di sicurezza per i casi in cui serve invalidare qualcosa *prima* della
 scadenza naturale — ad esempio la chiave stessa della CA, o un certificato con TTL anomalo emesso
 per errore — ma con TTL di poche ore l'uso quotidiano smette quasi del tutto di dipendere dalle
@@ -168,4 +172,4 @@ replicato su ogni host, a un'unica firma verificata localmente, con una scadenza
 che altrimenti richiederebbe revoca manuale. È lo stesso principio di [Zero Trust]({{< relref "post/zero-trust-i-cinque-principi" >}}):
 niente credenziale a lunga vita che, se sottratta, resta valida indefinitamente.
 
-**Prossimo nella serie:** … · [Torna alla roadmap]({{< relref "post/network-security-roadmap" >}})
+[Torna alla roadmap]({{< relref "post/network-security-roadmap" >}})

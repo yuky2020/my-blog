@@ -3,7 +3,7 @@ title: "TACACS+ e RADIUS: AAA per gli apparati di rete"
 description: "Come si autenticano e autorizzano gli amministratori di router e switch con TACACS+ e RADIUS: cosa cifrano davvero, perché la shared key è il vero perimetro, e come configurare AAA con fallback sicuro e accounting dei comandi."
 slug: "tacacs-radius-aaa-network-devices"
 date: 2026-11-26T09:00:00+02:00
-lastmod: 2026-11-26T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -79,7 +79,7 @@ Il punto debole comune a entrambi i protocolli è lo stesso: tutta la sicurezza 
 Due scenari concreti, entrambi senza bisogno di rompere alcuna crittografia:
 
 1. **Cattura su un segmento di gestione mal segmentato.** Se il traffico AAA passa su una VLAN raggiungibile da host non amministrativi (magari via un [port mirror mal configurato]({{< relref "post/network-tap-span-mirroring" >}})), chi lo osserva impara username, pattern degli attributi RADIUS e strutture TACACS+ anche senza recuperare la key, utile per pianificare un attacco successivo o un replay se la shared key è debole.
-2. **Blast-RADIUS (CVE-2024-3596).** Nel 2024 un gruppo di ricercatori ha pubblicato un attacco pratico contro RADIUS su UDP non protetto da RadSec: un attaccante *on-path* capace di generare collisioni MD5 può falsificare il `Response Authenticator` di un `Access-Accept`, trasformando un `Access-Reject` in un login accettato senza conoscere la shared key. È la prova che l'uso di MD5 in RADIUS non era solo un problema teorico, e ha spinto IETF e vendor a raccomandare con forza il passaggio a RadSec (RADIUS su TLS, RFC 6614) o a MACsec sul segmento di gestione.
+2. **Blast-RADIUS (CVE-2024-3596).** Nel 2024 un gruppo di ricercatori ha pubblicato un attacco pratico contro RADIUS su UDP non protetto da RadSec: un attaccante *on-path* capace di generare collisioni MD5 può falsificare il `Response Authenticator` di un `Access-Accept`, trasformando un `Access-Reject` in un login accettato senza conoscere la shared key. La prima correzione, da fare subito, è **pretendere l'attributo `Message-Authenticator`** in tutte le richieste e le risposte (client e server aggiornati lo permettono). È la prova che l'uso di MD5 in RADIUS non era solo un problema teorico, e ha spinto IETF e vendor a raccomandare con forza il passaggio a RadSec (RADIUS su TLS, RFC 6614) o a MACsec sul segmento di gestione.
 
 La difesa in entrambi i casi non è "patchare un bug": è non esporre mai il traffico AAA su una rete che un attaccante può osservare o posizionarsi in mezzo, e non riusare la stessa shared key su più dispositivi.
 
@@ -89,11 +89,11 @@ Prima regola: la gestione viaggia su una VLAN/VRF dedicata, mai sulla stessa ret
 
 Configurazione Cisco IOS con TACACS+ primario e fallback locale, autorizzazione dei comandi e accounting:
 
-```text {hl_lines=[1,2,8,9,13,14]}
+```text {hl_lines=[1,10,12,13,20]}
 aaa new-model
 tacacs server TACSRV1
  address ipv4 10.10.99.10
- key 7 <shared-key-lunga-e-unica>
+ key 6 <shared-key-cifrata>      ! il tipo 7 si decifra in un attimo
  timeout 3
 
 aaa group server tacacs+ ADMIN-AAA
@@ -108,15 +108,19 @@ aaa accounting exec default start-stop group ADMIN-AAA
 ! interfaccia di gestione isolata, solo verso il server AAA
 ip access-list standard MGMT-ONLY
  permit 10.10.99.0 0.0.0.255
+line vty 0 4
+ access-class MGMT-ONLY in
+ transport input ssh
 ```
 
 Per RADIUS, lo stesso principio vale lato server: `freeradius` con RadSec invece di UDP in chiaro quando il trasporto non è già protetto da una VPN o da MACsec dedicati alla gestione:
 
-```text {hl_lines=[2,3,4]}
+```text {hl_lines=[4,5,6]}
 listen {
     type = auth
     ipaddr = *
     port = 2083
+    proto = tcp
     tls {
         certdir = /etc/raddb/certs
         cert_file = ${certdir}/server.pem

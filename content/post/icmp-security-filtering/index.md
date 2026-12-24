@@ -3,7 +3,7 @@ title: "ICMP e sicurezza: filtrare senza rompere la rete"
 description: "Bloccare tutto l'ICMP è il riflesso condizionato di molti firewall, ma rompe Path MTU Discovery e IPv6. Come funziona ICMP, come viene abusato (ricognizione, tunnel, redirect) e come filtrarlo con nftables in modo selettivo."
 slug: "icmp-security-filtering"
 date: 2026-10-20T09:00:00+02:00
-lastmod: 2026-10-20T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -127,12 +127,15 @@ Poi il firewall filtra per tipo, lasciando passare ciò che serve alla rete e li
 table inet filter {
     chain input {
         type filter hook input priority 0; policy drop;
+        # prima di established: dal secondo ping in poi il flusso è già "stabilito"
+        icmp type echo-request limit rate over 5/second burst 10 packets drop
+        icmpv6 type echo-request limit rate over 5/second burst 10 packets drop
         ct state established,related accept
         icmp type { destination-unreachable, time-exceeded, parameter-problem } accept
-        icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem, nd-neighbor-solicit, nd-neighbor-advert } accept
+        icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem, nd-neighbor-solicit, nd-neighbor-advert, nd-router-advert } accept
         icmp type redirect drop
-        icmp type echo-request limit rate 5/second burst 10 packets accept
-        icmpv6 type echo-request limit rate 5/second burst 10 packets accept
+        icmp type echo-request accept
+        icmpv6 type echo-request accept
     }
 }
 ```
@@ -140,7 +143,7 @@ table inet filter {
 Le righe evidenziate sono il cuore del filtro: PMTUD e Neighbor Discovery restano funzionanti (RFC 4890),
 i redirect vengono scartati, e il `ping` è ammesso ma con un tetto che frena sweep e tunnel rumorosi.
 Per bloccare i tunnel più discreti si aggiunge un controllo sulla dimensione, ad esempio
-`meta length > 128 icmp type echo-request drop`, e si osservano i flussi con [Zeek]({{< relref "post/zeek-network-security-monitoring" >}}),
+`meta length > 128 icmp type echo-request drop` (anche questo prima di `established`), e si osservano i flussi con [Zeek]({{< relref "post/zeek-network-security-monitoring" >}}),
 che registra ogni echo in `conn.log` e permette di calcolare $\bar{p}$ per host.
 
 ## Lab
@@ -149,12 +152,12 @@ Con due container sulla stessa bridge (vedi [roadmap]({{< relref "post/network-s
 
 1. Sul target carica la policy nftables sopra. Da un altro container lancia `ping -c 20 -i 0.05 <target>`: quanti pacchetti passano?
 2. Prova `ping -s 1000 -c 3 <target>` con la regola `meta length > 128 ... drop` attiva: cosa succede?
-3. Abbassa la MTU del link del target (`ip link set eth0 mtu 1400`) e invia `ping -M do -s 1472 <target>`: quale messaggio ICMP ricevi e perché non dovresti bloccarlo?
+3. Metti un router Linux tra i due container, abbassa la MTU del suo link verso il target (`ip link set eth1 mtu 1400`) e invia `ping -M do -s 1472 <target>`: quale messaggio ICMP ricevi e perché non dovresti bloccarlo?
 
 {{< rawhtml >}}
 <details><summary>Soluzione</summary>
 <ol>
-<li>Con 20 pacchetti a intervalli di 50 ms (circa 20/s) il limite di 5/s con burst 10 scarta quelli in eccesso: passano circa 10-12 pacchetti, il resto va perso.</li>
+<li>Con 20 pacchetti a intervalli di 50 ms (circa 20/s) il limite di 5/s con burst 10 scarta quelli in eccesso: passano circa 15 pacchetti (i 10 del burst più 5 al secondo), il resto va perso.</li>
 <li>Un echo con 1000 byte di payload supera i 128 byte della regola e viene scartato: <code>ping</code> non riceve risposta. I ping standard da 56 byte (84 byte di pacchetto IP) continuano a passare.</li>
 <li>Con DF impostato e un pacchetto da 1500 byte su un link da 1400, il router risponde con <code>Frag needed and DF set (mtu 1400)</code>, ICMP tipo 3 code 4. È proprio il messaggio che alimenta PMTUD: se lo scarti, le connessioni con pacchetti grandi si bloccano.</li>
 </ol>

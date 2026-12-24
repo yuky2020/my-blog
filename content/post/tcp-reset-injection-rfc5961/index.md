@@ -3,7 +3,7 @@ title: "TCP RST injection e hijacking: finestre, ACK di sfida e RFC 5961"
 description: "Come un attaccante chiude o dirotta una connessione TCP senza vederla, quanti pacchetti servono per indovinare la finestra, e come challenge ACK, TCP-AO e filtri nftables restringono la superficie."
 slug: "tcp-reset-injection-rfc5961"
 date: 2026-11-12T09:00:00+02:00
-lastmod: 2026-11-12T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -99,7 +99,7 @@ Sul server si osserva la chiusura con `ss -tn state established '( dport = :4000
 
 ```bash
 # /etc/sysctl.d/90-tcp-robust.conf
-net.ipv4.tcp_challenge_ack_limit = 1000
+# tcp_challenge_ack_limit: non toccarlo. Nei kernel recenti il default è già "senza limite globale"
 net.ipv4.tcp_rfc1337 = 1
 net.ipv4.conf.all.rp_filter = 1
 ```
@@ -131,11 +131,11 @@ In un lab containerlab con due nodi e una sessione `nc` persistente tra loro:
 
 1. Avvia `nc -l 5000` sul server e `nc 10.0.0.1 5000` dal client; annota la quaterna con `ss -tni`.
 2. Da un terzo nodo lancia lo `sweep()` con `SPORT` e `DPORT` corretti. Quanti pacchetti servono prima del reset? Confrontalo con $N$.
-3. Abilita `tcp_challenge_ack_limit` e ripeti, osservando con `tcpdump -ni eth0 'tcp[tcpflags] & tcp-ack != 0'` i challenge ACK. Il reset ha ancora successo?
+3. Ripeti osservando con `tcpdump -ni eth0 'tcp[tcpflags] & tcp-ack != 0'` i challenge ACK. Il reset ha ancora successo?
 
 {{< rawhtml >}}
 <details><summary>Soluzione</summary>
-<p>Dopo 2) il reset arriva in media dopo circa $2^{32}/(2W)$ pacchetti (decine di migliaia con $W=65535$); il numero esatto varia perché il punto di partenza è casuale. Su un kernel moderno con RFC 5961 il passo 2 <em>non</em> chiude la sessione: il server risponde a ogni RST in finestra con un challenge ACK (limitato da <code>tcp_challenge_ack_limit</code>) e l'attaccante, che non vede il traffico, non può usarlo. Per riuscire dovrebbe indovinare il valore esatto, probabilità $2^{-32}$ per pacchetto. Il lab conferma che la sola protezione di RFC 5961 sposta l'attacco da "secondi" a "praticamente impossibile off-path", e che TCP-AO è comunque necessario contro attaccanti on-path.</p>
+<p>Dopo 2) il reset arriva in media dopo circa $2^{32}/(2W)$ pacchetti (decine di migliaia con $W=65535$); il numero esatto varia perché il punto di partenza è casuale. Su un kernel moderno con RFC 5961 il passo 2 <em>non</em> chiude la sessione: il server risponde a ogni RST in finestra con un challenge ACK e l'attaccante, che non vede il traffico, non può usarlo. Per riuscire dovrebbe indovinare il valore esatto, probabilità $2^{-32}$ per pacchetto. Il lab conferma che la sola protezione di RFC 5961 sposta l'attacco da "secondi" a "praticamente impossibile off-path", e che TCP-AO è comunque necessario contro attaccanti on-path.</p>
 </details>
 {{< /rawhtml >}}
 

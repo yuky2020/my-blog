@@ -3,7 +3,7 @@ title: "Un homelab per la sicurezza"
 description: "L'ambiente permanente dove rifare tutta la serie: containerlab per gli attacchi di rete, una VM OPNsense come firewall, Suricata e log centralizzati. Architettura, costi e primo avvio."
 slug: "building-a-security-homelab"
 date: 2026-10-06T09:00:00+02:00
-lastmod: 2026-10-06T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -89,7 +89,7 @@ flowchart TD
 Tutti i capitoli partono dalla stessa base, estesa di volta in volta. Il cuore è il file
 containerlab, qui con l'aggiunta delle VLAN per i capitoli 02-03:
 
-```yaml {hl_lines=[4,13,14]}
+```yaml {hl_lines=[4,10,11,12,13]}
 name: homelab-secnet
 topology:
   nodes:
@@ -106,7 +106,7 @@ topology:
 ```
 
 Le righe evidenziate sono i punti da personalizzare: lo switch OVS (riga 4), che va pre-creato, e i
-collegamenti (righe 13-14), che mappano ogni nodo a una porta nominata dello switch — gli stessi
+collegamenti (righe 10-13), che mappano ogni nodo a una porta nominata dello switch — gli stessi
 nomi che si usano per assegnare VLAN e trunk.
 
 ```bash

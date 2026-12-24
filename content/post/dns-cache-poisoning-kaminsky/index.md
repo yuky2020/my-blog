@@ -3,7 +3,7 @@ title: "DNS cache poisoning e attacco Kaminsky: avvelenare il resolver"
 description: "Come un attaccante off-path indovina il TXID e la porta sorgente per avvelenare la cache di un resolver, perché l'attacco Kaminsky lo rende ripetibile, e come si difende con randomizzazione, DNS cookies, 0x20 e DNSSEC, con lab e soluzione."
 slug: "dns-cache-poisoning-kaminsky"
 date: 2026-12-22T09:00:00+02:00
-lastmod: 2026-12-22T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -107,7 +107,7 @@ server:
     harden-referral-path: yes
     outgoing-port-avoid: "0-1023"
     outgoing-range: 4096          # tante porte sorgente
-    unwanted-reply-threshold: 10000   # difesa attiva: svuota la cache
+    unwanted-reply-threshold: 10000000   # difesa attiva: svuota la cache
     harden-dnssec-stripped: yes
     module-config: "validator iterator"
     auto-trust-anchor-file: "/var/lib/unbound/root.key"
@@ -115,9 +115,10 @@ server:
 
 La difesa definitiva resta **DNSSEC**: la risposta falsa non ha una firma valida, e il resolver validante la scarta indipendentemente da TXID e porta. Vanno poi chiusi i rimpalli: ricorsione solo per i client interni e rate limit.
 
-```bash {hl_lines=[3,4]}
+```bash {hl_lines=[4,5]}
 table inet filter {
   chain input {
+    type filter hook input priority 0; policy accept;
     iifname "eth0" udp dport 53 ip saddr != 10.0.0.0/8 drop
     iifname "eth0" tcp dport 53 ip saddr != 10.0.0.0/8 drop
     iifname "eth0" ct state established,related accept

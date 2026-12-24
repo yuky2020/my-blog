@@ -3,7 +3,7 @@ title: "Slowloris e slow HTTP: esaurire un server con poche connessioni lente"
 description: "Slowloris, R.U.D.Y. e Slow Read non saturano la banda ma i slot di connessione del server. Come funzionano, perché bastano poche centinaia di socket e come difendersi con timeout, limiti per IP e reverse proxy in NGINX, Apache e nftables."
 slug: "slowloris-slow-http-attacks"
 date: 2026-12-09T09:00:00+02:00
-lastmod: 2026-12-09T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -88,7 +88,7 @@ slowhttptest -c 500 -H -i 10 -r 100 -t GET -u http://lab.example/ -x 24 -p 3 -l 
 Durante il test, sul server si osserva lo stato delle connessioni:
 
 ```bash
-ss -tn state established '( dport = :80 )' | wc -l
+ss -tn state established '( sport = :80 )' | wc -l
 ```
 
 Un valore che cresce rapidamente verso il limite di `worker_connections` (o del `MaxRequestWorkers` di Apache), con pochissimo traffico in byte/s misurato da `vnstat` o `iftop`, è la firma tipica di uno slow HTTP attack: tante connessioni, nessuna banda.
@@ -110,20 +110,20 @@ Apache httpd usa `mod_reqtimeout`, disponibile di default dalla 2.2.15:
 
 In NGINX l'equivalente è una combinazione di timeout stretti e limite di connessioni per IP:
 
-```nginx {hl_lines=[3,4,8]}
+```nginx {hl_lines=[4,5,8]}
 http {
+    limit_conn_zone $binary_remote_addr zone=perip:10m;
     server {
         client_header_timeout 15s;   # tempo massimo per ricevere tutti gli header
-        client_body_timeout 15s;     # tempo massimo per ricevere il body
-        send_timeout 15s;            # tempo massimo per inviare la risposta al client
+        client_body_timeout 15s;     # pausa massima tra due letture del body
+        send_timeout 15s;            # pausa massima tra due scritture verso il client
 
-        limit_conn_zone $binary_remote_addr zone=perip:10m;
         limit_conn perip 20;         # max 20 connessioni simultanee per indirizzo
     }
 }
 ```
 
-NGINX legge l'intero set di header in un unico buffer prima di passare la richiesta allo stage successivo, quindi è nativamente molto più resistente a Slowloris puro di Apache in modalità prefork; resta comunque esposto a R.U.D.Y. e Slow Read senza i timeout su body e scrittura.
+NGINX legge l'intero set di header in un unico buffer prima di passare la richiesta allo stage successivo, quindi è nativamente molto più resistente a Slowloris puro di Apache in modalità prefork; resta comunque esposto a R.U.D.Y. e Slow Read. I timeout su body e scrittura misurano la *pausa* tra due operazioni, non la durata totale: chi manda un byte ogni 14 secondi li rispetta. Per questo il limite di connessioni per IP è parte della difesa, non un extra.
 
 A livello di rete, un reverse proxy o un load balancer davanti al server applicativo assorbe gran parte del problema: termina le connessioni lente con i propri timeout aggressivi e inoltra al backend solo richieste già complete. In più, `nftables` può limitare il numero di connessioni nuove per IP come primo filtro grezzo, prima ancora che raggiungano il livello applicativo:
 
@@ -131,7 +131,7 @@ A livello di rete, un reverse proxy o un load balancer davanti al server applica
 table inet filter {
     chain input {
         type filter hook input priority 0;
-        tcp dport 80 ct state new limit rate over 20/second burst 10 packets counter drop
+        tcp dport 80 ct state new meter lente { ip saddr limit rate over 20/second burst 10 packets } counter drop
     }
 }
 ```
@@ -151,4 +151,4 @@ Avvia un piccolo server HTTP di prova e misura quante connessioni sono necessari
 
 Slowloris e le sue varianti ricordano che un server ha sempre due limiti distinti: la banda che può ricevere e il numero di connessioni che può tenere in stato di attesa. I controlli basati solo sul traffico in byte/s non vedono questa seconda categoria di attacco, perché il traffico resta minimo per costruzione. La difesa efficace sposta il vincolo dal tempo totale di inattività al **ritmo minimo** richiesto per avanzare in ogni fase della richiesta, e usa un reverse proxy come primo filtro per non esporre il backend applicativo a connessioni che non completano mai il proprio turno.
 
-**Prossimo nella serie:** … · [Torna alla roadmap]({{< relref "post/network-security-roadmap" >}})
+[Torna alla roadmap]({{< relref "post/network-security-roadmap" >}})

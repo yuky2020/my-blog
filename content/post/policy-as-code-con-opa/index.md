@@ -3,7 +3,7 @@ title: "Policy as code con OPA"
 description: "Le policy di accesso scritte a parole o sparse nelle app non si verificano e non si versionano. Open Policy Agent le rende codice: un motore unico, un linguaggio (Rego), decisioni testabili. Come diventa il PDP dello Zero Trust."
 slug: "policy-as-code-con-opa"
 date: 2026-08-18T09:00:00+02:00
-lastmod: 2026-08-18T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -69,6 +69,8 @@ solo la domanda.
 ```rego
 # policy.rego — consenti solo il gruppo 'ordini-rw' a scrivere, da device conforme
 package authz
+
+import rego.v1   # non serve più da OPA 1.0 in poi
 
 default allow := false
 

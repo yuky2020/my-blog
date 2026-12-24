@@ -3,7 +3,7 @@ title: "MACsec: cifrare il layer 2 link per link con IEEE 802.1AE"
 description: "TLS e IPsec proteggono i dati end-to-end, ma lasciano scoperti i link tra switch. Come funziona MACsec (802.1AE), perché la sniffing su un cavo o un TAP è banale, e come configurarlo su Linux con ip macsec."
 slug: "macsec-layer2-encryption"
 date: 2026-11-02T09:00:00+02:00
-lastmod: 2026-11-02T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -118,7 +118,9 @@ Le righe evidenziate sono il nucleo: l'interfaccia con `encrypt on` (senza, MACs
 autenticazione), la SA di trasmissione con la sua chiave e la SA di ricezione per il peer. Su B si
 configurano le stesse chiavi con ruoli invertiti. Alcune note operative:
 
-- **Chiavi statiche non scalano e non ruotano**: usale solo per prove; in produzione 802.1X + MKA.
+- **Chiavi statiche non scalano e non ruotano**: usale solo per prove; in produzione 802.1X + MKA. C'è anche un
+  rischio crittografico: se dopo un riavvio il contatore riparte da `pn 1` con la stessa chiave, i nonce di AES-GCM si
+  ripetono e la protezione crolla.
 - Imposta `replay protect on window 0` se vuoi rifiutare ogni frame fuori ordine, al costo di
   compatibilità con switch che riordinano.
 - MACsec protegge il **singolo link**: dentro lo switch il traffico è in chiaro. Per proteggere un

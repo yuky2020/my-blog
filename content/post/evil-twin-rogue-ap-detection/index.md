@@ -3,7 +3,7 @@ title: "Evil twin e rogue AP: attaccare e rilevare i falsi access point Wi-Fi"
 description: "Come un access point clone con lo stesso SSID sottrae i client, perché la deauthentication funziona senza PMF, e come 802.11w, EAP-TLS con validazione del certificato e il WIDS ne riducono il rischio."
 slug: "evil-twin-rogue-ap-detection"
 date: 2026-12-04T09:00:00+02:00
-lastmod: 2026-12-04T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -115,9 +115,11 @@ network={
 
 **2. Protected Management Frames (802.11w).** Con `ieee80211w=2` (obbligatorio) le deauth e disassociation sono autenticate: i frame forgiati vengono scartati. Sul lato AP:
 
-```ini {hl_lines=[4,5]}
+```ini {hl_lines=[6,7]}
 interface=wlan0
 ssid=CorpWiFi
+wpa=2
+rsn_pairwise=CCMP
 wpa_key_mgmt=WPA-EAP-SHA256
 ieee80211w=2
 group_mgmt_cipher=AES-128-CMAC
@@ -130,7 +132,7 @@ auth_server_shared_secret=CAMBIAMI
 **3. Rilevamento (WIDS).** Un sensore passivo come Kismet segnala SSID aziendali visti con BSSID non in whitelist, o stesso BSSID con canale e vendor diversi, e picchi di deauth:
 
 ```bash
-kismet -c wlan1 --override wardrive
+kismet -c wlan1
 # alert tipici: DEAUTHFLOOD, BSSTIMESTAMP, APSPOOF
 ```
 

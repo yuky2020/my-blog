@@ -3,7 +3,7 @@ title: "Anatomia di un DDoS"
 description: "Volumetrici, di protocollo, applicativi: le tre famiglie di attacchi alla disponibilità. Perché l'amplificazione moltiplica la potenza di un attaccante, e cosa si può davvero mitigare da soli."
 slug: "ddos-anatomy-and-mitigation"
 date: 2026-09-15T09:00:00+02:00
-lastmod: 2026-09-15T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -119,9 +119,10 @@ assorbe l'attacco sulla propria rete. È un servizio, non una configurazione.
 Localmente, il rate limiting di nftables (dal [capitolo 04]({{< relref "post/stateful-firewalls-nftables" >}}))
 aiuta contro gli attacchi piccoli:
 
-```nftables {hl_lines=[3]}
+```nftables {hl_lines=[4]}
 table inet filter {
     chain input {
+        type filter hook input priority 0; policy accept;
         tcp dport 443 ct state new limit rate 50/second burst 100 packets accept
         tcp dport 443 ct state new drop     # oltre la soglia: scarta i nuovi SYN
     }
@@ -129,7 +130,9 @@ table inet filter {
 ```
 
 La riga evidenziata limita le **nuove** connessioni a 50/s: le connessioni già stabilite
-(`established`) non sono toccate, quindi gli utenti legittimi collegati continuano a lavorare.
+(`established`) non sono toccate, quindi gli utenti legittimi collegati continuano a lavorare. Il limite però è
+**globale**: durante un attacco i pochi posti disponibili li occupa soprattutto l'attaccante, e i nuovi
+utenti legittimi restano fuori. Un limite per IP sorgente aiuta, ma non contro sorgenti falsificate.
 
 ## Lab
 

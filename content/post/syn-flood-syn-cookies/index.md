@@ -3,7 +3,7 @@ title: "SYN flood e SYN cookies: difendere l'handshake TCP"
 description: "Come un attaccante esaurisce la backlog queue con SYN falsificati, perché i SYN cookies eliminano lo stato sul server e come configurare sysctl e nftables synproxy per proteggere un servizio esposto."
 slug: "syn-flood-syn-cookies"
 date: 2026-11-06T09:00:00+02:00
-lastmod: 2026-11-06T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -52,7 +52,7 @@ Per la legge di Little il numero medio di voci occupate è $N = \lambda T$, dove
 
 $$\lambda_{crit} = \frac{B}{T} = \frac{256}{63} \approx 4\ \text{SYN/s}$$
 
-Quattro pacchetti al secondo bastano a tenere fuori i client legittimi da un servizio con backlog 256. Non serve una botnet.
+Quattro pacchetti al secondo bastano a tenere fuori i client legittimi da un servizio con backlog 256 e senza SYN cookies. Non serve una botnet. (256 è un valore d'esempio: i sistemi attuali partono spesso da code più grandi e con i cookie attivi, ma il ragionamento è lo stesso.)
 
 ## Come funziona
 
@@ -143,4 +143,4 @@ In un laboratorio con due network namespace (`ip netns add`) o con [containerlab
 
 Il SYN flood funziona perché TCP alloca stato prima di autenticare il peer. I SYN cookies spostano quello stato nel pacchetto, synproxy lo sposta sul firewall, e il tuning dei timer allarga il margine. Nessuno dei tre ferma un attacco volumetrico: per quello serve la mitigazione a monte vista in [RTBH e Flowspec]({{< relref "post/rtbh-bgp-flowspec-ddos-mitigation" >}}), e il filtro dell'origine spoofata con [BCP 38]({{< relref "post/anti-spoofing-bcp38-urpf" >}}) toglie alla radice il presupposto dell'attacco.
 
-**Prossimo nella serie:** … · [Torna alla roadmap]({{< relref "post/network-security-roadmap" >}})
+[Torna alla roadmap]({{< relref "post/network-security-roadmap" >}})

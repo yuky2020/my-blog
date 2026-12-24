@@ -3,7 +3,7 @@ title: "Reti OT e ICS: Modbus/TCP, modello Purdue e segmentazione"
 description: "Perché Modbus/TCP non ha autenticazione, come un host nella rete di fabbrica può scrivere sui PLC, e come difendersi con zone e conduit (IEC 62443), DMZ industriale, nftables e regole Suricata, con lab e soluzione."
 slug: "ot-ics-modbus-segmentation"
 date: 2026-12-16T09:00:00+02:00
-lastmod: 2026-12-16T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -103,7 +103,7 @@ Il PLC risponde con l'eco della richiesta e accende la coil. Non c'è login da f
 
 ## La difesa
 
-**1. Zone e conduit con default-deny.** Il firewall di zona ammette solo i flussi della matrice di comunicazione: lo SCADA parla con i PLC su 502, gli HMI leggono, nient'altro. I PLC non devono avere alcuna uscita verso Internet o verso l'IT ([egress filtering]({{< relref "post/egress-filtering-data-exfiltration" >}})).
+**1. Zone e conduit con default-deny.** Il firewall di zona ammette solo i flussi della matrice di comunicazione: lo SCADA e gli HMI parlano con i PLC su 502, nient'altro. (A questo livello il firewall non distingue letture e scritture: per quello serve il punto 2.) I PLC non devono avere alcuna uscita verso Internet o verso l'IT ([egress filtering]({{< relref "post/egress-filtering-data-exfiltration" >}})).
 
 ```text {hl_lines=[8,9,10,11]}
 table inet ot_zone {
@@ -121,7 +121,7 @@ table inet ot_zone {
 }
 ```
 
-**2. Deep packet inspection sui conduit.** Un firewall L3/L4 non vede il function code. Suricata decodifica Modbus e permette di separare letture e scritture, ammettendo le scritture solo dal server SCADA:
+**2. Deep packet inspection sui conduit.** Un firewall L3/L4 non vede il function code. Suricata decodifica Modbus e permette di separare letture e scritture, segnalando quelle che non partono dal server SCADA. Le regole `alert` avvisano soltanto; per bloccare serve Suricata in linea con `drop`:
 
 ```bash {hl_lines=[2,3]}
 # /etc/suricata/rules/ot.rules

@@ -3,7 +3,7 @@ title: "Sicurezza IPv6: rogue Router Advertisement e RA Guard"
 description: "In IPv6 chiunque sul link può dichiararsi router con un solo pacchetto ICMPv6. Come funziona Neighbor Discovery, come si sfrutta un rogue RA con scapy e come si difende la rete con RA Guard, nftables su bridge e hardening degli host."
 slug: "ipv6-security-ra-guard"
 date: 2026-10-13T09:00:00+02:00
-lastmod: 2026-10-13T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -120,7 +120,7 @@ Le contromisure vanno applicate **in profondità**, dallo switch fino all'host.
 **1. RA Guard sullo switch (RFC 6105).** Le porte di accesso scartano gli RA in ingresso; solo le porte
 verso il router li possono inoltrare. Esempio in stile Cisco IOS:
 
-```text {hl_lines=[1,3,8,9]}
+```text {hl_lines=[2,5,8,10]}
 ipv6 nd raguard policy HOST-ONLY
  device-role host
 !
@@ -144,7 +144,6 @@ table bridge raguard {
     # le porte utente non possono comportarsi da router
     iifname "veth-user*" icmpv6 type { nd-router-advert, nd-redirect } \
         log prefix "RA-GUARD " counter drop
-    iifname "veth-user*" ip6 saddr != fe80::/10 icmpv6 type nd-neighbor-advert counter drop
   }
 }
 ```
@@ -162,7 +161,7 @@ sysctl -w net.ipv6.conf.all.accept_redirects=0
 ```
 
 **4. Visibilità.** Un RA che non viene dal MAC del tuo router è un evento da allertare: `ndpmon` o una regola
-[Suricata]({{< relref "post/ids-ips-suricata" >}}) su `icmpv6.type == 134` e i log di RA Guard verso il
+[Suricata]({{< relref "post/ids-ips-suricata" >}}) con `itype:134` e i log di RA Guard verso il
 [SIEM]({{< relref "post/siem-log-correlation" >}}). Per il quadro completo dei controlli sul primo hop vedi RFC 9099.
 
 ## Lab

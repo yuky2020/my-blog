@@ -3,7 +3,7 @@ title: "NTLM relay e SMB signing: quando l'autenticazione viene inoltrata a un a
 description: "Come funziona un attacco NTLM relay, perché l'hash catturato non serve da crackare, e come SMB signing, LDAP signing, channel binding e la riduzione di NTLM lo rendono inutile."
 slug: "ntlm-relay-smb-signing"
 date: 2026-12-03T09:00:00+02:00
-lastmod: 2026-12-03T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -46,7 +46,7 @@ NTLM scambia tre messaggi. Il server genera una challenge casuale di 8 byte $C$,
 
 $$R = \mathrm{HMAC\text{-}MD5}\big(K,\; C \,\Vert\, \text{blob}\big)$$
 
-Il server (o il domain controller, via Netlogon) ricalcola $R$ e confronta. Nulla in $R$ indica **chi** è il server finale. Un relay sfrutta proprio questo.
+Il server (o il domain controller, via Netlogon) ricalcola $R$ e confronta. Il *blob* di NTLMv2 può contenere il nome del server a cui il client crede di parlare, ma senza EPA o channel binding il bersaglio non lo controlla. Un relay sfrutta proprio questo.
 
 ```mermaid
 sequenceDiagram
@@ -116,7 +116,7 @@ Su Windows: *Microsoft network server: Digitally sign communications (always)* v
 
 **4. Togliere il vettore di cattura.** Se non c'è un avvelenatore di nomi, il relay non riceve vittime: disattivare LLMNR/NBT-NS come nell'[articolo precedente]({{< relref "post/llmnr-mdns-poisoning" >}}) e limitare i protocolli di coercizione.
 
-**5. Segmentare e filtrare.** I client non devono poter aprire connessioni SMB verso altri client: la [microsegmentazione]({{< relref "post/network-microsegmentation" >}}) trasforma un relay laterale in un traffico bloccato.
+**5. Segmentare e filtrare.** I client non devono poter aprire connessioni SMB verso altri client: la [microsegmentazione]({{< relref "post/network-microsegmentation" >}}) trasforma un relay laterale in un traffico bloccato. Attenzione: due host della stessa subnet si parlano senza passare dal router, quindi questa regola serve solo se il firewall fa da bridge tra loro. Altrimenti va messa sul firewall di ogni host, o si usa l'isolamento delle porte sullo switch.
 
 ```nft {hl_lines=[4]}
 table inet filter {

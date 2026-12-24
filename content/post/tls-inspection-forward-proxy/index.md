@@ -3,7 +3,7 @@ title: "TLS inspection: intercettare il traffico cifrato senza rompere la fiduci
 description: "Il 90% del traffico web è cifrato e un IDS non vede il payload. Come funziona un forward proxy con SSL bump (peek, splice, bump), i rischi della CA di intercettazione e una configurazione Squid con esclusioni per le categorie sensibili."
 slug: "tls-inspection-forward-proxy"
 date: 2026-10-26T09:00:00+02:00
-lastmod: 2026-10-26T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -123,10 +123,12 @@ ssl_bump stare all
 ssl_bump bump all
 ```
 
-Le righe evidenziate: `sslproxy_cert_error deny all` impedisce di nascondere errori del server reale (certificato
-scaduto, hostname errato); `peek` poi `splice` permette di decidere sull'SNI senza decifrare; `bump all` intercetta
-il resto. La CA va creata con `basicConstraints=CA:TRUE,pathlen:0` ed, se possibile, con `nameConstraints` (RFC 5280)
-che la limitano ai domini di cui l'azienda risponde. Per i client rimangono:
+Le righe evidenziate: `sslproxy_cert_error deny all` rende esplicito il comportamento predefinito di Squid, cioè
+rifiutare gli errori del server reale (certificato scaduto, hostname errato). Il pericolo è `allow all`, aggiunto spesso
+"per far funzionare" un sito; `peek` poi `splice` permette di decidere sull'SNI senza decifrare; `bump all` intercetta
+il resto. La CA va creata con `basicConstraints=CA:TRUE,pathlen:0` ed, se possibile, con `nameConstraints` (RFC 5280).
+Attenzione: questa CA deve firmare certificati per siti esterni, quindi non si può limitarla ai soli domini aziendali; si usano
+gli `excludedSubtrees` per vietarle i domini da non intercettare mai. Per i client rimangono:
 
 - distribuzione della CA via GPO/MDM, mai installata a mano;
 - policy interna e informativa ai dipendenti (obbligo legale in UE per il trattamento dei dati);
@@ -139,14 +141,14 @@ Con un container Squid, un client Linux e un sito di test:
 
 1. Genera la CA e configura Squid con `ssl_bump bump all`; installa `ca.crt` nel client e scarica un file con `curl`. Quale issuer vede `openssl s_client -connect example.org:443 -proxy 127.0.0.1:3128`?
 2. Aggiungi `ssl_bump splice` per `.bank.example`: cosa cambia nell'issuer per quel dominio?
-3. Servi dal sito di test un certificato scaduto con `bump all` e `sslproxy_cert_error` commentata: cosa vede il client? E con `deny all`?
+3. Servi dal sito di test un certificato scaduto con `bump all` e `sslproxy_cert_error allow all`: cosa vede il client? E con `deny all`?
 
 {{< rawhtml >}}
 <details><summary>Soluzione</summary>
 <ol>
 <li>L'issuer è <code>CN=Lab Interception CA</code>: il certificato visto dal client è forgiato dal proxy.</li>
 <li>Con splice il proxy non decifra e l'issuer torna quello reale (per esempio Let's Encrypt): nessuna ispezione, ma anche nessuna rottura di pinning.</li>
-<li>Con la direttiva commentata (o <code>allow all</code>) il proxy accetta il certificato scaduto e il client lo vede valido: è la vulnerabilità tipica. Con <code>deny all</code> il client riceve una pagina di errore generata da Squid.</li>
+<li>Con <code>allow all</code> il proxy accetta il certificato scaduto e il client lo vede valido: è la vulnerabilità tipica. Con <code>deny all</code>, o senza la direttiva, il client riceve una pagina di errore generata da Squid.</li>
 </ol>
 </details>
 {{< /rawhtml >}}

@@ -3,7 +3,7 @@ title: "VXLAN e EVPN: la sicurezza (mancante) degli overlay layer 2"
 description: "VXLAN estende la rete layer 2 sopra IP senza autenticazione né cifratura: VTEP spoofing, flood-and-learn come superficie d'attacco, e perché EVPN con BGP restringe cosa un VTEP può annunciare."
 slug: "vxlan-evpn-overlay-security"
 date: 2026-11-13T09:00:00+02:00
-lastmod: 2026-11-13T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -131,6 +131,9 @@ diversa nel principio da [BCP 38 / uRPF]({{< relref "post/anti-spoofing-bcp38-ur
 protocollo specifico. La seconda introduce un rate limit per contenere un flood BUM anche da un VTEP
 legittimo ma compromesso.
 
+L'allowlist si basa però sull'IP sorgente, che in UDP si può falsificare: funziona solo se la rete sottostante applica
+l'anti-spoofing, oppure se il traffico tra VTEP viaggia dentro IPsec o WireGuard.
+
 Il cambiamento strutturale è però sostituire il **flood-and-learn** con un control plane: **EVPN**
 ([RFC 7432](https://www.rfc-editor.org/rfc/rfc7432), applicato a VXLAN in
 [RFC 8365](https://www.rfc-editor.org/rfc/rfc8365)) distribuisce le associazioni MAC/IP↔VTEP via **BGP**,
@@ -140,7 +143,8 @@ autenticate (es. TCP-AO, vedi [TCP RST injection]({{< relref "post/tcp-reset-inj
 filtri sui prefissi annunciabili, e un operatore che sa esattamente quali route accettare da quale peer.
 Il traffico BUM residuo (soprattutto broadcast ARP) si riduce drasticamente perché EVPN può rispondere
 localmente alle richieste ARP/ND di cui conosce già la risposta (*ARP suppression*), invece di floodare
-l'intero VNI.
+l'intero VNI. EVPN mette ordine nel control plane, ma **non** autentica i singoli pacchetti VXLAN: su Linux va
+disattivato anche l'apprendimento dal traffico, con l'opzione `nolearning` sull'interfaccia.
 
 Dove l'underlay stesso attraversa un segmento non fidato (un link WAN tra data center), VXLAN va inoltre
 cifrato a livello di trasporto — IPsec sull'underlay o, su link diretti layer 2, [MACsec]({{< relref
@@ -166,11 +170,11 @@ da un terzo nodo "underlay" senza alcun filtro:
 associate all'IP del VTEP da cui è arrivato il frame che le conteneva: l'apprendimento è passivo, nessuna
 verifica sulla fonte.</li>
 <li>Il VTEP ricevente apprende la voce falsificata esattamente come una legittima: la FDB ora associa la
-MAC fabbricata al VTEP reale che per primo ha inviato quel VNI, e il traffico successivo verso quella MAC
-viene incapsulato verso l'IP reale del mittente del frame contraffatto (che può non essere il VTEP
-previsto, se l'IP esterno del pacchetto scapy è stato a sua volta falsificato).</li>
+MAC fabbricata all'IP sorgente <em>esterno</em> del pacchetto, qui <code>192.0.2.99</code>, e il traffico
+successivo verso quella MAC viene incapsulato verso quell'indirizzo, cioè verso l'attaccante.</li>
 <li>Con l'allowlist attiva, il frame proveniente dal nodo underlay (che non è nella lista degli indirizzi
-VTEP ammessi) viene scartato prima di raggiungere la porta 4789: la FDB non viene mai alterata. La difesa
+VTEP ammessi) viene scartato prima di raggiungere VXLAN: la FDB non viene alterata. Se però falsifica come sorgente l'IP di un VTEP
+ammesso, passa. La difesa
 agisce a livello di underlay, non dentro VXLAN.</li>
 </ol>
 </details>

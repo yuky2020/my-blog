@@ -3,7 +3,7 @@ title: "LLDP e CDP: i protocolli di discovery che raccontano la rete a chi ascol
 description: "CDP e LLDP annunciano modello, versione software, VLAN e IP di management a ogni porta. Come si sfruttano per la ricognizione e il VoIP hopping, e come limitarli su switch Cisco e host Linux."
 slug: "lldp-cdp-discovery-protocol-security"
 date: 2026-12-14T09:00:00+02:00
-lastmod: 2026-12-14T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -98,15 +98,14 @@ sendp([frame(i) for i in range(1000)], iface="eth0", inter=0.01)
 
 Il principio è lo stesso del [kernel hardening]({{< relref "post/kernel-hardening-sysctl" >}}): disattivare ciò che non serve, dove non serve. Sulle porte d'accesso verso utenti non c'è motivo di emettere LLDP/CDP; sulle porte verso telefoni sì, ma limitato.
 
-**Switch Cisco IOS:** protocolli spenti globalmente, riattivati solo sulle porte che servono.
+**Switch Cisco IOS:** CDP spento del tutto; LLDP acceso, ma muto sulle porte utente.
 
-```text {hl_lines=[1,2,6,7,11]}
+```text {hl_lines=[1,6,7]}
 no cdp run
-no lldp run
+lldp run
 !
 interface range GigabitEthernet1/0/1 - 40
  description ACCESS-UTENTI
- no cdp enable
  no lldp transmit
  no lldp receive
 !
@@ -116,7 +115,7 @@ interface GigabitEthernet1/0/48
  lldp receive
 ```
 
-(Per mantenere i telefoni, riattivare `lldp run` globale e lasciare `lldp transmit` solo sulle porte voce; verificare con `show lldp neighbors` e `show cdp neighbors`.)
+(Con `no lldp run` LLDP si spegne ovunque, uplink compresi: i comandi per porta non bastano a riaccenderlo. Se ci sono telefoni, lasciate `lldp transmit` e `lldp receive` anche sulle porte voce; verificate con `show lldp neighbors` e `show cdp neighbors`.)
 
 **Host Linux:** non annunciare più del necessario e non fidarsi dei frame ricevuti.
 

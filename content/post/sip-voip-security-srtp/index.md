@@ -3,7 +3,7 @@ title: "SIP e VoIP security: digest, toll fraud e SRTP"
 description: "Come si attaccano i server SIP (enumerazione, brute force del digest, toll fraud, flood di INVITE) e come si difendono con TLS, SRTP, rate limiting e policy in Kamailio e nftables, con lab e soluzione."
 slug: "sip-voip-security-srtp"
 date: 2026-12-18T09:00:00+02:00
-lastmod: 2026-12-18T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -96,7 +96,7 @@ Il punto debole sistematico è la differenza di risposta: se il server risponde 
 
 Quattro livelli: non esporre, autenticare bene, cifrare, limitare. Prima di tutto il firewall: SIP solo da trunk e client noti, e rate limit sui REGISTER.
 
-```bash {hl_lines=[3,4,8]}
+```bash {hl_lines=[8,9]}
 table inet voip {
   set trunk { type ipv4_addr; flags interval; elements = { 198.51.100.0/28 } }
   set sip_flood { type ipv4_addr; flags dynamic; size 65535; }
@@ -114,7 +114,7 @@ table inet voip {
 
 Poi il proxy. Kamailio con `pike` e `htable` per il ban, risposta uniforme anti-enumerazione e TLS obbligatorio:
 
-```cfg {hl_lines=[2,5,9]}
+```cfg {hl_lines=[3,5,6]}
 request_route {
     if (!is_method("REGISTER|INVITE|ACK|BYE|CANCEL")) { sl_send_reply("405", "Method Not Allowed"); exit; }
     if (!pike_check_req()) { xlog("L_WARN", "flood da $si\n"); exit; }
@@ -141,7 +141,7 @@ In un lab isolato (containerlab con due nodi, un Kamailio e un attaccante) esegu
 {{< rawhtml >}}
 <details><summary>Soluzione</summary>
 <p><strong>1.</strong> Permette di costruire la lista degli utenti validi, riducendo il brute force a un solo asse e facilitando phishing e attacchi mirati. Con risposta uniforme (sempre <code>401</code>) l'attaccante non distingue.</p>
-<p><strong>2.</strong> $T \approx 62^{10}/2/10^{10} \approx 4.2\times 10^{3}$ s, circa 70 minuti: lo spazio è grande, ma l'attacco è praticabile con una GPU farm. Con 16 caratteri casuali si passa a milioni di anni.</p>
+<p><strong>2.</strong> $T \approx 62^{10}/2/10^{10} \approx 4.2\times 10^{7}$ s, circa 1,3 anni con una sola GPU: ma con cento bastano cinque giorni. Con 16 caratteri casuali si passa a decine di miliardi di anni.</p>
 <p><strong>3.</strong> No: la chiave SRTP viaggia nell'SDP, quindi chi sniffa il signaling la ottiene e decifra il media. SDES richiede TLS; altrimenti serve DTLS-SRTP.</p>
 </details>
 {{< /rawhtml >}}

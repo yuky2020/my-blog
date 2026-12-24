@@ -3,7 +3,7 @@ title: "Microsegmentazione nello Zero Trust"
 description: "Assumere la breccia significa contenere chi è già dentro. La microsegmentazione porta il PEP fino al singolo workload: ogni carico parla solo con ciò che gli serve, per identità e non per IP. Come ferma il movimento laterale."
 slug: "microsegmentazione-nello-zero-trust"
 date: 2026-06-23T09:00:00+02:00
-lastmod: 2026-06-23T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -73,9 +73,8 @@ parlare con chi, mTLS prova che è davvero quel chi.
 ## Default deny: il punto di partenza
 
 Come nell'approfondimento dedicato, la microsegmentazione funziona solo partendo da **nega tutto** e
-aprendo le sole rotte necessarie — l'opposto del
-[firewall perimetrale]({{< relref "post/stateful-firewalls-nftables" >}}) "apri tutto e blocca le
-minacce note". Nel linguaggio PDP/PEP: il PEP davanti a ogni workload nega per default e consente
+aprendo le sole rotte necessarie — l'opposto di una rete interna in cui,
+superato il [firewall perimetrale]({{< relref "post/stateful-firewalls-nftables" >}}), tutto parla con tutto. Nel linguaggio PDP/PEP: il PEP davanti a ogni workload nega per default e consente
 solo ciò che il PDP autorizza esplicitamente.
 
 ## Il prerequisito: conoscere i flussi

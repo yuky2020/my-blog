@@ -3,7 +3,7 @@ title: "Web Application Firewall e OWASP CRS: filtrare HTTP dove il firewall di 
 description: "Un firewall stateful vede porte e flussi, non il contenuto di una richiesta HTTP. Come funziona un WAF, come si fa passare una SQL injection, come configurare ModSecurity/Coraza con OWASP Core Rule Set e come funziona l'anomaly scoring."
 slug: "web-application-firewall-owasp-crs"
 date: 2026-10-16T09:00:00+02:00
-lastmod: 2026-10-16T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -112,7 +112,7 @@ SecAuditLog /var/log/modsec_audit.json
 SecAuditLogFormat JSON
 
 # crs-setup.conf
-SecAction "id:900110,phase:1,pass,nolog,\
+SecAction "id:900110,phase:1,pass,t:none,nolog,\
   setvar:tx.inbound_anomaly_score_threshold=5,\
   setvar:tx.blocking_paranoia_level=1"
 Include /etc/crs/rules/*.conf
@@ -122,6 +122,7 @@ Il rollout corretto è graduale: parti con `SecRuleEngine DetectionOnly`, leggi 
 scrivi le **esclusioni** per i falsi positivi (un editor WYSIWYG che invia HTML legittimo scatterà), poi passa a `On`.
 
 ```apache
+# va caricata PRIMA di "Include /etc/crs/rules/*.conf", altrimenti non ha effetto
 # esclusione mirata: il campo "body" dell'editor non va controllato dalla regola XSS 941100
 SecRule REQUEST_URI "@beginsWith /admin/post" \
   "id:1001,phase:1,pass,nolog,\

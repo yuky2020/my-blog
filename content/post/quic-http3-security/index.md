@@ -3,7 +3,7 @@ title: "QUIC e HTTP/3: cosa cambia per firewall, IDS e amplificazione"
 description: "Come funziona QUIC su UDP, perché il suo handshake cifrato rende ciechi i controlli tradizionali, come l'anti-amplification limit e il Retry token proteggono dallo spoofing e come gestire UDP/443 con nginx e nftables."
 slug: "quic-http3-security"
 date: 2026-11-10T09:00:00+02:00
-lastmod: 2026-11-10T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -111,22 +111,23 @@ server {
 
 Lato rete la scelta è politica. Se l'ispezione TLS è un requisito, si blocca UDP/443 in uscita: i browser ripiegano su TCP in pochi istanti. Se HTTP/3 è accettato, lo si limita per sorgente e lo si tratta come traffico cifrato opaco:
 
-```bash {hl_lines=[4,9]}
+```bash {hl_lines=[4,10]}
 table inet filter {
     chain forward {
         type filter hook forward priority 0; policy drop;
-        iifname "lan" udp dport 443 reject with icmp port-unreachable comment "policy: solo TCP via proxy"
+        iifname "lan" udp dport 443 reject with icmpx type port-unreachable comment "policy: solo TCP via proxy"
         ct state established,related accept
     }
     chain input {
         type filter hook input priority 0; policy drop;
-        udp dport 443 meter quic_flood { ip saddr limit rate over 50/second } drop
+        ct state established,related accept
+        udp dport 443 ct state new meter quic_flood { ip saddr limit rate over 50/second } drop
         udp dport 443 accept
     }
 }
 ```
 
-Il `reject` (invece di `drop`) evita il timeout: il browser capisce subito che UDP non passa e usa TCP. Il rate limit per sorgente non sostituisce il Retry, ma lo affianca. Per il rilevamento, un IDS come [Suricata]({{< relref "post/ids-ips-suricata" >}}) decifra gli Initial e può applicare regole sull'SNI; per il resto serve visibilità sull'endpoint, come previsto dal [Zero Trust]({{< relref "post/zero-trust-architecture" >}}).
+Il `reject` (invece di `drop`) evita il timeout: l'errore arriva subito e il browser può passare a TCP senza attendere. Il rate limit conta solo i flussi **nuovi**: contare ogni pacchetto rallenterebbe i download legittimi. Non sostituisce il Retry, ma lo affianca. Per il rilevamento, un IDS come [Suricata]({{< relref "post/ids-ips-suricata" >}}) decifra gli Initial e può applicare regole sull'SNI; per il resto serve visibilità sull'endpoint, come previsto dal [Zero Trust]({{< relref "post/zero-trust-architecture" >}}).
 
 ## Lab
 

@@ -3,7 +3,7 @@ title: "TLS fingerprinting con JA3 e JA4: riconoscere il client senza decifrare"
 description: "Il ClientHello TLS viaggia in chiaro e rivela quale libreria lo ha generato. Come funzionano JA3 e JA4, perché la randomizzazione delle estensioni ha rotto JA3, come imitare un browser e come usare gli hash in Zeek e Suricata per individuare malware e C2 cifrati."
 slug: "tls-fingerprinting-ja3-ja4"
 date: 2026-12-10T09:00:00+02:00
-lastmod: 2026-12-10T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -131,7 +131,7 @@ Esercizio: in un lab con due VM, genera traffico verso lo stesso sito con `curl`
 {{< rawhtml >}}
 <details><summary>Soluzione</summary>
 
-<p>(1) Con un Chrome recente il JA3 cambia quasi a ogni connessione (la permutazione delle estensioni è casuale), quindi si osservano fino a 10 hash diversi su 10 connessioni; con Firefox, che non permuta, l'hash è stabile. (2) Il JA4 resta identico su tutte le connessioni perché suite ed estensioni sono ordinate prima dell'hash: è proprio il motivo per cui JA4 è preferibile. (3) Di solito l'<strong>ALPN</strong> e il numero di suite: <code>curl</code> offre <code>h2,http/1.1</code> e molte suite moderne, mentre <code>urllib</code> non offre ALPN per HTTP/2 e usa la lista di default di OpenSSL, per cui il prefisso leggibile di JA4 (<code>t13d..h1</code> contro <code>..h2</code>) li separa a colpo d'occhio.</p>
+<p>(1) Con un Chrome recente il JA3 cambia quasi a ogni connessione (la permutazione delle estensioni è casuale), quindi si osservano fino a 10 hash diversi su 10 connessioni; con <code>curl</code>, che non permuta, l'hash è stabile. (2) Il JA4 resta identico su tutte le connessioni perché suite ed estensioni sono ordinate prima dell'hash: è proprio il motivo per cui JA4 è preferibile. (3) Di solito l'<strong>ALPN</strong> e il numero di suite: <code>curl</code> offre <code>h2,http/1.1</code> e molte suite moderne, mentre <code>urllib</code> non offre ALPN per HTTP/2 e usa la lista di default di OpenSSL, per cui il prefisso leggibile di JA4 (<code>t13d..h1</code> contro <code>..h2</code>) li separa a colpo d'occhio.</p>
 </details>
 {{< /rawhtml >}}
 
@@ -139,4 +139,4 @@ Esercizio: in un lab con due VM, genera traffico verso lo stesso sito con `curl`
 
 Il fingerprinting TLS è una delle poche fonti di visibilità che sopravvivono alla cifratura: costa poco, è passivo e si integra con Zeek e Suricata. Ma è una firma dichiarata dal client, quindi imitabile; l'ordine delle estensioni ha già fatto invecchiare JA3, e JA4 è più robusto proprio perché normalizza ciò che il client può variare a piacere. Usalo come segnale di contesto in una pipeline di detection, mai come unico criterio di blocco.
 
-**Prossimo nella serie:** … · [Torna alla roadmap]({{< relref "post/network-security-roadmap" >}})
+[Torna alla roadmap]({{< relref "post/network-security-roadmap" >}})

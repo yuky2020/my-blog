@@ -3,7 +3,7 @@ title: "Control plane protection: CoPP, infrastructure ACL e GTSM"
 description: "Un router può inoltrare milioni di pacchetti al secondo e crollare sotto poche migliaia indirizzati a lui. Come funziona la separazione tra data plane e control plane, come si abusa della CPU del router e come difenderla con policing, ACL di infrastruttura e GTSM."
 slug: "control-plane-policing"
 date: 2026-10-29T09:00:00+02:00
-lastmod: 2026-10-29T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -109,19 +109,23 @@ attaccante remoto non può quindi aprire o disturbare la sessione.
 
 **3. CoPP.** Policing per classe del traffico verso la CPU. L'equivalente su un router Linux, in nftables:
 
-```bash {hl_lines=[8,9,12,13]}
+```bash {hl_lines=[7,8,9,12]}
 table inet cp {
   set peers { type ipv4_addr; elements = { 198.51.100.2 } }
 
   chain input {
     type filter hook input priority 0; policy drop;
+    # questi due controlli stanno prima di established, altrimenti varrebbero solo per il primo pacchetto
+    tcp dport 179 ip ttl != 255 drop                      # GTSM
+    tcp sport 179 ip ttl != 255 drop
+    icmp type echo-request limit rate over 10/second burst 20 packets drop
     ct state established,related accept
     iif lo accept
     ip saddr @peers tcp dport 179 ip ttl 255 accept       # BGP: solo peer, solo TTL 255 (GTSM)
     ip saddr @peers tcp sport 179 ip ttl 255 accept
     ip saddr 10.0.0.0/24 tcp dport 22 ct state new limit rate 5/minute burst 10 packets accept
-    icmp type echo-request limit rate 10/second burst 20 packets accept   # ICMP: tetto sostenuto
-    ip protocol ospf ip ttl 1 accept
+    icmp type echo-request accept                         # già limitato sopra
+    ip protocol 89 ip ttl 1 accept                        # OSPF
     counter drop comment "tutto il resto verso il router"
   }
 }
@@ -139,7 +143,7 @@ Con containerlab, due router Linux `r1` e `r2` con una sessione BGP (FRR) e un h
 
 1. Applica la policy sopra su `r1`, poi lancia da `atk` il SYN flood verso la porta 179 di `r1`. La
    sessione BGP tra `r1` e `r2` resta su? Perché?
-2. Togli la regola con `ip ttl 255` e riprova il flood da `atk`, che è a due hop: cosa cambia?
+2. Togli i controlli sul TTL e riprova il flood da `atk`, che è a due hop: cosa cambia?
 3. Con $b = 20$ e $r = 10$, quanti echo-request al massimo passano in 5 secondi?
 
 {{< rawhtml >}}

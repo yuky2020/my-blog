@@ -3,7 +3,7 @@ title: "SSL stripping e HSTS: impedire il downgrade da HTTPS a HTTP"
 description: "Come un attaccante in posizione man-in-the-middle declassa le connessioni HTTPS a HTTP prima che TLS inizi, perché HSTS e la preload list chiudono la finestra del primo accesso e come configurarli su nginx."
 slug: "hsts-ssl-stripping"
 date: 2026-11-09T09:00:00+02:00
-lastmod: 2026-11-09T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -95,7 +95,7 @@ Se `Location:` punta a `https://` il redirect è ancora manipolabile; se non c'�
 
 Su nginx l'header va emesso solo su HTTPS e con `always`, così è presente anche sulle risposte di errore. Il listener 80 fa soltanto il redirect:
 
-```nginx {hl_lines=[10,11]}
+```nginx {hl_lines=[11,12]}
 server {
     listen 80;
     server_name example.com www.example.com;
@@ -103,7 +103,8 @@ server {
 }
 
 server {
-    listen 443 ssl http2;
+    listen 443 ssl;
+    http2 on;
     server_name example.com;
     add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
     ssl_protocols TLSv1.2 TLSv1.3;

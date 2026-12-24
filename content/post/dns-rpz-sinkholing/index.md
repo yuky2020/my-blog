@@ -3,7 +3,7 @@ title: "DNS RPZ e sinkholing: bloccare le minacce al momento della risoluzione"
 description: "Il DNS è il primo passo di quasi ogni attacco: bloccarlo lì costa poco. Come funzionano le Response Policy Zone, come scrivere regole RPZ in BIND e Unbound, cosa si può fare con un sinkhole e quali sono i limiti (DoH, IP letterali, DNSSEC)."
 slug: "dns-rpz-sinkholing"
 date: 2026-12-02T09:00:00+02:00
-lastmod: 2026-12-02T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -160,10 +160,9 @@ rpz:
     zonefile: "/etc/unbound/rpz.local.zone"
     rpz-log: yes
     rpz-log-name: "rpz-local"
-    rpz-action-override: nxdomain
 ```
 
-`respip` va **prima** di `validator` nella `module-config`, altrimenti le regole non vengono valutate. `rpz-log: yes` produce una riga per ogni blocco: è il segnale da inviare al [SIEM]({{< relref "post/siem-log-correlation" >}}).
+`rpz-action-override: nxdomain` esiste, ma qui non va messo: forzerebbe `NXDOMAIN` su tutte le regole, annullando sinkhole ed eccezioni. `respip` va **prima** di `validator` nella `module-config`, altrimenti le regole non vengono valutate. `rpz-log: yes` produce una riga per ogni blocco: è il segnale da inviare al [SIEM]({{< relref "post/siem-log-correlation" >}}).
 
 ### Chiudere le vie di fuga
 

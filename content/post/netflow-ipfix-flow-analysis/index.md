@@ -3,7 +3,7 @@ title: "NetFlow e IPFIX: rilevare attacchi dai flow record"
 description: "Quando non puoi (o non vuoi) catturare ogni pacchetto, i flow record raccontano chi parla con chi, quanto e per quanto tempo. Come funzionano esportatori e collector, cosa si vede con nfdump e come campionamento e timeout cambiano ciò che puoi rilevare."
 slug: "netflow-ipfix-flow-analysis"
 date: 2026-12-01T09:00:00+02:00
-lastmod: 2026-12-01T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -111,7 +111,7 @@ Un indicatore robusto per il beaconing è la regolarità: se $t_i$ sono gli ista
 
 ## La difesa
 
-Tre mosse: esportare ovunque serva, scegliere timeout e sampling coerenti con ciò che vuoi vedere, trasformare le query in allarmi. Esportazione da un router Linux con nftables non ne ha bisogno, ma il collector va protetto: UDP non autenticato è falsificabile, quindi si accettano record solo dagli exporter noti.
+Tre mosse: esportare ovunque serva, scegliere timeout e sampling coerenti con ciò che vuoi vedere, trasformare le query in allarmi. Il collector va protetto: l'esportazione viaggia su UDP senza autenticazione, quindi è falsificabile. Si accettano record solo dagli exporter noti.
 
 ```text {hl_lines=[3,4,7]}
 table inet flowcollector {

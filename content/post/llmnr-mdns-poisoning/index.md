@@ -3,7 +3,7 @@ title: "LLMNR, mDNS e NBT-NS poisoning: quando il fallback del DNS lavora per l'
 description: "Come funzionano i protocolli di name resolution multicast, come un host sulla stessa LAN risponde per primo e raccoglie hash NetNTLMv2, e come disabilitarli, filtrarli e rilevarli."
 slug: "llmnr-mdns-poisoning"
 date: 2026-11-16T09:00:00+02:00
-lastmod: 2026-11-16T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -98,7 +98,7 @@ MulticastDNS=no
 DNSSEC=allow-downgrade
 ```
 
-**2. Rendere inutile l'hash catturato.** SMB signing obbligatorio e, dove possibile, disabilitare NTLM a favore di Kerberos; senza relay l'hash resta soltanto attaccabile offline, con password lunghe diventa impraticabile.
+**2. Rendere inutile l'hash catturato.** SMB signing obbligatorio e, dove possibile, disabilitare NTLM a favore di Kerberos. La firma SMB protegge solo SMB: contro il relay verso LDAP e HTTP servono anche LDAP signing e channel binding. Senza relay l'hash resta soltanto attaccabile offline, con password lunghe diventa impraticabile.
 
 **3. Filtrare e segmentare.** I pacchetti multicast restano nel link, ma un host non deve parlarli se non li usa. Su un server Linux:
 
@@ -119,7 +119,8 @@ Le [VLAN piccole]({{< relref "post/network-microsegmentation" >}}) riducono chi 
 
 ```bash
 # canary: una query LLMNR per un nome che non esiste; una risposta = avvelenamento
-resolvectl query --legend=no canary-$RANDOM.local || true
+# (un nome senza punti: quelli in .local usano mDNS; va lanciata da un host di prova con LLMNR attivo)
+resolvectl query --legend=no --protocol=llmnr canary-$RANDOM || true
 ```
 
 ## Lab

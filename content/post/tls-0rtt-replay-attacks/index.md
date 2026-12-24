@@ -134,4 +134,4 @@ Il backend legge `Early-Data: 1` e per i metodi non sicuri risponde `425 Too Ear
 
 Lo 0-RTT è un compromesso esplicito: si risparmia un round trip e si rinuncia a replay protection e forward secrecy per quel primo volo. Va usato per risorse idempotenti, con l'header `Early-Data` propagato al backend e `425` come rete di sicurezza. Per le altre protezioni del canale vedi [forward secrecy]({{< relref "post/scambio-chiavi-forward-secrecy" >}}) e [HSTS]({{< relref "post/hsts-ssl-stripping" >}}).
 
-**Prossimo nella serie:** … · [Torna alla roadmap]({{< relref "post/network-security-roadmap" >}})
+[Torna alla roadmap]({{< relref "post/network-security-roadmap" >}})

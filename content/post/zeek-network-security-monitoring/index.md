@@ -3,7 +3,7 @@ title: "Zeek e Network Security Monitoring: dai pacchetti ai log che raccontano 
 description: "Un IDS cerca firme, Zeek descrive cosa è successo. Come funziona l'event engine, quali log produce (conn.log, dns.log, ssl.log), come scrivere uno script per rilevare il beaconing di un C2 e come alimentare il SIEM."
 slug: "zeek-network-security-monitoring"
 date: 2026-10-15T09:00:00+02:00
-lastmod: 2026-10-15T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -169,7 +169,7 @@ event connection_state_remove(c: connection)
 Le righe evidenziate sono quelle che contano: la tabella con `&create_expire` (la memoria è limitata, senza
 scadenza lo stato crescerebbe all'infinito), il calcolo di $CV$, la `NOTICE` e la soppressione degli alert
 duplicati con `$suppress_for`. Caricalo da `local.zeek` con `@load ./beacon` e inoltra `notice.log` al
-SIEM. Zeek ha già pacchetti maturi per questo (vedi `zkg` nel link sopra): in produzione conviene partire da lì
+SIEM. Zeek ha già pacchetti maturi per questo (si installano con `zkg`): in produzione conviene partire da lì
 e usare lo script come base didattica.
 
 Tre accorgimenti operativi:

@@ -29,7 +29,7 @@ links:
 
 ## Perché conta
 
-Dopo 19 capitoli, la tentazione è pensare che lo Zero Trust sia un progetto gigantesco da fare tutto
+Dopo tanti capitoli, la tentazione è pensare che lo Zero Trust sia un progetto gigantesco da fare tutto
 insieme — e proprio questa idea è il primo motivo per cui i progetti falliscono. Lo Zero Trust non si
 compra e non si accende: **si costruisce per gradi**, sopra l'infrastruttura che già avete, dando
 valore a ogni passo. Questo capitolo mette insieme la serie in un percorso: come misurare dove siete,
@@ -135,5 +135,5 @@ Migrare a Zero Trust significa muoversi lungo un continuum di maturità, per fas
 subito, costruendo sull'infrastruttura esistente — mai in un big bang, mai comprando una scatola. Si
 parte dall'identità forte, si guadagna visibilità, si sostituisce la VPN, si segmenta, si proteggono
 workload e dati. Gli errori che lo affondano sono noti ed evitabili. E non finisce: lo Zero Trust è un
-programma che si rivaluta come rivaluta gli accessi. Qui si chiude la serie — venti capitoli dal
+programma che si rivaluta come rivaluta gli accessi. Qui si chiude la serie — diciannove capitoli dal
 principio alla pratica — ma per la vostra rete è il punto di partenza.

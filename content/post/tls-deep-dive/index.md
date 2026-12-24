@@ -147,7 +147,8 @@ scelta dei cifrari, che sono già tutti robusti.
    server interno.
 2. Avviate un server TLS 1.3 (`openssl s_server`) e collegatevi con `openssl s_client`.
 3. Osservate con quale `key_share` e cifrario si conclude l'handshake.
-4. Provate a forzare `-tls1_1`: il server deve rifiutare.
+4. Provate a forzare `-tls1_1`: il server deve rifiutare. (Sui sistemi recenti può essere già il client a rifiutarsi: in quel caso il
+   test non dice nulla sul server.)
 
 {{< rawhtml >}}
 <details>

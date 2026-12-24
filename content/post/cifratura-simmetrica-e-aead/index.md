@@ -3,7 +3,7 @@ title: "Cifratura simmetrica e AEAD"
 description: "AES è ovunque, ma 'usare AES' non basta: la modalità operativa decide tutto. Perché ECB è rotto, perché un nonce riusato in GCM è catastrofico e perché oggi la risposta giusta è quasi sempre una sola — AEAD, cifratura e autenticazione in un colpo solo."
 slug: "cifratura-simmetrica-e-aead"
 date: 2026-08-11T09:00:00+02:00
-lastmod: 2026-08-11T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Cryptography
@@ -61,6 +61,9 @@ cifratura unica anche con la stessa chiave e lo stesso testo. La regola ferrea:
 
 Riusare un nonce rompe la sicurezza in modi gravi e specifici per modalità — in GCM, come vedremo, è
 catastrofico. Il nonce non è segreto (viaggia in chiaro col messaggio), ma deve essere *unico*.
+
+Due precisazioni: l'IV di CBC deve essere anche **imprevedibile**, quindi casuale; e con i nonce casuali da 96 bit di GCM
+conviene cambiare chiave prima di $2^{32}$ messaggi, per tenere trascurabile il rischio di una ripetizione.
 
 ## AEAD: cifrare e autenticare insieme
 

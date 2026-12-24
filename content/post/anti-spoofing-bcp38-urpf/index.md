@@ -3,7 +3,7 @@ title: "Anti-spoofing: BCP 38, uRPF e il filtraggio degli indirizzi sorgente"
 description: "Senza controllo sull'indirizzo sorgente, chiunque può fingersi qualcun altro: è il carburante di reflection e DDoS. Come funzionano ingress filtering (BCP 38) e Unicast Reverse Path Forwarding, come si verifica lo spoofing e come configurarli con nftables, Linux e Cisco."
 slug: "anti-spoofing-bcp38-urpf"
 date: 2026-10-23T09:00:00+02:00
-lastmod: 2026-10-23T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -118,7 +118,7 @@ table inet antispoof {
         iifname "wan0" ip saddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } counter drop
         iifname "wan0" ip saddr @bogons4 counter drop
         # il LAN-side deve uscire solo con il proprio prefisso (BCP 38)
-        iifname "lan0" ip saddr != 10.10.0.0/24 counter drop
+        iifname "lan0" ip saddr != { 0.0.0.0, 10.10.0.0/24 } counter drop   # 0.0.0.0: richieste DHCP
         iifname "wan0" ip saddr 203.0.113.0/24 counter drop
     }
 }

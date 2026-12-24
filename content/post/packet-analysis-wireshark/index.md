@@ -3,7 +3,7 @@ title: "Analisi dei pacchetti con Wireshark"
 description: "Dentro un file pcap c'è la verità su cosa è successo in rete. Un metodo per leggere una cattura, i filtri che contano, e come ritrovare ARP spoofing, port scan e DNS poisoning nei byte."
 slug: "packet-analysis-wireshark"
 date: 2026-09-29T09:00:00+02:00
-lastmod: 2026-09-29T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -149,7 +149,7 @@ Mettiamo insieme il metodo su una cattura prodotta nel lab durante un ARP spoofi
 2. Fermate la cattura e apritela in Wireshark.
 3. Applicate il metodo in cinque passi e scrivete una conclusione in tre righe: chi, cosa, con
    quale prova.
-4. Rifatelo per un secondo attacco, senza sapere in anticipo quale: alleno il riconoscimento.
+4. Rifatelo per un secondo attacco, senza sapere in anticipo quale: allena il riconoscimento.
 
 {{< rawhtml >}}
 <details>

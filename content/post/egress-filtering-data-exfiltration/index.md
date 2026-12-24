@@ -3,7 +3,7 @@ title: "Egress filtering: fermare l'esfiltrazione prima che esca dalla rete"
 description: "Quasi tutti i firewall proteggono l'ingresso e lasciano uscire tutto. Perché il traffico in uscita è il punto di controllo più sottovalutato, come si esfiltra un dato anche con poche porte aperte e come si costruisce una policy default-deny con nftables, proxy esplicito e log di flusso."
 slug: "egress-filtering-data-exfiltration"
 date: 2026-11-18T09:00:00+02:00
-lastmod: 2026-11-18T09:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Security
     - Networking
@@ -72,7 +72,7 @@ tempo minimo di esfiltrazione è
 $$T_{exfil} = \frac{8\,S}{B}$$
 
 Un database da 50 GB a 100 Mbit/s esce in circa 67 minuti. Ma un attaccante paziente può restare sotto
-soglia: con un canale a $B = 8$ kbit/s, tipico di un tunnel DNS o ICMP, lo stesso dato richiede oltre
+soglia: con un canale a $B = 8$ kbit/s, tipico di un tunnel DNS o ICMP, lo stesso dato richiede circa
 580 giorni, quindi l'obiettivo non è solo bloccare ma **rendere lo stealth antieconomico**.
 
 ## L'attacco
@@ -102,7 +102,7 @@ Per questo la regola corretta è **per destinazione e per ruolo**, non per porta
 Base: policy `drop` in uscita sulla chain `output` (host) o `forward` (gateway), poi si apre solo ciò
 che serve. Esempio per un server applicativo:
 
-```nft {hl_lines=[3,6,7,8,9,10]}
+```nft {hl_lines=[3,6,7,10,11,12]}
 table inet egress {
     set dns_ok  { type ipv4_addr; elements = { 10.0.0.53 } }
     chain output {
@@ -110,9 +110,11 @@ table inet egress {
         ct state established,related accept
         oifname "lo" accept
         ip daddr @dns_ok udp dport 53 accept
+        ip daddr @dns_ok tcp dport 53 accept      # risposte grandi
+        icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } accept   # serve a IPv6 sul link
         ip daddr 10.0.0.8 tcp dport 3128 accept   # proxy esplicito
         ip daddr 10.0.0.123 udp dport 123 accept  # NTP interno
-        log prefix "EGRESS-DROP " level info limit rate 5/second drop
+        limit rate 5/second log prefix "EGRESS-DROP " level info   # il resto lo scarta la policy
     }
 }
 ```
@@ -141,7 +143,7 @@ mentre Suricata o Zeek sul gateway riconoscono tunnel SOCKS o SSH verso destinaz
 
 Obiettivo: verificare che la policy blocchi tre canali di esfiltrazione.
 
-1. In una VM carica la tabella `egress` sopra, con un server `nc -l 4444` su un'altra macchina.
+1. In una VM carica la tabella `egress` sopra, con un server `nc -l 53` su un'altra macchina (nell'esempio, `198.51.100.7`).
 2. Prova: `nc 198.51.100.7 53`, `curl https://example.org`, `dig @8.8.8.8 example.org`.
 3. Leggi i drop con `journalctl -k | grep EGRESS-DROP` e spiega quale regola ha agito su ciascuno.
 

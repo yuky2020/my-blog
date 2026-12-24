@@ -12,3 +12,5 @@ Status: pubblicati il 24 dicembre 2026
 - "Esegui" su tutti e dieci i capitoli di "Cosa succede quando". Il codice si estrae con `textContent`: `innerText` raddoppia le righe evidenziate.
 - Riviste per intero le serie iPod, Linux hardening e Sicurezza cloud. Controllati tutti i link esterni degli articoli precedenti al 20 dicembre.
 - Nei file di configurazione i commenti vanno su righe proprie: systemd, auditd, redis.conf, journald e dnf non li accettano a fine riga.
+- Riviste per intero anche Crittografia, Zero Trust, DevSecOps e Network Security. Le regole nftables complete si validano con `unshare -rn nft -c -f file`; i limiti sugli echo ICMP vanno prima di `ct state established`.
+- Su questo PC Cloudflare Gateway ispeziona il TLS: i certificati visti con `openssl s_client` non sono quelli veri del sito.
