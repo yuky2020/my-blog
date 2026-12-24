@@ -118,7 +118,8 @@ Tre cose da notare:
 - `fragola` sono **due pezzi**. Il modello riceve `[24, 18]`. In quei due numeri non c'è scritto quante "a" contengono: può solo
   averlo imparato a memoria.
 - `mattina` non c'era nel testo, c'era `mattino`. Eppure si taglia bene, perché `mattin` era frequente.
-- `strawberry` finisce in **otto pezzi**. Il nostro vocabolario è italiano, e per lui l'inglese è un codice strano.
+- `strawberry` finisce in **otto pezzi**. Il nostro vocabolario è italiano, e per lui l'inglese è un codice strano. Quelli
+  veri conoscono molti più pezzi e la tagliano in pochi blocchi, ma il problema resta: le singole "r" non si vedono.
 
 ## L'ultimo punto costa soldi
 

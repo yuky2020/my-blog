@@ -31,7 +31,7 @@ Con il telefono succede una cosa diversa. Dura mezzo secondo, e il negozio alla 
 
 ## Un gettone e una firma
 
-Quando aggiungete la carta al telefono, la banca o il circuito gli assegnano un **gettone**: un numero che somiglia a quello della carta ma vale solo su quel dispositivo. Insieme arriva una chiave segreta, custodita in una zona protetta.
+Quando aggiungete la carta al telefono, la banca o il circuito le assegnano un **gettone**: un numero che somiglia a quello della carta ma vale solo su quel dispositivo. Insieme arriva una chiave segreta, custodita in una zona protetta.
 
 Alla cassa il lettore manda l'importo e un numero a caso, la *sfida*. Il telefono risponde con una firma calcolata su tutto.
 
@@ -112,6 +112,7 @@ Il ladro ha in mano il messaggio completo, e non ci fa niente. Ripeterlo non fun
 
 - **Il telefono sbloccato.** La firma dice che il telefono ha accettato, non che siete stati voi. Per questo prima chiede il volto, il dito o il codice.
 - **La distanza.** Due complici possono fare da ponte radio tra il vostro telefono e una cassa lontana. Si chiama *relay*: la firma è vera, è il posto a essere sbagliato.
+- **La carta di plastica fa metà del lavoro.** Anche il suo chip firma ogni pagamento, quindi ripetere il messaggio non funziona. Al lettore però comunica il numero vero, non un gettone.
 - **La spesa si vede lo stesso.** Il negozio non sa il numero della carta, ma la banca sa dove, quando e quanto.
 
 {{< rawhtml >}}

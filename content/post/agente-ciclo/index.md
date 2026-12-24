@@ -56,7 +56,7 @@ parola in più di un `while True`.
 **L'errore è un risultato.** Se il file non esiste, il programma non deve morire. Deve dirlo al modello, che al
 giro dopo può correggersi. È il motivo per cui un agente sembra "ragionare" sugli sbagli: glieli raccontiamo.
 
-**L'elenco è chiuso.** Il modello può solo nominare strumenti che esistono. Il potere di un agente non sta nel
+**L'elenco è chiuso.** Il modello può chiedere quello che vuole, anche uno strumento inventato. Il programma esegue solo quelli in elenco, e per gli altri risponde con un errore. Il potere di un agente non sta nel
 modello, sta in quell'elenco. Se non c'è `cancella`, non cancella.
 
 ## Lab
@@ -117,9 +117,18 @@ Devi comprare 3 cose: latte, pane, uova.
 Per farne uno vero basta riscrivere la funzione `modello`, in modo che spedisca i messaggi a un modello in
 locale e ne legga la risposta. Il ciclo resta identico.
 
-Provate a chiedere un file che non c'è: cambiate `spesa.txt` in `spese.txt`. L'agente non esplode, e nella
-conversazione compare l'errore. Il nostro modello finto non sa che farsene. Uno vero, di solito, rilegge
-l'elenco e ritenta.
+Provate a chiedere un file che non c'è: cambiate `spesa.txt` in `spese.txt`. L'agente non esplode: l'errore
+entra nella conversazione come un risultato qualsiasi. Il nostro modello finto però non lo capisce, e lo legge
+come se fosse la lista:
+
+```text
+Devi comprare 9 cose: errore:, [Errno, 2], No, such, file, or, directory:, ...
+```
+
+Uno vero, di solito, rilegge l'elenco e ritenta. Il ciclo è lo stesso, la differenza la fa chi decide.
+
+Un avvertimento prima di dargli file veri: `leggi` accetta qualunque percorso, anche fuori dalla cartella. Come si
+chiude quella porta è nel [capitolo sulla gabbia]({{< relref "post/agente-gabbia" >}}).
 
 {{< rawhtml >}}
 <details>

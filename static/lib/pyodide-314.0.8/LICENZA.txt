@@ -1,0 +1,4 @@
+Pyodide 314.0.8, licenza MPL-2.0.
+Sorgenti: https://github.com/pyodide/pyodide
+Testo della licenza: https://www.mozilla.org/MPL/2.0/
+File presi dal pacchetto npm "pyodide", con impronta verificata.

@@ -3,7 +3,7 @@ title: "Attacchi a livello 2: ARP spoofing, MAC flooding e DHCP starvation"
 description: "Chi controlla lo strato 2 legge e modifica tutto il traffico sopra di sé. I tre attacchi classici della LAN, come funzionano nel lab e come li ferma uno switch gestito."
 slug: "layer2-attacks-arp-spoofing"
 date: 2026-08-04T09:00:00+02:00
-lastmod: 2026-08-04T09:00:00+02:00
+lastmod: 2026-12-24T17:00:00+01:00
 categories:
     - Security
     - Networking
@@ -37,8 +37,8 @@ più alto dopo la rete ospiti era la T2: un dispositivo già dentro la LAN che s
 traffico. Qui la rendiamo concreta.
 
 Lo strato 2 è quello che quasi nessuno guarda. Un firewall perimetrale non vede cosa succede
-_dentro_ la LAN, e i protocolli di livello 2 — ARP, DHCP — sono nati negli anni '80 senza nessuna
-autenticazione. Chi riesce a collegarsi a una porta dello switch può, con pochi pacchetti,
+_dentro_ la LAN, e i protocolli su cui si regge una LAN sono nati senza nessuna autenticazione: ARP è
+del 1982, DHCP del 1993. Chi riesce a collegarsi a una porta dello switch può, con pochi pacchetti,
 diventare l'uomo nel mezzo tra due macchine che si credono sole.
 
 Tutti gli esempi girano nel lab containerlab descritto nella
@@ -150,18 +150,30 @@ glielo chiedono spontaneamente.
 Tutte e tre le difese stanno sullo switch, non sugli host. Su uno switch gestito si attivano con
 tre funzioni che lavorano insieme.
 
-```text {hl_lines=[2,5,8]}
-! port security: limita quanti MAC può imparare una porta -> blocca il MAC flooding
-switchport port-security maximum 2
-switchport port-security violation restrict
+```text {hl_lines=[2,5,9,14,15]}
 ! DHCP snooping: solo le porte "trust" possono ospitare un server DHCP -> blocca il rogue DHCP
 ip dhcp snooping
 ip dhcp snooping vlan 10
 ! Dynamic ARP Inspection: verifica le reply ARP contro la tabella di DHCP snooping -> blocca l'ARP spoofing
 ip arp inspection vlan 10
+!
+! porte degli utenti: port security limita i MAC per porta -> blocca il MAC flooding
+interface range GigabitEthernet1/0/1 - 24
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+! porta verso il server DHCP e gli altri switch
+interface GigabitEthernet1/0/48
+ ip dhcp snooping trust
+ ip arp inspection trust
 ```
 
-Le tre righe evidenziate sono il cuore: **port-security** tappa il MAC flooding, **DHCP snooping**
+Due righe si dimenticano spesso. `switchport port-security` da sola: senza, i limiti sono scritti ma **non
+attivi**. E `trust` sulla porta che va verso il server DHCP: senza, lo switch scarta anche le risposte buone e
+nessuno riceve più un indirizzo. Chi usa un IP fisso, poi, non compare nella tabella di DHCP snooping: per DAI
+serve una voce statica.
+
+Il ruolo di ciascuna: **port-security** tappa il MAC flooding, **DHCP snooping**
 decide da quali porte può arrivare un'offerta DHCP, e **Dynamic ARP Inspection (DAI)** usa proprio
 la tabella costruita da DHCP snooping per scartare le reply ARP che non combaciano.
 
@@ -190,6 +202,9 @@ il cambio di MAC, ma è un allarme, non una difesa: non impedisce l'attacco.</p>
 {{< /rawhtml >}}
 
 ## Conclusione
+
+Tutto questo riguarda IPv4. IPv6 non usa ARP ma ha problemi simili, con difese proprie: sono in
+[Sicurezza IPv6 e RA Guard]({{< relref "post/ipv6-security-ra-guard" >}}).
 
 I tre attacchi condividono la stessa radice: a livello 2 nessuno verifica l'identità. La difesa
 non sta nel rendere "più sicuri" gli host, ma nel dare allo switch il compito di controllare chi

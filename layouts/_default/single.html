@@ -48,6 +48,9 @@
 <aside class="largo blocco"><h2 class="titolo">{{ if $serie }}Altri articoli{{ else }}Continua da qui{{ end }}</h2><ul class="righe">{{ range . }}{{ partial "riga.html" . }}{{ end }}</ul></aside>
 {{ end }}{{ end }}
 {{ if findRE `\$|\\\(` .Plain 1 }}{{ partial "katex.html" . }}{{ end }}
+{{ if .Params.esegui }}
+{{ $w := resources.Get "js/python-worker.js" | fingerprint }}{{ $e := resources.Get "js/esegui.js" | minify | fingerprint }}<script defer src="{{ $e.RelPermalink }}" data-worker="{{ $w.RelPermalink }}" integrity="{{ $e.Data.Integrity }}"></script>
+{{ end }}
 {{ if .Store.Get "hasMermaid" }}
 {{ $js := resources.Get "js/diagrammi.js" | minify | fingerprint }}<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
 {{ end }}

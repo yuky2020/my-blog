@@ -17,6 +17,7 @@ keywords:
     - "orologi"
 image: "cover.png"
 toc: true
+esegui: true
 links:
   - title: "GPS"
     description: "La spiegazione interattiva di Bartosz Ciechanowski, con modelli da ruotare."
@@ -49,7 +50,9 @@ La soluzione è elegante. L'errore dell'orologio è lo stesso per tutti i satell
 
 ## Lab
 
-Quattro satelliti in posizioni verosimili, un telefono dalle parti di Roma con l'orologio avanti di un millisecondo. Si parte dal centro della Terra e si corregge il tiro. Salvate come `satelliti.py`:
+Qui sotto il codice gira davvero: premete **Esegui**, e Python parte nel vostro browser senza installare niente. Con **Modifica** potete cambiare i numeri.
+
+Quattro satelliti in posizioni verosimili, un telefono dalle parti di Roma con l'orologio avanti di un millisecondo. Si parte dal centro della Terra e si corregge il tiro. Se preferite il vostro computer, salvate come `satelliti.py`:
 
 ```python
 from math import dist
@@ -95,7 +98,7 @@ print(f"tre satelliti, orologio creduto giusto: errore {dist(posizione(3), VERO)
 print(f"un milionesimo di secondo vale {C / 1e6 * 1000:.0f} metri")
 ```
 
-Eseguitelo con `python3 satelliti.py`:
+Il risultato, uguale a quello di `python3 satelliti.py`:
 
 ```text
 quattro satelliti:
@@ -111,10 +114,16 @@ un milionesimo di secondo vale 300 metri
 
 Partendo da oltre seimila chilometri di distanza, in quattro giri l'errore scende sotto i dieci centimetri. In più il telefono ha scoperto l'ora esatta. Fidandosi del proprio orologio, invece, finisce **a 317 chilometri**.
 
+### Provate a romperlo
+
+- **Un orologio pessimo.** Mettete `RITARDO = 1`, un secondo intero. Con quattro satelliti la posizione resta giusta: l'errore finisce tutto nella quarta incognita.
+- **Un altro posto.** Cambiate `VERO` con le coordinate di un altro punto, per esempio `(4201.0, 172.0, 4780.0)`, dalle parti di Parigi.
+
 ## Il mondo vero disturba
 
 - **L'aria rallenta il segnale.** L'atmosfera aggiunge metri di errore, e i telefoni recenti ne tolgono una parte ascoltando due frequenze.
 - **I palazzi fanno eco.** In una via stretta il segnale rimbalza e la strada sembra più lunga. Ecco perché il puntino salta sul marciapiede opposto.
+- **All'inizio è lento.** Per sapere dove sono i satelliti bisogna ascoltarli per una trentina di secondi. I telefoni barano: scaricano le orbite da internet, e per questo il puntino compare subito.
 - **Einstein presenta il conto.** Gli orologi in orbita corrono più dei nostri di circa 38 milionesimi di secondo al giorno. Senza correzione, l'errore crescerebbe di chilometri ogni giorno.
 
 {{< rawhtml >}}
