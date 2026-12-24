@@ -5,6 +5,9 @@ rssFullContent = true
 description = "Reti, sicurezza e crittografia: appunti, serie e laboratori di Matteo Bianchi."
 license = "CC BY-NC-SA 4.0"
 
+# Nome della pagina Ko-fi (ko-fi.com/NOME). Vuoto = nessun pulsante.
+kofi = ""
+
 # Pubblicità: resta spenta finché i due campi sono vuoti.
 # editore = codice "pub-..." di AdSense, spazio = numero dell'unità pubblicitaria.
 # Per togliere l'annuncio da un articolo: "pubblicita: false" nel front matter.

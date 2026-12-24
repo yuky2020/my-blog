@@ -30,6 +30,7 @@
     <h2>Per approfondire</h2>
     <ul class="fonti">{{ range . }}<li><a href="{{ .website }}" rel="noopener">{{ .title }}</a>{{ with .description }}<span>{{ . }}</span>{{ end }}</li>{{ end }}</ul>
     {{ end }}
+    {{ if and $post (not $capitoli) }}{{ partial "sostieni.html" . }}{{ end }}
     {{ with .GetTerms "tags" }}<p class="etichette">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</p>{{ end }}
     {{ if and $post (ne .Params.comments false) }}
     <div class="commenti"><div id="disqus_thread"></div><button class="bottone" type="button" id="commenti" data-disqus="{{ site.Config.Services.Disqus.Shortname }}">Mostra i commenti (Disqus)</button></div>

@@ -164,6 +164,7 @@ dt{color:var(--segno);font:400 15px/1.85 var(--mono)}
 .vicini a{--t:18px;display:flex;flex-direction:column;gap:10px;padding:24px 28px;background:var(--piano);text-decoration:none;clip-path:polygon(0 0,calc(100% - var(--t)) 0,100% var(--t),100% 100%,var(--t) 100%,0 calc(100% - var(--t)))}
 .vicini small{font:400 14px/1.4 var(--mono);color:var(--quieto)}.vicini b{font:800 1.2rem/1.25 var(--mono);letter-spacing:-.035em}
 .vicini .dopo{grid-column:2;background:var(--ciano);color:var(--notte)}.vicini .dopo small{color:inherit}.vicini a:is(:hover,:focus-visible){background:var(--rosa);color:var(--notte)}.vicini a:hover small{color:inherit}
+.testo .sostieni{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;margin-top:48px;padding:24px 28px;background:var(--piano);border-left:3px solid var(--segno)}.sostieni p{flex:1 1 280px}.sostieni .bottone:hover{color:var(--fondo)}
 .annuncio{min-height:280px;padding-block:14px;border-block:1px solid var(--filo)}.annuncio small{display:block;margin-bottom:8px;font:400 13px/1.4 var(--mono);color:var(--quieto)}
 @supports(animation-timeline:scroll()){.pagina .testata::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:linear-gradient(90deg,var(--accento),var(--segno));transform:scaleX(0);transform-origin:0;animation:lettura linear;animation-timeline:scroll(root)}}
 @keyframes lettura{to{transform:scaleX(1)}}
