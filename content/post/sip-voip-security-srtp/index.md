@@ -94,7 +94,7 @@ Il punto debole sistematico è la differenza di risposta: se il server risponde 
 
 ## La difesa
 
-Quattro livelli: non esporre, autenticare bene, cifrare, limitare. Prima di tutto il firewall: SIP solo da trunk e client noti, e rate limit sui REGISTER.
+Quattro livelli: non esporre, autenticare bene, cifrare, limitare. Prima di tutto il firewall: SIP in chiaro solo dai trunk noti, SIP su TLS aperto ai client con un limite di nuove connessioni per indirizzo. Il firewall non distingue i REGISTER: quelli li limita il proxy.
 
 ```bash {hl_lines=[8,9]}
 table inet voip {
@@ -112,7 +112,7 @@ table inet voip {
 }
 ```
 
-Poi il proxy. Kamailio con `pike` e `htable` per il ban, risposta uniforme anti-enumerazione e TLS obbligatorio:
+Poi il proxy. Kamailio con `pike` contro i flood e una risposta uniforme anti-enumerazione. Il ban temporaneo con `htable` e l'obbligo di TLS per i client si aggiungono a parte, qui non ci sono:
 
 ```cfg {hl_lines=[3,5,6]}
 request_route {

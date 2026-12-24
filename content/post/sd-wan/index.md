@@ -1,8 +1,9 @@
 ---
-title: "The Evolution of the WAN: An Introduction to SD-WAN"
-description: "A look at how Software-Defined Wide Area Networking (SD-WAN) is transforming the way organizations connect their branch offices to the cloud."
+title: "L'evoluzione della WAN: introduzione a SD-WAN"
+description: "Come il Software-Defined Wide Area Networking (SD-WAN) cambia il modo in cui le organizzazioni collegano le sedi periferiche al cloud."
 slug: "sd-wan"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
 tags:
@@ -12,31 +13,31 @@ tags:
 image: "cover.png"
 ---
 
-## The Traditional WAN
+## La WAN tradizionale
 
-The traditional Wide Area Network (WAN) was designed for a different era. It was designed to connect branch offices to a central data center, where all of the applications and data were located. This model is no longer effective in today's world of cloud computing and mobile devices.
+La Wide Area Network (WAN) tradizionale è stata progettata per collegare le sedi periferiche a un data center centrale, dove si trovavano tutte le applicazioni e i dati. Questo modello si adatta male alle applicazioni cloud e ai dispositivi mobili, perché buona parte del traffico non ha più bisogno di passare dal data center.
 
-## What is SD-WAN?
+## Che cos'è SD-WAN?
 
-Software-Defined Wide Area Networking (SD-WAN) is a new approach to networking that is designed for the cloud era. It is a more flexible, agile, and cost-effective way to connect branch offices to the cloud.
+Il Software-Defined Wide Area Networking (SD-WAN) è un approccio alla WAN pensato per l'era del cloud. Costruisce un overlay sopra le connessioni disponibili e lo gestisce in modo centralizzato, rendendo il collegamento delle sedi al cloud più flessibile e spesso più economico.
 
-## How Does SD-WAN Work?
+## Come funziona SD-WAN?
 
-SD-WAN works by separating the control plane from the data plane. The control plane is centralized, and it is used to manage the entire network. The data plane is distributed, and it is used to forward traffic. This separation of the control plane and the data plane allows for a number of new and powerful features, including:
+SD-WAN separa il control plane dal data plane. Il control plane è centralizzato e gestisce l'intera rete. Il data plane è distribuito e inoltra il traffico. Questa separazione rende possibili diverse funzionalità:
 
-*   **Centralized management:** SD-WAN provides a single, centralized console for managing the entire network.
-*   **Dynamic path selection:** SD-WAN can dynamically select the best path for traffic based on a variety of factors, such as application performance and network conditions.
-*   **Zero-touch provisioning:** SD-WAN allows for zero-touch provisioning of new branch offices. This means that new branches can be brought online quickly and easily, without the need for a truck roll.
+*   **Gestione centralizzata:** l'intera rete si gestisce da un'unica console.
+*   **Selezione dinamica del percorso:** il percorso migliore per ogni tipo di traffico viene scelto dinamicamente, in base a fattori come le prestazioni delle applicazioni e le condizioni della rete.
+*   **Zero-touch provisioning:** una nuova sede può essere attivata rapidamente, senza inviare un tecnico sul posto.
 
-## Benefits of SD-WAN
+## Vantaggi di SD-WAN
 
-SD-WAN can provide a number of benefits, including:
+SD-WAN può portare diversi vantaggi:
 
-*   **Reduced Costs:** SD-WAN can help organizations to reduce their WAN costs by using a variety of transport options, such as broadband internet and 4G/5G.
-*   **Increased Agility:** SD-WAN can help organizations to be more agile by allowing them to quickly and easily provision new branch offices.
-*   **Improved Performance:** SD-WAN can help to improve the performance of applications by dynamically selecting the best path for traffic.
-*   **Enhanced Security:** SD-WAN can help to enhance security by providing a variety of security features, such as encryption and firewalling.
+*   **Costi ridotti:** si possono usare tipi di connessione diversi, come la banda larga e il 4G/5G.
+*   **Maggiore agilità:** nuove sedi si aggiungono rapidamente.
+*   **Prestazioni migliori:** le applicazioni beneficiano della scelta dinamica del percorso migliore.
+*   **Più sicurezza:** molti prodotti includono cifratura e firewall. La gestione centralizzata però non basta a rendere privato il traffico: occorre verificare che l'overlay sia cifrato, di solito con IPsec.
 
-## Conclusion
+## Conclusione
 
-SD-WAN is a new and innovative way to build and manage a WAN. It offers a number of benefits over the traditional WAN, including reduced costs, increased agility, and improved performance. As organizations continue to embrace the cloud, SD-WAN is likely to become an increasingly popular option for connecting branch offices to the cloud.
+SD-WAN sostituisce una WAN costruita attorno al data center con un overlay gestito centralmente, che può usare qualsiasi connessione disponibile. I vantaggi principali sono costi più bassi, attivazioni più rapide e un uso migliore dei link. Prima di affidargli traffico sensibile, va verificato che l'overlay sia cifrato.

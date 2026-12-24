@@ -112,7 +112,7 @@ raschiata, niente estrusione). È uniforme — merito dell'ABL — ma uniformeme
 prima cosa da controllare se il primo layer è brutto con ABL è proprio lo Z-offset: si affina stampando
 una prova di primo layer (o un "baby-stepping" live durante la prima linea) finché le linee sono
 leggermente schiacciate e ben saldate. Ci sono poi altre ragioni per cui l'ABL può deludere: la sonda può
-avere un <em>offset di temperatura</em> (misura a freddo ma il nugget si dilata a caldo), quindi conviene
+avere un <em>offset di temperatura</em> (misura a freddo ma il nozzle si dilata a caldo), quindi conviene
 sondare a piano caldo; la sonda può essere imprecisa o sporca; e soprattutto l'ABL <em>non fa nulla</em>
 contro le due altre cause principali di cattiva adesione, che sono indipendenti dal livello: la
 <em>pulizia</em> del piano (il grasso delle dita sconfigge qualsiasi livellamento perfetto) e la

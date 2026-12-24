@@ -95,11 +95,11 @@ nello stack; XDP lo ferma al primo contatto con la scheda di rete.
 
 ## Osservare le connessioni con bpftrace
 
-`bpftrace` permette di scrivere piccoli programmi eBPF al volo. Per vedere ogni nuova connessione
-TCP in uscita e il processo che la apre:
+`bpftrace` permette di scrivere piccoli programmi eBPF al volo. Per vedere ogni chiamata
+`connect()` (TCP, UDP e socket Unix) e il processo che la fa:
 
 ```bash
-# traccia le connect() TCP: PID, comando, e porta di destinazione
+# traccia tutte le connect(): comando e PID
 bpftrace -e 'tracepoint:syscalls:sys_enter_connect {
     printf("%s (pid %d) -> connessione\n", comm, pid);
 }'

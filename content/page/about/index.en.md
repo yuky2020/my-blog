@@ -10,7 +10,7 @@ toc: false
 
 My name is Matteo Bianchi and I work as a cyber security consultant: network security, OT and Zero Trust architectures.
 
-I studied computer engineering at Roma Tre, with an Erasmus period at the Universidad Complutense de Madrid, and then cybersecurity at Sapienza. My [notes from those years](/uni_note/) are still here, in Italian.
+I studied computer engineering at Roma Tre, with an Erasmus period at the Universidad Complutense de Madrid, and then cybersecurity at Sapienza. My [notes from those years]({{< relref path="/page/UNI_Note" lang="it" >}}) are still here, in Italian.
 
 ## What I build
 

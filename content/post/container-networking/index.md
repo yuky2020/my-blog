@@ -1,8 +1,9 @@
 ---
-title: "The Foundation of Cloud-Native: An Introduction to Container Networking"
-description: "A look at how containers are networked and how this is enabling the cloud-native revolution."
+title: "Introduzione al container networking"
+description: "Come vengono collegati in rete i container: principi e tecnologie principali."
 slug: "container-networking"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
     - Cloud
@@ -13,30 +14,30 @@ tags:
 image: "cover.png"
 ---
 
-## The Rise of Containers
+## L'ascesa dei container
 
-Containers are a new way of packaging and deploying applications. They are more lightweight and portable than traditional virtual machines, and they are quickly becoming the standard way to deploy cloud-native applications.
+I container sono un modo di pacchettizzare e distribuire le applicazioni. Sono più leggeri e portabili delle macchine virtuali tradizionali e sono diventati il modo standard di distribuire applicazioni cloud-native.
 
-## The Challenges of Container Networking
+## Le difficoltà del container networking
 
-Networking containers can be challenging. This is because containers are highly dynamic. They can be created, destroyed, and moved around the network at any time. This makes it difficult to use traditional networking approaches, which are designed for static environments.
+I container sono molto dinamici: possono essere creati, distrutti e spostati nella rete in qualsiasi momento. Gli approcci di rete tradizionali, pensati per ambienti statici, sono difficili da applicare.
 
-## What is Container Networking?
+## Che cos'è il container networking?
 
-Container networking is a new approach to networking that is designed to meet the needs of containers. Container networking is based on a number of key principles, including:
+Il container networking è l'insieme di tecniche che collegano i container tra loro e con l'esterno. Negli ambienti orchestrati si basa su alcuni principi chiave:
 
-*   **Automation:** Container networking is highly automated. This is because it is not possible to manually configure and manage the network for a dynamic containerized application.
-*   **Declarative configuration:** Container networking uses declarative configuration. This means that you specify the desired state of the network, and the network automatically configures itself to meet that state.
-*   **Service discovery:** Container networking provides service discovery. This means that containers can automatically find and connect to each other, without the need for manual configuration.
+*   **Automazione:** la rete di un'applicazione dinamica a container non si può configurare e gestire a mano.
+*   **Configurazione dichiarativa:** si specifica lo stato desiderato della rete e il sistema si configura da solo per raggiungerlo.
+*   **Service discovery:** i container si trovano e si collegano tra loro automaticamente, senza configurazione manuale.
 
-## Key Technologies for Container Networking
+## Tecnologie chiave per il container networking
 
-A number of key technologies are used for container networking, including:
+Le tecnologie principali sono:
 
-*   **Docker:** Docker is a container runtime that is used to create and run containers.
-*   **Kubernetes:** Kubernetes is a container orchestration platform that is used to deploy, scale, and manage containerized applications.
-*   **Calico:** Calico is a container networking solution that provides a high-performance and scalable network for containers.
+*   **Docker:** insieme di strumenti, costruito sul runtime containerd, usato per creare ed eseguire container.
+*   **Kubernetes:** piattaforma di orchestrazione usata per distribuire, scalare e gestire applicazioni a container. Esegue i container tramite un runtime CRI come containerd.
+*   **Calico:** soluzione di rete che collega i container e scala su cluster di grandi dimensioni.
 
-## Conclusion
+## Conclusione
 
-Container networking is a new and innovative way to network containers. It offers a number of benefits over the traditional approach, including increased agility, improved scalability, and enhanced resilience. As organizations continue to embrace containers, container networking is likely to become an increasingly popular option for networking them.
+I container compaiono, si spostano e scompaiono troppo in fretta per una rete configurata a mano. Il container networking risponde con automazione, stato dichiarato e service discovery. Docker, Kubernetes e Calico coprono parti diverse del problema e si trovano spesso nello stesso flusso di lavoro.

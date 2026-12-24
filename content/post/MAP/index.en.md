@@ -1,0 +1,54 @@
++++
+title = "Map of this section"
+date = 2018-04-26T20:03:36+02:00
+description = "Map of this section"
+draft = false
+toc = false
+categories = ["Appunti"]
+tags = ["after", "statistic"]
+images = [
+  "https://source.unsplash.com/collection/983219/1600x900"
+] # overrides site-wide open graph image
+thumbnail = "images/2.jpg"
+[[resources]]
+  src = "images/2.png"
+  name = "header thumbnail"
++++
+
+## This section
+
+This section collects the research and materials for the Statistics course in the Cybersecurity Master's program at Sapienza.
+
+## Weekly works
+
+Here you can find the weekly work:
+
+[Week1](https://www.matteobianchi.eu/post/week_1/)
+
+[Week2](https://www.matteobianchi.eu/post/week_2/)
+
+[Week3](https://www.matteobianchi.eu/post/week_3/)
+
+[Week4](https://www.matteobianchi.eu/post/week_4/)
+
+[Week5](https://www.matteobianchi.eu/post/week_5/)
+
+[Week6](https://www.matteobianchi.eu/post/week_6/)
+
+[Week7](https://www.matteobianchi.eu/post/week_7/)
+
+[Week8](https://www.matteobianchi.eu/post/week_8/)
+
+[Week9](https://www.matteobianchi.eu/post/week_9/)
+
+## Final mini thesis
+
+My final mini-thesis on the CTL is available here: [CTL-studies](https://drive.google.com/file/d/12qV6LLBKLE-7JHiekNuCATpIOILGJq1H/view?usp=sharing).
+
+The LaTeX source code will be released after the end of my exam.
+
+## Other info
+
+For any other information, you can contact me at yuky2020@gmail.com.
+
+The Git repository for the VS projects is at https://github.com/yuky2020/Statistics-Pratical-LABS.

@@ -1,8 +1,9 @@
 ---
-title: "The Programmable Network: An Introduction to API-Driven Networking"
-description: "A look at how APIs are being used to automate and orchestrate network services."
+title: "La rete programmabile: introduzione all'API-Driven Networking"
+description: "Panoramica su come le API vengono usate per automatizzare e orchestrare i servizi di rete."
 slug: "api-driven-networking"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
     - DevOps
@@ -13,27 +14,27 @@ tags:
 image: "cover.png"
 ---
 
-## The Problem with Manual Configuration
+## Il problema della configurazione manuale
 
-For many years, network engineers have had to manually configure network devices using a command-line interface (CLI). This is a time-consuming and error-prone process. It is also not very scalable.
+Tradizionalmente i dispositivi di rete vengono configurati manualmente tramite command-line interface (CLI). Questo approccio è lento, soggetto a errori umani e difficile da scalare al crescere della rete.
 
-## What is API-Driven Networking?
+## Cos'è l'API-Driven Networking?
 
-API-driven networking is a new approach to networking that is designed to make it easier to automate and orchestrate network services. API-driven networking uses APIs to programmatically configure, manage, and monitor network devices.
+L'API-driven networking utilizza interfacce programmatiche (API) per configurare, gestire e monitorare gli apparati di rete, rendendo più semplice automatizzare e orchestrare i servizi.
 
-## How Does API-Driven Networking Work?
+## Come funziona l'API-Driven Networking?
 
-API-driven networking works by exposing APIs on network devices. These APIs can be used by a variety of tools and applications to automate and orchestrate network services. For example, a network automation platform could use APIs to automatically provision new network services.
+I dispositivi di rete espongono API che possono essere interrogate direttamente da strumenti e applicazioni esterne. Ad esempio, una piattaforma di network automation può leggere lo stato degli apparati o effettuare il provisioning di nuovi servizi tramite queste API, senza sessioni CLI manuali.
 
-## Benefits of API-Driven Networking
+## Vantaggi dell'API-Driven Networking
 
-API-driven networking can provide a number of benefits, including:
+L'API-driven networking porta diversi vantaggi pratici:
 
-*   **Increased Agility:** API-driven networking can help organizations to be more agile by allowing them to quickly and easily provision new network services.
-*   **Improved Efficiency:** API-driven networking can help to improve efficiency by automating many of the tasks that are currently performed by network engineers.
-*   **Reduced Costs:** API-driven networking can help to reduce costs by eliminating the need for manual configuration.
-*   **Enhanced Innovation:** API-driven networking can help to enhance innovation by making it easier to develop new and innovative network services.
+*   **Maggiore agilità:** i servizi di rete possono essere attivati e aggiornati più rapidamente.
+*   **Migliore efficienza:** automatizzare le operazioni ripetitive riduce il lavoro manuale dei network engineer.
+*   **Riduzione dei costi:** diminuire la configurazione manuale riduce l'overhead operativo e il costo degli errori umani.
+*   **Più spazio all'innovazione:** l'accesso programmatico facilita la creazione e l'integrazione di nuovi servizi di rete.
 
-## Conclusion
+## Conclusione
 
-API-driven networking is a new and innovative way to manage complex networks. It offers a number of benefits over the traditional approach, including increased agility, improved efficiency, and reduced costs. As networks continue to become more complex, API-driven networking is likely to become an increasingly popular option for managing them.
+L'API-driven networking sostituisce gli interventi ripetitivi da CLI con una gestione programmatica degli apparati. Aumentando agilità, efficienza e coerenza, offre un approccio più scalabile per gestire reti complesse.

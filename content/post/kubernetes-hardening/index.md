@@ -58,8 +58,8 @@ RoleBinding sono poteri che equivalgono quasi al controllo del cluster.
 
 ### 2. Security context del pod
 
-Come abbiamo indurito l'immagine, induriamo l'esecuzione. Il blocco va su **ogni container**, non sul pod: le ultime tre
-voci a livello di pod non esistono.
+Come abbiamo indurito l'immagine, induriamo l'esecuzione. Il blocco va su **ogni container**, non sul pod:
+`readOnlyRootFilesystem`, `allowPrivilegeEscalation` e `capabilities` a livello di pod non esistono.
 
 ```yaml {hl_lines=[3,4,5,6]}
 securityContext:

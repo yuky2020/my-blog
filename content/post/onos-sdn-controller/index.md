@@ -1,8 +1,9 @@
 ---
-title: "A Deep Dive into the ONOS SDN Controller"
-description: "A technical exploration of the ONOS SDN Controller, a carrier-grade open source platform for building next-generation networks."
+title: "Il controller SDN ONOS in dettaglio"
+description: "Un'analisi tecnica del controller SDN ONOS, una piattaforma open source distribuita che oggi conviene studiare più che adottare."
 slug: "onos-sdn-controller"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
 tags:
@@ -12,51 +13,49 @@ tags:
 image: "cover.png"
 ---
 
-## Introduction to ONOS
+## Introduzione a ONOS
 
-ONOS (Open Network Operating System) is a carrier-grade open source SDN controller. It is a project of the Open Networking Foundation (ONF), and it is designed to be a highly available, scalable, and performant platform for building next-generation networks. ONOS is used by a number of service providers and enterprises to power their networks.
+ONOS (Open Network Operating System) è un controller SDN open source pensato per le reti dei service provider, con alta disponibilità, scalabilità e prestazioni come obiettivi. È stato sviluppato sotto la Open Networking Foundation (ONF), confluita nella Linux Foundation alla fine del 2023.
 
-This article will provide a technical deep dive into the ONOS SDN Controller, exploring its architecture, key features, and how it is being used to build the networks of the future.
+Lo sviluppo di ONOS è rallentato molto. Oggi è un progetto da studiare, perché il suo design distribuito è istruttivo, e non una prima scelta per una rete nuova.
 
-## ONOS Architecture
+## Architettura di ONOS
 
-The ONOS architecture is designed to be highly available, scalable, and performant. It is a distributed architecture that is made up of a number of different components, each of which can be run on a separate server. This allows the controller to be scaled out to meet the needs of even the largest networks.
+ONOS è un sistema distribuito: più istanze del controller girano su server separati e lavorano insieme come cluster. Aggiungere istanze aumenta la capacità del controller.
 
-The ONOS architecture is also highly modular. It is made up of a number of different subsystems, each of which provides a specific function. Some of the most important subsystems in the ONOS architecture include:
+L'architettura è anche modulare. Le parti più importanti sono:
 
-*   **The Core:** The core is the heart of the ONOS controller. It provides the basic services that are needed by all of the other subsystems.
-*   **The Southbound Interface:** The southbound interface is responsible for communicating with the network devices. ONOS supports a wide range of southbound protocols, including OpenFlow, NETCONF, and OVSDB.
-*   **The Northbound Interface:** The northbound interface is responsible for exposing the capabilities of the controller to the applications that run on top of it. ONOS provides a RESTful API that can be used to manage the controller and the network.
-*   **The Application Layer:** The application layer is where the network applications run. These applications can be used to perform a wide range of tasks, such as network virtualization, security, and traffic engineering.
+*   **Il core:** fornisce i servizi di base necessari a tutti gli altri sottosistemi.
+*   **L'interfaccia southbound:** comunica con gli apparati di rete. ONOS supporta diversi protocolli southbound, tra cui OpenFlow, NETCONF e OVSDB.
+*   **L'interfaccia northbound:** espone le funzionalità del controller alle applicazioni. ONOS fornisce una API RESTful per gestire il controller e la rete.
+*   **Il livello applicativo:** dove girano le applicazioni di rete, ad esempio per la virtualizzazione di rete, la sicurezza e il traffic engineering.
 
-## High Availability
+## Alta disponibilità
 
-ONOS is designed to be a highly available platform. It achieves this by using a distributed architecture and by replicating all of the important data structures across multiple servers. This means that if one server fails, another server can take over without any interruption in service.
+ONOS replica le strutture dati importanti su più server. Se un server si guasta, un'altra istanza può prendere in carico gli apparati che gestiva.
 
-ONOS also uses a number of other techniques to ensure high availability, such as:
+Le tecniche principali sono:
 
-*   **Leader election:** ONOS uses a leader election algorithm to ensure that there is always a single master instance of the controller.
-*   **Data replication:** ONOS replicates all of the important data structures across multiple servers.
-*   **Failure detection:** ONOS has a failure detection mechanism that can quickly detect when a server has failed.
+*   **Leader election:** la mastership viene eletta per singolo apparato. Per ogni apparato un'istanza è il master e altre possono essere in standby, quindi istanze diverse sono master di apparati diversi. Non esiste un unico master per l'intero controller.
+*   **Replica dei dati:** le strutture dati importanti sono copiate su più server.
+*   **Rilevamento dei guasti:** il cluster rileva quando un server si è guastato, così la mastership può passare a un'altra istanza.
 
-## Scalability
+## Scalabilità
 
-ONOS is designed to be a highly scalable platform. It achieves this by using a distributed architecture and by sharding the data across multiple servers. This means that the controller can be scaled out to meet the needs of even the largest networks.
+ONOS scala orizzontalmente dividendo dati e lavoro tra i server del cluster. Usa:
 
-ONOS also uses a number of other techniques to ensure scalability, such as:
+*   **Data store distribuito:** lo stato è mantenuto dal cluster e non da un singolo server.
+*   **Comunicazione asincrona:** le istanze si scambiano dati senza bloccarsi in attesa di una risposta.
+*   **Bilanciamento del carico:** il carico è distribuito tra i server, ad esempio ripartendo la mastership degli apparati.
 
-*   **Distributed data store:** ONOS uses a distributed data store to store all of the important data structures.
-*   **Asynchronous communication:** ONOS uses asynchronous communication to avoid blocking.
-*   **Load balancing:** ONOS uses load balancing to distribute the load across multiple servers.
+## Prestazioni
 
-## Performance
+Per le prestazioni ONOS si basa su:
 
-ONOS is designed to be a high-performance platform. It achieves this by using a number of techniques, such as:
+*   **Data store in memoria:** le strutture dati importanti sono tenute in memoria.
+*   **Comunicazione asincrona:** le operazioni non si bloccano in attesa che altre finiscano.
+*   **Multi-threading:** il controller usa più core della CPU.
 
-*   **In-memory data store:** ONOS uses an in-memory data store to store all of the important data structures.
-*   **Asynchronous communication:** ONOS uses asynchronous communication to avoid blocking.
-*   **Multi-threading:** ONOS uses multi-threading to take advantage of multiple CPU cores.
+## Conclusione
 
-## Conclusion
-
-ONOS is a carrier-grade open source SDN controller that is designed to be a highly available, scalable, and performant platform for building next-generation networks. The ONOS architecture is based on a distributed and modular design that allows it to be scaled out to meet the needs of even the largest networks. As SDN continues to gain traction in the networking industry, the importance of the ONOS controller will only continue to grow.
+ONOS mostra come un controller SDN possa essere distribuito su più server, con la mastership eletta apparato per apparato e lo stato replicato. Resta un buon progetto da studiare. Per una rete nuova, il rallentamento dello sviluppo è un motivo per valutare prima altre opzioni.

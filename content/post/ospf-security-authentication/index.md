@@ -75,7 +75,7 @@ sequenceDiagram
     Note over R1,R2: SPF ricalcolato: il traffico passa dall'attaccante
 ```
 
-Il costo di un link è, per RFC 2328, derivato dalla banda con una banda di riferimento configurabile:
+La RFC 2328 lascia il costo di un link alla configurazione. Per convenzione, molti apparati lo ricavano dalla banda, con una banda di riferimento configurabile:
 
 $$\text{cost} = \max\!\left(1,\; \left\lceil \frac{BW_{\text{ref}}}{BW_{\text{link}}} \right\rceil\right)$$
 

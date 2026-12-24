@@ -1,8 +1,9 @@
 ---
-title: "A Deep Dive into Route Reflectors in BGP"
-description: "A technical exploration of BGP route reflectors, a key component for scaling iBGP networks."
+title: "I route reflector in BGP in dettaglio"
+description: "Come funzionano i route reflector BGP, come evitano i loop e a cosa fare attenzione quando si scala una rete iBGP."
 slug: "route-reflectors-in-bgp"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
 tags:
@@ -12,34 +13,35 @@ tags:
 image: "cover.png"
 ---
 
-## Introduction to Route Reflectors
+## Introduzione ai route reflector
 
-The Border Gateway Protocol (BGP) is the routing protocol that is used to exchange routing information between autonomous systems (ASes) on the internet. BGP has two main flavors: eBGP and iBGP. eBGP is used between ASes, and iBGP is used within an AS.
+Il Border Gateway Protocol (BGP) scambia informazioni di routing tra autonomous system (AS) su internet. Si chiama eBGP quando è usato tra AS diversi e iBGP quando è usato all'interno di un AS.
 
-The iBGP split-horizon rule states that a BGP router will not advertise a route that it has learned from an iBGP peer to another iBGP peer. This rule is used to prevent routing loops within an AS. However, it also means that all iBGP routers in an AS must be fully meshed. This can be a problem in large ASes, as the number of iBGP sessions can become very large.
+La regola di split-horizon di iBGP stabilisce che un router non annuncia a un peer iBGP una rotta appresa da un altro peer iBGP. Questo evita i loop di routing all'interno dell'AS, ma obbliga anche tutti i router iBGP a essere in full mesh. In un AS grande il numero di sessioni iBGP diventa molto elevato.
 
-Route reflectors are a solution to this problem. A route reflector is a BGP router that is allowed to advertise a route that it has learned from an iBGP peer to another iBGP peer. This breaks the iBGP split-horizon rule, but it also means that not all iBGP routers in an AS need to be fully meshed.
+I route reflector risolvono questo problema. Un route reflector è un router BGP autorizzato ad annunciare a un peer iBGP le rotte apprese da un altro, quindi il full mesh non serve più.
 
-This article will provide a technical deep dive into BGP route reflectors, exploring how they work, how they are configured, and the benefits that they provide.
+## Come funzionano i route reflector
 
-## How Route Reflectors Work
+I route reflector dividono un AS in cluster. Ogni cluster ha almeno un route reflector, e gli altri router iBGP del cluster sono i suoi client. I client devono avere una sessione solo con il route reflector, non tra di loro.
 
-A route reflector divides an AS into a number of clusters. Each cluster has a route reflector, and all of the other iBGP routers in the cluster are clients of the route reflector. The clients only need to peer with the route reflector. They do not need to peer with each other.
+Le regole di riflessione dipendono dalla provenienza della rotta:
 
-When a route reflector receives a route from a client, it advertises the route to all of the other clients in the cluster. It also advertises the route to all of the iBGP peers that are not in the cluster.
+*   Una rotta ricevuta da un client viene riflessa agli altri client e ai peer iBGP non client.
+*   Una rotta ricevuta da un peer iBGP non client viene riflessa solo ai client.
 
-When a route reflector receives a route from an iBGP peer that is not in the cluster, it advertises the route to all of the clients in the cluster.
+I peer non client, compresi gli altri route reflector, devono comunque restare in full mesh tra di loro.
 
-## Route Reflector Attributes
+## Gli attributi dei route reflector
 
-Route reflectors use two new BGP attributes to prevent routing loops:
+I route reflector usano due attributi BGP per evitare i loop di routing:
 
-*   **ORIGINATOR_ID:** The ORIGINATOR_ID attribute is the router ID of the router that originated the route. A route reflector will not advertise a route back to the originator of the route.
-*   **CLUSTER_LIST:** The CLUSTER_LIST attribute is a list of the cluster IDs of the route reflectors that a route has traversed. A route reflector will not advertise a route to a cluster if the cluster ID of the cluster is already in the CLUSTER_LIST.
+*   **ORIGINATOR_ID:** il router ID del router che ha originato la rotta nell'AS locale. Un router ignora una rotta che riporta il proprio ORIGINATOR_ID.
+*   **CLUSTER_LIST:** l'elenco dei cluster ID attraversati dalla rotta. Un route reflector scarta una rotta che contiene il proprio cluster ID nella CLUSTER_LIST.
 
-## Configuring Route Reflectors
+## Configurare i route reflector
 
-Route reflectors are configured on a BGP router using the `neighbor route-reflector-client` command. The following is an example of how to configure a route reflector:
+Su Cisco IOS un route reflector si configura con il comando `neighbor route-reflector-client`:
 
 ```
 router bgp 65000
@@ -47,16 +49,18 @@ router bgp 65000
  neighbor 10.0.0.1 route-reflector-client
 ```
 
-This configuration will configure the local router to be a route reflector for the neighbor at 10.0.0.1.
+In questo modo il router locale diventa route reflector per il neighbor 10.0.0.1. Sul client non serve nessuna configurazione particolare.
 
-## Benefits of Route Reflectors
+## Vantaggi dei route reflector
 
-Route reflectors provide a number of benefits, including:
+I route reflector offrono diversi vantaggi:
 
-*   **Scalability:** Route reflectors allow iBGP networks to be scaled to a very large size.
-*   **Simplicity:** Route reflectors simplify the configuration of iBGP networks.
-*   **Flexibility:** Route reflectors provide a great deal of flexibility in the design of iBGP networks.
+*   **Scalabilità:** il numero di sessioni iBGP non cresce più come in un full mesh.
+*   **Semplicità:** per aggiungere un router basta configurare le sessioni verso i route reflector.
+*   **Flessibilità:** i cluster possono seguire la struttura fisica o logica della rete.
 
-## Conclusion
+C'è anche un costo. Un reflector annuncia solo il proprio best path, quindi i client possono ritrovarsi con un'uscita peggiore di quella che avrebbero scelto con un full mesh. L'estensione ADD-PATH aiuta, perché permette di annunciare più di un path. Inoltre un solo reflector è un single point of failure: per la ridondanza ne servono almeno due.
 
-BGP route reflectors are a key component for scaling iBGP networks. They allow iBGP networks to be scaled to a very large size, and they simplify the configuration of iBGP networks. A deep understanding of BGP route reflectors is essential for anyone who is responsible for managing a large BGP network.
+## Conclusione
+
+I route reflector eliminano il full mesh iBGP e rendono gestibili le reti iBGP di grandi dimensioni. Conviene prevederne almeno due e verificare che i client vedano ancora le uscite di cui hanno bisogno.

@@ -1,8 +1,9 @@
 ---
-title: "A Deep Dive into BGP Security: RPKI"
-description: "A technical exploration of Resource Public Key Infrastructure (RPKI), a framework for securing the internet's routing infrastructure."
+title: "Sicurezza BGP: RPKI"
+description: "Panoramica tecnica sulla Resource Public Key Infrastructure (RPKI) e sul funzionamento della origin validation in BGP."
 slug: "bgp-security-rpki"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
     - Security
@@ -13,47 +14,47 @@ tags:
 image: "cover.png"
 ---
 
-## Introduction to BGP Security and RPKI
+## Introduzione alla sicurezza BGP e a RPKI
 
-The Border Gateway Protocol (BGP) is the routing protocol that is used to exchange routing information between autonomous systems (ASes) on the internet. BGP is a very important protocol, but it is also a very insecure protocol. There are a number of different attacks that can be used to disrupt BGP, such as BGP hijacking and BGP route leaks.
+Il Border Gateway Protocol (BGP) scambia informazioni di routing tra autonomous system (AS) su Internet, ma non integra verifiche crittografiche native. Di conseguenza, BGP è esposto a incidenti e attacchi come il BGP hijacking e i BGP route leak.
 
-Resource Public Key Infrastructure (RPKI) is a framework for securing the internet's routing infrastructure. It is a public key infrastructure that is used to validate the authenticity of BGP route announcements. RPKI origin validation stops many BGP hijacks, but not route leaks.
+La Resource Public Key Infrastructure (RPKI) è un'infrastruttura a chiave pubblica progettata per verificare l'autenticità dell'origine degli annunci BGP. La RPKI origin validation blocca molti hijack BGP, ma non i route leak.
 
-This article will provide a technical deep dive into BGP security and RPKI, exploring how RPKI works, how it is used, and the benefits that it provides.
+## Come funziona RPKI
 
-## How RPKI Works
+RPKI costruisce una catena di fiducia a partire dai Regional Internet Registries (RIR), che assegnano indirizzi IP e numeri di AS. I RIR emettono certificati digitali ai titolari delle risorse, che li usano per firmare i Route Origin Authorizations (ROA). Un ROA è un oggetto firmato digitalmente che autorizza un determinato AS ad annunciare un prefisso fino a una lunghezza massima definita.
 
-RPKI works by using a public key infrastructure to create a chain of trust. The chain of trust starts with the Regional Internet Registries (RIRs). The RIRs are responsible for allocating IP addresses and AS numbers.
+Il router BGP non verifica direttamente le firme dei ROA. A farlo è un validatore, che controlla le firme e fornisce al router un elenco di voci validate contenenti prefisso, lunghezza massima e AS di origine. Quando riceve un annuncio BGP, il router lo confronta con questo elenco e assegna uno di tre stati:
 
-The RIRs issue digital certificates to the organizations that they have allocated IP addresses and AS numbers to. These certificates are used to sign Route Origin Authorizations (ROAs). A ROA is a digitally signed object that authorizes an AS to originate a particular prefix.
+*   **Valid:** esiste una voce corrispondente che autorizza l'AS di origine e la lunghezza del prefisso annunciato non supera la lunghezza massima del ROA.
+*   **Invalid:** esiste una voce che copre il prefisso, ma l'AS di origine non corrisponde oppure il prefisso annunciato è più specifico rispetto alla lunghezza massima del ROA.
+*   **NotFound:** non esiste alcun ROA che copra il prefisso.
 
-When a BGP router receives a BGP route announcement, it can use RPKI to validate the authenticity of the announcement. The router will first check to see if there is a ROA for the prefix in the announcement. If there is a ROA, the router will then check to see if the AS number in the ROA matches the AS number in the BGP route announcement. If the AS numbers match, the router will then check to see if the ROA is valid. If the ROA is valid, the router will then accept the BGP route announcement.
+## Componenti di RPKI
 
-## RPKI Components
+L'architettura RPKI si compone di quattro elementi principali:
 
-The RPKI architecture is made up of a number of different components:
+*   **Regional Internet Registries (RIR):** radice della catena di fiducia RPKI; emettono i certificati digitali per gli spazi IP e i numeri di AS assegnati.
+*   **Certificate Authorities (CA):** entità che emettono i certificati digitali lungo la catena di fiducia.
+*   **Relying Parties (RP):** i validatori (come Routinator o rpki-client), cioè i software che scaricano i repository RPKI, verificano le firme e passano ai router l'elenco validato di prefisso, lunghezza massima e AS di origine tramite il protocollo RTR.
+*   **RPKI Cache:** copia locale dei dati validati prodotta dal RP e interrogata dai router per la validazione degli annunci BGP.
 
-*   **Regional Internet Registries (RIRs):** The RIRs are the root of the RPKI chain of trust. They are responsible for issuing digital certificates to the organizations that they have allocated IP addresses and AS numbers to.
-*   **Certificate Authorities (CAs):** CAs are responsible for issuing digital certificates.
-*   **Relying Parties (RPs):** RPs are the validators (such as Routinator or rpki-client): software that downloads the RPKI repositories, checks the signatures and passes the result to the routers over the RTR protocol.
-*   **RPKI Cache:** The RPKI cache is a local copy of the RPKI repository. It is produced by the RP, and routers query it to validate BGP route announcements.
+## Vantaggi di RPKI
 
-## Benefits of RPKI
+RPKI porta diversi benefici concreti alla sicurezza del routing:
 
-RPKI provides a number of benefits, including:
+*   **Limita il BGP hijacking:** la origin validation scarta gli annunci provenienti da un AS non autorizzato. Un attaccante che falsifica l'AS di origine corretto nell'AS path riesce comunque a passare.
+*   **Blocca molti errori operativi:** un prefisso digitato male o un'origine errata risultano *Invalid* e possono essere scartati. I route leak sono un caso diverso perché l'AS di origine resta corretto e la origin validation non li rileva; a questo problema rispondono i BGP roles (RFC 9234) e ASPA.
+*   **Rafforza la sicurezza del routing su Internet:** una validazione diffusa rende più difficile alterare BGP tramite annunci di origine non autorizzati.
 
-*   **Limits BGP hijacking:** origin validation rejects announcements that come from the wrong AS. An attacker who forges the correct origin AS in the path still gets through.
-*   **Stops many mistakes:** a mistyped prefix or a wrong origin becomes *Invalid* and can be dropped. Route leaks are different: the origin is still correct, so origin validation does not see them. BGP roles (RFC 9234) and ASPA address that case.
-*   **Improves the security of the internet's routing infrastructure:** RPKI improves the security of the internet's routing infrastructure by making it more difficult for attackers to disrupt BGP.
+## Sfide di RPKI
 
-## Challenges of RPKI
+Le principali difficoltà nell'adozione di RPKI riguardano:
 
-There are a number of challenges that need to be addressed in RPKI, including:
+*   **Diffusione:** molte grandi reti oggi scartano le rotte *Invalid*, ma la copertura resta incompleta perché la protezione dipende sia dal titolare del prefisso (creazione dei ROA) sia dalle reti lungo il percorso (validazione).
+*   **Complessità:** gestire l'infrastruttura RPKI e mantenere aggiornati i ROA comporta overhead operativo.
+*   **Rotte NotFound:** un prefisso non coperto da alcun ROA riceve stato *NotFound*. I router di norma lo accettano, lasciandolo privo di protezione contro gli hijack di origine.
 
-*   **Deployment:** many large networks now drop *Invalid* routes, but coverage is still incomplete: protection depends on both the prefix owner (ROA) and the networks along the path (validation).
-*   **Complexity:** RPKI is a complex technology, and it can be difficult to deploy and manage.
-*   **NotFound routes:** a prefix that is not covered by any ROA is *NotFound*. Routers normally accept it, so it gets no protection from hijacking.
+## Conclusione
 
-## Conclusion
-
-RPKI is a framework for securing the internet's routing infrastructure. It is a public key infrastructure that is used to validate the authenticity of BGP route announcements. RPKI origin validation stops many BGP hijacks, but not route leaks. As RPKI becomes more widely deployed, it will help to make the internet's routing infrastructure more secure.
+RPKI utilizza ROA firmati e validatori esterni ai router per classificare gli annunci BGP come Valid, Invalid o NotFound. La origin validation blocca molti hijack ed errori di configurazione, ma una protezione completa richiede un'adozione più ampia e meccanismi dedicati per i route leak.

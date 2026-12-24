@@ -1,8 +1,9 @@
 ---
-title: "A Deep Dive into Service Chaining in NFV"
-description: "A technical exploration of service chaining, a key concept in Network Function Virtualization (NFV)."
+title: "Il service chaining in NFV"
+description: "Panoramica sul service chaining nella Network Function Virtualization (NFV), i componenti ETSI, i meccanismi di inoltro e le sfide operative."
 slug: "service-chaining-in-nfv"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
 tags:
@@ -12,44 +13,42 @@ tags:
 image: "cover.png"
 ---
 
-## Introduction to Service Chaining
+## Introduzione al service chaining
 
-Service chaining is a key concept in Network Function Virtualization (NFV). It is the process of steering traffic through a sequence of Virtualized Network Functions (VNFs) to create a network service. For example, a service chain could be used to steer traffic through a firewall, a load balancer, and then a web server.
+Il service chaining è un meccanismo fondamentale della Network Function Virtualization (NFV). Consiste nell'instradare il traffico attraverso una sequenza ordinata di Virtualized Network Functions (VNF) per comporre un servizio di rete, ad esempio facendo passare i pacchetti attraverso un firewall, un IDS e un load balancer.
 
-This article will provide a technical deep dive into service chaining in NFV, exploring the different types of service chains, the key components involved in service chaining, and the challenges that need to be addressed.
+## Tipi di service chain
 
-## Types of Service Chains
+Le service chain si dividono in due categorie principali:
 
-There are two main types of service chains:
+*   **Service chain statiche:** percorsi predefiniti che non cambiano, adatti a servizi con requisiti stabili.
+*   **Service chain dinamiche:** percorsi creati su richiesta e modificabili nel tempo per rispondere a requisiti variabili.
 
-*   **Static Service Chains:** Static service chains are pre-defined and they do not change. They are typically used for services that have a fixed set of requirements.
-*   **Dynamic Service Chains:** Dynamic service chains are created on demand and they can be changed at any time. They are typically used for services that have a dynamic set of requirements.
+## Componenti principali del service chaining
 
-## Key Components of Service Chaining
+Nell'architettura ETSI NFV, il service chaining si basa su tre elementi principali:
 
-The key components of service chaining in the ETSI NFV architecture are:
+*   **Network Service Descriptor (NSD):** un template che descrive un servizio di rete, indicando le VNF coinvolte, l'ordine in cui vanno concatenate e le policy da applicare.
+*   **VNF Forwarding Graph (VNFFG):** un grafo che rappresenta il flusso del traffico nella catena, dove i nodi corrispondono alle VNF e i collegamenti alle connessioni tra una VNF e l'altra.
+*   **NFV Orchestrator (NFVO):** il componente incaricato di orchestrare la service chain, istanziare le VNF, costruire il VNFFG e coordinare l'instradamento del traffico.
 
-*   **Network Service Descriptor (NSD):** The NSD is a template that is used to describe a network service. It contains information about the VNFs that are part of the service, the order in which they should be chained together, and the policies that should be applied to the service.
-*   **VNF Forwarding Graph (VNFFG):** The VNFFG is a graph that describes the flow of traffic through a service chain. It is made up of a number of nodes, each of which represents a VNF, and a number of links, each of which represents a connection between two VNFs.
-*   **NFV Orchestrator (NFVO):** The NFVO is responsible for orchestrating the service chain. It is responsible for instantiating the VNFs, for creating the VNFFG, and for steering the traffic through the service chain.
+## Meccanismi di service chaining
 
-## Service Chaining Mechanisms
+Per instradare il traffico lungo una service chain si possono usare diversi meccanismi di forwarding:
 
-There are a number of different mechanisms that can be used to steer traffic through a service chain, including:
+*   **Policy-Based Routing (PBR):** instrada il traffico in base a policy definite su campi come indirizzi IP sorgente e destinazione, porte TCP/UDP o protocolli applicativi.
+*   **Software-Defined Networking (SDN):** programma direttamente il forwarding plane dei dispositivi di rete per imporre il percorso della catena.
+*   **Network Service Header (NSH):** definito nella RFC 8300 (2018), è un header di incapsulamento aggiunto ai pacchetti che attraversano una service chain. Trasporta metadati tra cui un service path identifier e un service index.
 
-*   **Policy-Based Routing (PBR):** PBR is a technique that can be used to steer traffic based on a set of policies. The policies can be based on a variety of factors, such as the source and destination IP addresses, the TCP/UDP port numbers, and the application protocol.
-*   **Software-Defined Networking (SDN):** SDN can be used to steer traffic through a service chain by programming the forwarding plane of the network devices.
-*   **Network Service Header (NSH):** NSH is a new protocol that has been developed specifically for service chaining. It is a metadata header that is added to packets as they are steered through a service chain. The NSH header contains information about the service chain, such as the service path and the service index.
+## Sfide del service chaining
 
-## Challenges of Service Chaining
+La gestione operativa delle service chain presenta diverse criticità:
 
-There are a number of challenges that need to be addressed in service chaining, including:
+*   **Interoperabilità:** i componenti dello stack NFV devono integrarsi correttamente, in particolare sulle interfacce tra NFVO, VNFM e VIM.
+*   **Complessità:** gestire catene composte da più VNF richiede strumenti dedicati di automazione e orchestrazione.
+*   **Prestazioni:** le catene devono rispettare i requisiti delle applicazioni in termini di latenza, jitter e perdita di pacchetti.
+*   **Sicurezza:** occorre proteggere sia le comunicazioni tra i componenti dell'architettura NFV sia le singole VNF.
 
-*   **Interoperability:** There is a need for interoperability between the different components of the NFV architecture. This is especially true for the interfaces between the NFVO, the VNFM, and the VIM.
-*   **Complexity:** Service chaining is a complex process. There is a need for tools and automation to help to manage this complexity.
-*   **Performance:** There is a need to ensure that service chains can meet the performance requirements of the applications. This includes things like latency, jitter, and packet loss.
-*   **Security:** There is a need to ensure the security of service chains. This includes things like securing the communication between the different components of the NFV architecture and securing the VNFs themselves.
+## Conclusione
 
-## Conclusion
-
-Service chaining is a key concept in Network Function Virtualization (NFV). It is the process of steering traffic through a sequence of Virtualized Network Functions (VNFs) to create a network service. The ETSI NFV architecture defines a number of key components and mechanisms for service chaining. There are a number of challenges that need to be addressed in service chaining, but the benefits of NFV are clear. As NFV continues to gain traction in the networking industry, the importance of service chaining will only continue to grow.
+Il service chaining permette di comporre servizi di rete instradando i pacchetti attraverso sequenze di VNF grazie ai descrittori ETSI NFV e a meccanismi come PBR, SDN o NSH. Portare queste catene in produzione in modo affidabile richiede di gestire interoperabilità, automazione, prestazioni e sicurezza su tutti i livelli dello stack.

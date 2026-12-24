@@ -1,8 +1,9 @@
 ---
-title: "A Deep Dive into IPv6 Stateless Address Autoconfiguration (SLAAC)"
-description: "A technical exploration of IPv6 Stateless Address Autoconfiguration (SLAAC), a mechanism for IPv6 hosts to automatically configure their own IP addresses."
+title: "IPv6 Stateless Address Autoconfiguration (SLAAC)"
+description: "Come gli host IPv6 configurano da soli i propri indirizzi con SLAAC: Router Advertisement, interface identifier, DAD e protezione dai rogue RA."
 slug: "ipv6-slaac"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
 tags:
@@ -12,47 +13,48 @@ tags:
 image: "cover.png"
 ---
 
-## Introduction to IPv6 Stateless Address Autoconfiguration (SLAAC)
+## Introduzione a IPv6 Stateless Address Autoconfiguration (SLAAC)
 
-IPv6 Stateless Address Autoconfiguration (SLAAC) is a mechanism for IPv6 hosts to automatically configure their own IP addresses. It is a simple and efficient mechanism that does not require a DHCP server.
+IPv6 Stateless Address Autoconfiguration (SLAAC) è il meccanismo che permette agli host IPv6 di configurare da soli i propri indirizzi IP, senza un server DHCP.
 
-This article will provide a technical deep dive into IPv6 SLAAC, exploring how it works, the different types of addresses that can be configured using SLAAC, and the benefits that it provides.
+## Come funziona SLAAC
 
-## How SLAAC Works
+SLAAC combina due elementi:
 
-SLAAC works by using a combination of two protocols:
+*   **Neighbor Discovery Protocol (NDP):** il protocollo con cui gli host IPv6 scoprono i vicini e i router presenti sul link.
+*   **Interface identifier:** la parte da 64 bit dell'indirizzo che l'host genera da sé. Il metodo storico è Modified EUI-64, un formato (non un protocollo) che ricava l'identificatore dal MAC address a 48 bit. Non è più quello tipico, perché espone il MAC address. I sistemi moderni usano identificatori opachi stabili (RFC 7217) e indirizzi temporanei (RFC 8981).
 
-*   **Neighbor Discovery Protocol (NDP):** NDP is a protocol that is used by IPv6 hosts to discover their neighbors on the network. It is also used to discover the routers on the network.
-*   **Modified EUI-64:** Modified EUI-64 is a format for creating a 64-bit interface identifier from a 48-bit MAC address.
+Passo per passo:
 
-The following is a step-by-step overview of how SLAAC works:
+1.  L'host invia un messaggio Router Solicitation (RS) all'indirizzo multicast all-routers.
+2.  I router sul link rispondono con un messaggio Router Advertisement (RA). L'RA contiene il prefisso da usare per l'autoconfigurazione, la durata del prefisso e le informazioni sul default router.
+3.  L'host combina il prefisso con un interface identifier a 64 bit per creare un indirizzo. Per questo SLAAC richiede un prefisso /64.
+4.  L'host esegue la Duplicate Address Detection (DAD) per assicurarsi che l'indirizzo non sia già in uso sul link. Invia un messaggio Neighbor Solicitation (NS) all'indirizzo multicast solicited-node. Se non arriva in risposta alcun Neighbor Advertisement (NA), può usare l'indirizzo.
 
-1.  An IPv6 host sends a Router Solicitation (RS) message to the all-routers multicast address.
-2.  The routers on the network respond with a Router Advertisement (RA) message. The RA message contains a number of different options, such as the prefix that should be used for address autoconfiguration, the lifetime of the prefix, and the default router.
-3.  The IPv6 host uses the prefix in the RA message to create a global unicast address. It does this by combining the prefix with a 64-bit interface identifier. The interface identifier is typically created using the Modified EUI-64 format.
-4.  The IPv6 host then performs Duplicate Address Detection (DAD) to make sure that the address is not already in use on the network. It does this by sending a Neighbor Solicitation (NS) message to the solicited-node multicast address. If the host does not receive a Neighbor Advertisement (NA) message in response, it can then use the address.
+Gli host si fidano degli RA che ricevono, quindi un rogue RA è un attacco reale: un dispositivo sul link può annunciarsi come router o distribuire un prefisso falso. La contromisura è RA Guard sugli switch.
 
-## Types of Addresses Configured Using SLAAC
+## Tipi di indirizzi configurati con SLAAC
 
-SLAAC can be used to configure two types of addresses:
+SLAAC si applica a tre tipi di indirizzi:
 
-*   **Link-Local Addresses:** Link-local addresses are used for communication on a single link. They are not routable on the internet. Link-local addresses are always configured using SLAAC.
-*   **Global Unicast Addresses:** Global unicast addresses are used for communication on the internet. They are routable on the internet. Global unicast addresses can be configured using SLAAC or DHCPv6.
+*   **Indirizzi link-local:** usati per comunicare su un singolo link e mai instradati. L'host li forma da solo, senza un router.
+*   **Indirizzi unique local:** usati nelle reti private e non instradabili su internet. Si possono configurare con SLAAC quando il router annuncia un prefisso unique local.
+*   **Indirizzi global unicast:** instradabili su internet. Si possono configurare con SLAAC o DHCPv6.
 
-## Benefits of SLAAC
+## Vantaggi di SLAAC
 
-SLAAC provides a number of benefits, including:
+SLAAC offre:
 
-*   **Simplicity:** SLAAC is a very simple and efficient mechanism for address autoconfiguration.
-*   **No DHCP server required:** SLAAC does not require a DHCP server. This can simplify the management of the network.
-*   **Scalability:** SLAAC is a very scalable mechanism for address autoconfiguration. It can be used to configure a very large number of hosts.
+*   **Semplicità:** gli host si configurano da soli con le informazioni contenute nell'RA.
+*   **Nessun server DHCP necessario:** c'è un servizio in meno da gestire.
+*   **Scalabilità:** nessun server deve mantenere uno stato per ogni indirizzo, quindi funziona con un numero molto elevato di host.
 
-## SLAAC vs. DHCPv6
+## SLAAC e DHCPv6 a confronto
 
-SLAAC and DHCPv6 are two different mechanisms for address autoconfiguration in IPv6. SLAAC is a stateless mechanism, while DHCPv6 is a stateful mechanism.
+SLAAC è stateless: nessun server tiene traccia degli indirizzi. DHCPv6 può essere stateful, quando assegna gli indirizzi, o stateless, quando fornisce solo opzioni.
 
-SLAAC is a good choice for networks where simplicity and scalability are important. DHCPv6 is a good choice for networks where more control over the address allocation process is required.
+SLAAC è una buona scelta dove contano semplicità e scalabilità. DHCPv6 stateful è una buona scelta dove serve più controllo sull'assegnazione degli indirizzi.
 
-## Conclusion
+## Conclusione
 
-IPv6 Stateless Address Autoconfiguration (SLAAC) is a mechanism for IPv6 hosts to automatically configure their own IP addresses. It is a simple, efficient, and scalable mechanism that does not require a DHCP server. A deep understanding of SLAAC is essential for anyone who is responsible for managing an IPv6 network.
+SLAAC permette a un host di costruire i propri indirizzi a partire da un prefisso /64 annunciato dal router, senza un server DHCP. I sistemi moderni non ricavano più l'indirizzo dal MAC, a tutela della privacy. Nelle reti con dispositivi non fidati conviene attivare RA Guard sugli switch.

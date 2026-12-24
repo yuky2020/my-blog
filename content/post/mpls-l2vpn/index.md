@@ -1,8 +1,9 @@
 ---
-title: "A Deep Dive into MPLS L2VPN"
-description: "A technical exploration of MPLS L2VPN, a technology for providing Layer 2 VPN services over an MPLS network."
+title: "MPLS L2VPN: VPWS e VPLS"
+description: "Come funzionano i servizi VPN Layer 2 su una rete MPLS: VPWS, VPLS, pseudowire e il passaggio a EVPN."
 slug: "mpls-l2vpn"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
 tags:
@@ -14,46 +15,48 @@ tags:
 image: "cover.png"
 ---
 
-## Introduction to MPLS L2VPN
+## Introduzione a MPLS L2VPN
 
-Multiprotocol Label Switching (MPLS) Layer 2 Virtual Private Network (L2VPN) is a technology for providing Layer 2 VPN services over an MPLS network. It is a highly scalable and flexible technology that is used by service providers to provide Layer 2 VPN services to their customers.
+Multiprotocol Label Switching (MPLS) Layer 2 Virtual Private Network (L2VPN) è una tecnologia con cui i service provider offrono ai clienti servizi VPN Layer 2 su una rete MPLS.
 
-This article will provide a technical deep dive into MPLS L2VPN, exploring the different types of MPLS L2VPNs, their architecture, and how they work.
+## Tipi di MPLS L2VPN
 
-## Types of MPLS L2VPNs
+Esistono due tipi principali di MPLS L2VPN:
 
-There are two main types of MPLS L2VPNs:
+*   **Virtual Private Wire Service (VPWS):** servizio punto-punto. Collega due sedi del cliente come se fossero unite da un circuito Layer 2 dedicato.
+*   **Virtual Private LAN Service (VPLS):** servizio multipunto-multipunto. Collega più sedi del cliente come se fossero tutte sulla stessa LAN Ethernet.
 
-*   **Virtual Private Wire Service (VPWS):** VPWS is a point-to-point L2VPN service. It is used to connect two customer sites together as if they were connected by a dedicated Layer 2 circuit.
-*   **Virtual Private LAN Service (VPLS):** VPLS is a multipoint-to-multipoint L2VPN service. It is used to connect multiple customer sites together as if they were all connected to the same Ethernet LAN.
+EVPN (RFC 7432) sta sostituendo VPLS, perché apprende i MAC address tramite BGP.
 
-## VPWS Architecture and Operation
+## Architettura e funzionamento di VPWS
 
-The VPWS architecture is made up of a number of different components:
+L'architettura VPWS ha tre componenti:
 
-*   **Customer Edge (CE) Router:** The CE router is a router that is located at the customer's site. It is connected to the provider edge (PE) router.
-*   **Provider Edge (PE) Router:** The PE router is a router that is located at the edge of the service provider's network. It is connected to the CE router and to the provider (P) routers.
-*   **Provider (P) Router:** The P router is a router that is located in the core of the service provider's network. It is responsible for forwarding traffic between the PE routers.
+*   **Customer Edge (CE):** il dispositivo nella sede del cliente, router o switch, collegato al router provider edge (PE).
+*   **Router Provider Edge (PE):** il router al bordo della rete del provider, collegato al CE e ai router provider (P).
+*   **Router Provider (P):** un router nel core della rete del provider, che inoltra il traffico tra i router PE.
 
-VPWS works by creating a pseudowire between two PE routers. A pseudowire is a virtual connection that emulates a physical wire. The pseudowire is used to carry the customer's Layer 2 traffic between the two sites.
+VPWS crea uno pseudowire tra due router PE. Uno pseudowire è una connessione virtuale che emula un cavo fisico e trasporta il traffico Layer 2 del cliente tra le due sedi.
 
-## VPLS Architecture and Operation
+## Architettura e funzionamento di VPLS
 
-The VPLS architecture is made up of the same components as the VPWS architecture. However, in a VPLS network, the PE routers are fully meshed. This means that each PE router has a pseudowire to every other PE router in the VPLS instance.
+VPLS usa gli stessi componenti di VPWS, ma i router PE sono in full mesh: ogni PE ha uno pseudowire verso ciascun altro PE dell'istanza VPLS.
 
-VPLS works by creating a virtual switch instance (VSI) on each PE router. The VSI is a virtual switch that is used to switch the customer's Layer 2 traffic between the different sites.
+Ogni router PE ha una virtual switching instance (VSI), uno switch virtuale che inoltra il traffico Layer 2 del cliente tra le sedi.
 
-When a PE router receives a Layer 2 frame from a CE router, it performs a lookup in the VSI to find the destination MAC address. If the destination MAC address is in the VSI, the PE router forwards the frame to the corresponding PE router over the pseudowire. If the destination MAC address is not in the VSI, the PE router floods the frame to all of the other PE routers in the VPLS instance.
+Quando un PE riceve un frame Layer 2 da un CE, cerca il MAC address di destinazione nella VSI. Se l'indirizzo è noto, il PE inoltra il frame sullo pseudowire corrispondente. Se non lo è, il PE esegue il flooding del frame verso tutti gli altri PE dell'istanza VPLS.
 
-## Benefits of MPLS L2VPN
+Per evitare loop, VPLS usa lo split horizon tra gli pseudowire: un frame ricevuto da uno pseudowire non viene inoltrato su un altro pseudowire. È il full mesh a renderlo possibile, perché ogni PE riceve già il frame direttamente dal primo.
 
-MPLS L2VPN provides a number of benefits, including:
+## Vantaggi di MPLS L2VPN
 
-*   **Scalability:** MPLS L2VPN is a very scalable technology. It can support thousands of customers and tens of thousands of sites.
-*   **Flexibility:** MPLS L2VPN is a very flexible technology. It can be used to provide a wide range of Layer 2 VPN services.
-*   **Security:** MPLS L2VPN is a very secure technology. It provides a high degree of isolation between the different customers.
-*   **Quality of Service (QoS):** MPLS L2VPN can be used to provide QoS for the different customers.
+MPLS L2VPN offre:
 
-## Conclusion
+*   **Scalabilità:** la stessa rete MPLS può servire molti clienti e molte sedi.
+*   **Flessibilità:** supporta servizi Layer 2 sia punto-punto sia multipunto.
+*   **Isolamento:** il traffico di ogni cliente resta separato da quello degli altri. Isolamento non significa cifratura: le VPN MPLS non cifrano, quindi i dati riservati vanno cifrati a parte.
+*   **Quality of Service (QoS):** il provider può applicare la QoS al traffico dei diversi clienti.
 
-MPLS L2VPN is a technology for providing Layer 2 VPN services over an MPLS network. It is a highly scalable, flexible, and secure technology that is used by service providers to provide Layer 2 VPN services to their customers. A deep understanding of MPLS L2VPN is essential for anyone who is responsible for managing a service provider network.
+## Conclusione
+
+VPWS collega due sedi con uno pseudowire, mentre VPLS estende una LAN Ethernet su più sedi. Per i servizi multipunto EVPN sta prendendo il posto di VPLS. In tutti i casi i clienti sono isolati tra loro, ma il loro traffico non è cifrato.

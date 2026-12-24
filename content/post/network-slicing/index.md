@@ -1,8 +1,9 @@
 ---
-title: "One Network, Many Services: An Introduction to Network Slicing"
-description: "A look at how network slicing is being used to create multiple virtual networks on top of a single physical network."
+title: "Una rete, molti servizi: introduzione al network slicing"
+description: "Come il network slicing permette di creare più reti virtuali sopra un'unica rete fisica."
 slug: "network-slicing"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
 tags:
@@ -12,31 +13,29 @@ tags:
 image: "cover.png"
 ---
 
-## The Problem with a One-Size-Fits-All Network
+## Il problema di una rete uguale per tutti
 
-Traditional networks are designed to be one-size-fits-all. This means that they are not optimized for any particular type of application. This can be a problem for applications that have specific requirements, such as low latency or high bandwidth.
+Le reti tradizionali sono progettate per servire ogni tipo di applicazione allo stesso modo. È un problema per le applicazioni con requisiti specifici, come bassa latenza o banda elevata.
 
-## What is Network Slicing?
+## Che cos'è il network slicing?
 
-Network slicing is a new technology that is being used to create multiple virtual networks on top of a single physical network. Each virtual network, or slice, can be customized to meet the specific needs of a particular application.
+Il network slicing crea più reti virtuali sopra un'unica rete fisica. Ogni rete virtuale, o slice, può essere personalizzata per le esigenze di una particolare applicazione. Lo slicing è definito dal 3GPP per il 5G e richiede il core 5G standalone.
 
-## How Does Network Slicing Work?
+## Come funziona il network slicing?
 
-Network slicing works by using a variety of technologies, including:
+Il network slicing combina diverse tecnologie:
 
-*   **Software-Defined Networking (SDN):** SDN is used to create and manage the virtual networks.
-*   **Network Functions Virtualization (NFV):** NFV is used to virtualize the network functions, such as firewalls and load balancers.
-*   **Orchestration:** Orchestration is used to automate the creation and management of the network slices.
+*   **Software-Defined Networking (SDN):** serve a creare e gestire le reti virtuali.
+*   **Network Functions Virtualization (NFV):** serve a virtualizzare le funzioni di rete, come firewall e load balancer.
+*   **Orchestrazione:** serve ad automatizzare la creazione e la gestione delle slice.
 
-## Benefits of Network Slicing
+## Vantaggi del network slicing
 
-Network slicing can provide a number of benefits, including:
+*   **Prestazioni migliori:** a un'applicazione si possono assegnare le risorse specifiche di cui ha bisogno.
+*   **Maggiore agilità:** si possono creare nuove slice senza costruire una nuova rete fisica.
+*   **Costi ridotti:** più applicazioni condividono un'unica rete fisica.
+*   **Più sicurezza:** il traffico di applicazioni diverse è isolato. L'isolamento è logico, perché le slice girano su hardware condiviso.
 
-*   **Improved Performance:** Network slicing can help to improve the performance of applications by providing them with the specific resources they need.
-*   **Increased Agility:** Network slicing can help organizations to be more agile by allowing them to quickly and easily create new network slices.
-*   **Reduced Costs:** Network slicing can help to reduce costs by allowing organizations to share a single physical network among multiple applications.
-*   **Enhanced Security:** Network slicing can help to enhance security by isolating the traffic of different applications from each other.
+## Conclusione
 
-## Conclusion
-
-Network slicing is a new and innovative technology that has the potential to revolutionize the way we build and manage networks. It offers a number of benefits over the traditional one-size-fits-all approach, including improved performance, increased agility, and reduced costs. As 5G networks continue to be rolled out, network slicing is likely to become an increasingly popular option for delivering a wide range of services.
+Il network slicing permette a un'unica rete fisica di offrire servizi con requisiti diversi. Dipende dal core 5G standalone e il suo isolamento è logico, non fisico: conviene verificare entrambi i punti prima di farci affidamento.

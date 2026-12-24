@@ -226,6 +226,8 @@ dl div{grid-template-columns:90px 1fr}
 .vicini{grid-template-columns:1fr;margin-top:56px}.percorsi{padding-top:64px}.primo{min-height:0}.vicini .dopo{grid-column:1;order:-1}.piede-griglia{grid-template-columns:1fr 1fr}.testo h2{font-size:1.4rem}
 }
 @media(max-width:480px){.menu{padding-inline:20px}.largo{width:calc(100% - 40px)}.serie{gap:32px 16px}.scheda h3{font-size:1.05rem}.firma span{display:none}.scheda p{font-size:15.5px}.aree-grandi{grid-template-columns:1fr}}
+@media(max-width:420px){.firma i{display:none}}
+@media(max-width:340px){.firma::after{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 .testo .highlight pre,.testo .highlight pre code,.testo .highlight .lnt,.testo .highlight .line{font-size:14.5px;line-height:22px}.testo .highlight .lnt{display:block}
 .testo .esegui{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}.esegui-nota{font-size:15px;color:var(--quieto)}

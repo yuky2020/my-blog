@@ -1,8 +1,9 @@
 ---
-title: "A Deep Dive into Cisco ACI (Application Centric Infrastructure)"
-description: "A technical exploration of Cisco ACI, a policy-based automation solution for data center networks."
+title: "Cisco ACI (Application Centric Infrastructure)"
+description: "Panoramica tecnica su architettura, componenti e automazione basata su policy di Cisco ACI per i data center."
 slug: "cisco-aci"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
 tags:
@@ -12,50 +13,44 @@ tags:
 image: "cover.png"
 ---
 
-## Introduction to Cisco ACI
+## Introduzione a Cisco ACI
 
-Cisco Application Centric Infrastructure (ACI) is a policy-based automation solution for data center networks. It is a holistic architecture that provides centralized automation and policy-driven application profiles. ACI is designed to simplify, optimize, and accelerate the entire application deployment lifecycle.
+Cisco Application Centric Infrastructure (ACI) è un'architettura di automazione basata su policy per le reti di data center. Offre gestione centralizzata e Application Profile guidati da policy per configurare e gestire la fabric in modo uniforme.
 
-This article will provide a technical deep dive into Cisco ACI, exploring its architecture, key components, and how it is being used to build next-generation data centers.
+## Architettura di Cisco ACI
 
-## Cisco ACI Architecture
+Cisco ACI utilizza una topologia spine-leaf a due livelli composta da switch spine e switch leaf. I server si collegano agli switch leaf e ogni leaf si collega agli switch spine, senza collegamenti diretti tra leaf o tra spine.
 
-The Cisco ACI architecture is based on a spine-leaf topology. The spine-leaf topology is a two-layer network topology that is made up of spine switches and leaf switches. The leaf switches are connected to the servers, and the spine switches are connected to the leaf switches. There are no connections between the leaf switches and no connections between the spine switches.
+Spine e leaf eseguono un overlay VXLAN su un underlay IS-IS, utilizzando COOP e MP-BGP. La fabric è gestita centralmente dall'Application Policy Infrastructure Controller (APIC), che si occupa di configurazione, distribuzione delle policy e monitoraggio. Poiché l'inoltro rimane sugli switch, se il cluster APIC va giù il traffico continua a fluire regolarmente.
 
-The ACI fabric is managed by a centralized controller called the Application Policy Infrastructure Controller (APIC). The APIC is the single point of management for the entire ACI fabric. It is responsible for all aspects of the fabric, including configuration, policy enforcement, and monitoring.
+## Componenti principali di Cisco ACI
 
-## Key Components of Cisco ACI
+I componenti chiave dell'architettura Cisco ACI sono:
 
-The Cisco ACI architecture is made up of a number of key components, including:
+*   **Application Policy Infrastructure Controller (APIC):** il cluster di controller centralizzato che funge da unico punto di gestione della fabric.
+*   **Spine Switch:** il livello core della fabric, incaricato di inoltrare il traffico tra gli switch leaf.
+*   **Leaf Switch:** il livello di accesso della fabric, a cui si collegano server e reti esterne.
+*   **Application Profile:** contenitori logici che definiscono i requisiti di rete di un'applicazione raggruppando endpoint group (EPG), contract e policy.
+*   **Endpoint Group (EPG):** insiemi di endpoint (server fisici, macchine virtuali o container) che condividono gli stessi requisiti di rete. Gli endpoint nello stesso EPG possono comunicare tra loro per impostazione predefinita.
+*   **Contract:** regole che definiscono quali EPG possono comunicare e con quali protocolli. Per impostazione predefinita, gli EPG non possono comunicare tra loro senza un contract.
 
-*   **Application Policy Infrastructure Controller (APIC):** The APIC is the centralized controller for the ACI fabric. It is the single point of management for the entire fabric.
-*   **Spine Switches:** The spine switches are the core of the ACI fabric. They are responsible for forwarding traffic between the leaf switches.
-*   **Leaf Switches:** The leaf switches are the edge of the ACI fabric. They are responsible for connecting the servers to the fabric.
-*   **Application Network Profiles (ANPs):** ANPs are used to define the networking requirements of an application. They are a collection of endpoint groups (EPGs), contracts, and policies.
-*   **Endpoint Groups (EPGs):** EPGs are a collection of endpoints that have the same networking requirements. Endpoints can be physical servers, virtual machines, or containers.
-*   **Contracts:** Contracts are used to define the communication rules between EPGs. They specify which EPGs can communicate with each other and what protocols they can use.
+## Automazione basata su policy
 
-## Policy-Based Automation
+Cisco ACI configura e gestisce la rete attraverso policy centralizzate. Le policy vengono definite sull'APIC e distribuite automaticamente agli switch della fabric, semplificando la gestione quotidiana e automatizzando le attività ripetitive.
 
-Cisco ACI is a policy-based automation solution. This means that the network is configured and managed based on a set of policies. The policies are defined in the APIC, and they are then pushed down to the ACI fabric.
+## Approccio application-centric
 
-The use of policies makes it much easier to manage the network. It also makes it possible to automate many of the tasks that are currently performed by network engineers.
+Invece di configurare porte e VLAN apparato per apparato, ACI struttura la rete intorno ai requisiti delle applicazioni. Raggruppare i workload in EPG e collegarli tramite contract rende più coerenti il rilascio e le modifiche nel tempo.
 
-## Application Centricity
+## Vantaggi di Cisco ACI
 
-Cisco ACI is an application-centric solution. This means that the network is designed and managed around the needs of the applications. This is in contrast to traditional networking, which is designed and managed around the needs of the network.
+I principali vantaggi operativi di Cisco ACI comprendono:
 
-The application-centric approach of ACI makes it much easier to deploy and manage applications. It also makes it possible to provide a higher level of service to the applications.
+*   **Gestione semplificata:** un unico punto di controllo gestisce configurazione e monitoraggio dell'intera fabric.
+*   **Maggiore agilità:** profili e contract riutilizzabili accelerano il rilascio di nuove applicazioni.
+*   **Maggiore sicurezza:** la comunicazione tra EPG è bloccata di default e consentita solo tramite contract espliciti.
+*   **Riduzione dei costi:** l'automazione tramite policy riduce gli interventi manuali ripetitivi.
 
-## Benefits of Cisco ACI
+## Conclusione
 
-Cisco ACI can provide a number of benefits, including:
-
-*   **Simplified management:** ACI simplifies the management of the data center network by providing a single point of management for the entire fabric.
-*   **Increased agility:** ACI increases agility by allowing for the rapid deployment of new applications.
-*   **Improved security:** ACI improves security by providing a policy-based security model that is based on the principle of "never trust, always verify."
-*   **Reduced costs:** ACI can help to reduce costs by automating many of the tasks that are currently performed by network engineers.
-
-## Conclusion
-
-Cisco ACI is a powerful and flexible solution for data center networks. It is a policy-based automation solution that is designed to simplify, optimize, and accelerate the entire application deployment lifecycle. As data centers continue to become more complex, Cisco ACI is likely to become an increasingly popular option for managing them.
+Cisco ACI combina una fabric spine-leaf VXLAN con una gestione centralizzata basata su policy tramite APIC. Organizzando i workload in Application Profile, EPG e contract espliciti, standardizza il provisioning del data center mantenendo il data plane indipendente dalla disponibilità del controller.

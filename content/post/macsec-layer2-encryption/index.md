@@ -102,7 +102,7 @@ rinviato (replay) fallisce il controllo del PN.
 ## La difesa
 
 Su Linux MACsec è un'interfaccia virtuale costruita sopra una fisica. Esempio con chiavi statiche (utile
-per il lab; in produzione le chiavi arrivano da MKA, ad esempio con `wpa_supplicant` o `mka`):
+per il lab; in produzione le chiavi arrivano da MKA, ad esempio con `wpa_supplicant`):
 
 ```bash {hl_lines=[2,3,5,7]}
 # su host A (MAC 52:54:00:aa:00:01), peer B (MAC 52:54:00:bb:00:02)

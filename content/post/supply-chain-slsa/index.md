@@ -1,6 +1,6 @@
 ---
 title: "Supply chain e SLSA: fidarsi della build"
-description: "SolarWinds ha mostrato che un attaccante non ha bisogno del tuo codice: gli basta la tua pipeline. SLSA è un framework di livelli che rende la build verificabile tramite la provenienza. Cosa attacca la supply chain e come i quattro livelli di SLSA alzano l'asticella."
+description: "SolarWinds ha mostrato che un attaccante non ha bisogno del tuo codice: gli basta la tua pipeline. SLSA è un framework di livelli che rende la build verificabile tramite la provenienza. Cosa attacca la supply chain e come i tre livelli di SLSA alzano l'asticella."
 slug: "supply-chain-slsa"
 date: 2026-05-26T09:00:00+02:00
 lastmod: 2026-12-24T18:00:00+01:00

@@ -164,7 +164,7 @@ Con tre nodi Linux sulla stessa rete (containerlab o namespace di rete vanno ben
 <li>L'IP virtuale compare sull'interfaccia del nodo con priority più alta (il master). Dopo aver fermato
 <code>keepalived</code> sul master, il backup lo rileva e assume l'IP entro circa <code>T_down</code>
 secondi, coerente con la formula: con <code>advert_int 1</code> e priority del backup pari a 90, il
-failover osservato è vicino a 3,4 secondi.</li>
+failover osservato è vicino a 3,6 secondi.</li>
 <li>Con la regola applicata, i pacchetti protocollo 112 generati dal terzo nodo verso
 <code>224.0.0.18</code> vengono scartati dal filtro <code>forward</code> prima di raggiungere le altre
 interfacce: <code>tcpdump</code> sulle porte dei router non mostra più traffico VRRP proveniente da

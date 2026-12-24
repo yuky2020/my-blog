@@ -109,7 +109,7 @@ Link 2 (eth0): 2001:db8:bad::53
 ```
 
 Il traffico passa dall'attaccante, che può fare NAT66 e leggere tutto, oppure semplicemente scartarlo. Il
-secondo scenario è un DoS: un RA con `routerlifetime=0` fa **cancellare** il vero default router dagli host.
+secondo scenario è un DoS: un RA con `routerlifetime=0`, inviato con l'indirizzo sorgente del router vero, fa **cancellare** il vero default router dagli host.
 Non serve nemmeno la malizia: uno smartphone con tethering o un Windows con Internet Connection Sharing che
 emette RA per errore produce lo stesso disastro. Gli indirizzi sopra sono di documentazione (RFC 3849).
 

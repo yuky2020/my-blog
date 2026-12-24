@@ -1,8 +1,9 @@
 ---
-title: "The Next Frontier in Cloud-Native: An Introduction to Serverless Networking"
-description: "A look at how serverless computing is changing the way we think about networking."
+title: "Introduzione al serverless networking"
+description: "Come il serverless computing cambia la progettazione della rete, il collegamento alle VPC e la connettività gestita dalla piattaforma."
 slug: "serverless-networking"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
     - Cloud
@@ -13,30 +14,32 @@ tags:
 image: "cover.png"
 ---
 
-## The Rise of Serverless Computing
+## La diffusione del serverless computing
 
-Serverless computing is a new way of building and deploying applications. In a serverless model, you don't have to worry about managing servers. You simply write your code and deploy it to a serverless platform. The platform then takes care of all the details of running your code, including provisioning servers, scaling, and patching.
+Nel modello serverless si scrive e si distribuisce il codice senza gestire i server. La piattaforma si occupa automaticamente del provisioning dei server, dello scaling e del patching.
 
-## The Challenges of Serverless Networking
+## Le sfide del serverless networking
 
-Networking serverless applications can be challenging. This is because serverless applications are even more dynamic than containerized applications. They can be invoked at any time, and they can run for a very short period of time. This makes it difficult to use traditional networking approaches, which are designed for long-running applications.
+Le applicazioni serverless sono ancora più dinamiche di quelle basate su container: le funzioni possono essere invocate in qualsiasi momento e restano attive per tempi molto brevi. Gli approcci di networking tradizionali, pensati per carichi di lavoro a lunga durata, si adattano male a questo modello di esecuzione.
 
-## What is Serverless Networking?
+Quando una funzione deve raggiungere reti private, viene collegata a una VPC (nel caso di AWS Lambda tramite interfacce di rete). Questo collegamento comporta conseguenze pratiche: l'accesso in uscita verso internet richiede in genere un NAT gateway e la gestione delle interfacce di rete può incidere sulla latenza di cold start.
 
-Serverless networking is a new approach to networking that is designed to meet the needs of serverless applications. Serverless networking is based on a number of key principles, including:
+## Cos'è il serverless networking?
 
-*   **Event-driven:** Serverless networking is event-driven. This means that network services are only provisioned when they are needed.
-*   **Ephemeral:** Serverless networking is ephemeral. This means that network services are only provisioned for the duration of a function invocation.
-*   **Managed:** Serverless networking is a managed service. This means that the serverless platform is responsible for all aspects of the network.
+Il serverless networking adatta la connettività alle esigenze dei carichi serverless seguendo tre principi:
 
-## Key Technologies for Serverless Networking
+*   **Event-driven:** i servizi di rete vengono allocati solo quando servono.
+*   **Effimero:** i servizi di rete esistono solo per la durata dell'invocazione della funzione.
+*   **Gestito:** la piattaforma serverless si fa carico dell'operatività della rete sottostante.
 
-A number of key technologies are used for serverless networking, including:
+## Tecnologie principali per il serverless networking
 
-*   **AWS Lambda:** AWS Lambda is a serverless computing platform from Amazon Web Services.
-*   **Azure Functions:** Azure Functions is a serverless computing platform from Microsoft Azure.
-*   **Google Cloud Functions:** Google Cloud Functions is a serverless computing platform from Google Cloud.
+Tra le piattaforme serverless più diffuse rientrano:
 
-## Conclusion
+*   **AWS Lambda:** piattaforma serverless di Amazon Web Services, che accede alle reti private collegandosi a una VPC tramite interfacce di rete.
+*   **Azure Functions:** piattaforma serverless di Microsoft Azure.
+*   **Cloud Run functions:** piattaforma serverless di Google Cloud (in precedenza Google Cloud Functions).
 
-Serverless networking is a new and innovative way to network serverless applications. It offers a number of benefits over the traditional approach, including increased agility, improved scalability, and reduced costs. As organizations continue to embrace serverless computing, serverless networking is likely to become an increasingly popular option for networking them.
+## Conclusione
+
+Il serverless networking adatta la connettività a funzioni brevi ed event-driven, spostando la gestione ordinaria della rete sulla piattaforma. Collegare le funzioni a una VPC privata introduce vincoli progettuali come l'uso di un NAT gateway per il traffico in uscita e l'impatto sul cold start. La scelta dell'architettura dipende quindi dal compromesso tra semplicità di gestione e requisiti di accesso alle reti private.

@@ -1,8 +1,9 @@
 ---
-title: "The Edge of Tomorrow: An Introduction to Edge Computing"
-description: "Exploring the shift from centralized cloud computing to a more distributed model where data is processed at the edge of the network."
+title: "Introduzione all'edge computing"
+description: "Il passaggio dal cloud computing centralizzato a un modello distribuito in cui i dati si elaborano ai margini della rete."
 slug: "edge-computing"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
     - Cloud
@@ -13,33 +14,33 @@ tags:
 image: "cover.png"
 ---
 
-## The Centralized Cloud Model
+## Il modello cloud centralizzato
 
-For the past decade, cloud computing has been the dominant paradigm for IT infrastructure. In the centralized cloud model, data is sent from devices and sensors to a central cloud for processing and storage. This model has been very successful, but it has its limitations.
+Nell'ultimo decennio il cloud computing è stato il modello dominante per l'infrastruttura IT. Dispositivi e sensori inviano i dati a un cloud centrale che li elabora e li archivia. Il modello ha avuto molto successo, ma ha dei limiti.
 
-As the number of connected devices and the volume of data they generate continues to grow, the centralized cloud model is starting to show its cracks. Sending all of that data to a central cloud can be slow and expensive. It can also introduce latency, which is not acceptable for many real-time applications.
+Con l'aumento dei dispositivi connessi e del volume di dati, inviare tutto a un cloud centrale può essere lento e costoso. Si aggiunge anche latenza, che molte applicazioni real-time non possono accettare.
 
-## What is Edge Computing?
+## Che cos'è l'edge computing?
 
-Edge computing is a distributed computing paradigm that brings computation and data storage closer to the sources of data. In an edge computing model, data is processed at the edge of the network, rather than in a centralized cloud. This can be done on the device itself, or on a nearby edge server.
+L'edge computing è un modello di calcolo distribuito che avvicina elaborazione e storage alle sorgenti dei dati. I dati si elaborano ai margini della rete, sul dispositivo stesso o su un edge server vicino, anziché in un cloud centralizzato.
 
-## Key Drivers for Edge Computing
+## I fattori che spingono l'edge computing
 
-Several factors are driving the adoption of edge computing:
+Diversi fattori ne favoriscono l'adozione:
 
-*   **The Internet of Things (IoT):** The proliferation of IoT devices is generating massive amounts of data. Edge computing provides a way to process this data locally, without having to send it all to the cloud.
-*   **5G:** The rollout of 5G networks is providing the high bandwidth and low latency required for many edge computing applications.
-*   **Real-time Applications:** Many new applications, such as autonomous vehicles and augmented reality, require real-time processing. Edge computing is essential for these applications, as it can provide the low latency they need.
+*   **Internet of Things (IoT):** i dispositivi IoT generano grandi quantità di dati. L'edge computing li elabora localmente, senza inviarli tutti al cloud.
+*   **5G:** le reti 5G offrono la banda elevata e la bassa latenza che servono a molte applicazioni edge.
+*   **Applicazioni real-time:** applicazioni come i veicoli autonomi e la realtà aumentata richiedono un'elaborazione in tempo reale, e quindi bassa latenza.
 
-## Benefits of Edge Computing
+## Vantaggi dell'edge computing
 
-Edge computing can provide a number of benefits, including:
+I vantaggi principali sono:
 
-*   **Reduced Latency:** By processing data at the edge, edge computing can significantly reduce latency. This is critical for real-time applications.
-*   **Reduced Bandwidth Costs:** By processing data locally, edge computing can reduce the amount of data that needs to be sent to the cloud. This can lead to significant cost savings.
-*   **Improved Reliability:** Edge computing can improve the reliability of applications by reducing their dependence on the cloud. If the connection to the cloud is lost, the application can continue to run on the edge.
-*   **Enhanced Security and Privacy:** By keeping data at the edge, edge computing can help to improve security and privacy. Sensitive data does not need to be sent to the cloud, where it could be more vulnerable to attack.
+*   **Latenza ridotta:** i dati si elaborano vicino a dove vengono prodotti, aspetto critico per le applicazioni real-time.
+*   **Costi di banda ridotti:** si inviano meno dati al cloud, e questo può abbassare i costi.
+*   **Maggiore affidabilità:** le applicazioni dipendono meno dal cloud. Se la connessione cade, possono continuare a funzionare all'edge.
+*   **Più sicurezza e privacy:** i dati sensibili possono restare in locale invece di essere inviati al cloud, e questo ne riduce l'esposizione.
 
-## Conclusion
+## Conclusione
 
-Edge computing is a major shift in the way we think about IT infrastructure. It is a key enabler for many new and emerging applications, and it is poised to have a major impact on a wide range of industries. As the world becomes more connected, edge computing will become increasingly important for processing the massive amounts of data that are being generated at the edge of the network.
+L'edge computing sposta l'elaborazione più vicino a dove nascono i dati. Ha senso quando la latenza, i costi di banda o la dipendenza dalla connessione al cloud sono un problema reale. Negli altri casi il modello cloud centralizzato resta valido.

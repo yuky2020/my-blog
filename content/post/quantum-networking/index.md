@@ -1,8 +1,9 @@
 ---
-title: "The Quantum Leap: An Introduction to Quantum Networking"
-description: "A glimpse into the future of networking, where quantum mechanics will be used to create a new generation of ultra-secure and powerful networks."
+title: "Il salto quantistico: introduzione al quantum networking"
+description: "Cosa sono le reti quantistiche, a cosa potrebbero servire e quali problemi restano aperti."
 slug: "quantum-networking"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
 tags:
@@ -12,28 +13,28 @@ tags:
 image: "cover.png"
 ---
 
-## The Limitations of Classical Networking
+## I limiti delle reti classiche
 
-Classical networking is based on the principles of classical physics. In a classical network, information is encoded as bits, which can be either a 0 or a 1. This has been a very successful model, but it has its limitations.
+In una rete classica l'informazione è codificata in bit, ciascuno dei quali vale 0 oppure 1. È un modello che funziona molto bene, ma ha un limite: chi intercetta il traffico può farlo senza essere scoperto.
 
-One of the biggest limitations of classical networking is that it is vulnerable to eavesdropping. An eavesdropper can intercept the information that is being transmitted over a classical network without being detected.
+Se il traffico è protetto da una cifratura moderna, può essere intercettato ma non letto. Il rischio a lungo termine è un computer quantistico in grado di violare RSA ed ECC. La risposta pratica a questo rischio, oggi, è la crittografia post-quantum, che funziona sulle reti classiche.
 
-## What is Quantum Networking?
+## Che cos'è il quantum networking?
 
-Quantum networking is a new type of networking that is based on the principles of quantum mechanics. In a quantum network, information is encoded as qubits, which can be a 0, a 1, or both at the same time. This allows for a number of new and powerful applications, including:
+Il quantum networking si basa sui principi della meccanica quantistica. L'informazione è codificata in qubit. Un qubit si trova in una sovrapposizione degli stati 0 e 1, e misurandolo si ottiene uno dei due valori. Le applicazioni principali sono:
 
-*   **Quantum Cryptography:** Quantum cryptography is a new type of cryptography that is based on the principles of quantum mechanics. It is much more secure than classical cryptography, and it is impossible to eavesdrop on a quantum communication channel without being detected.
-*   **Distributed Quantum Computing:** Quantum networking will make it possible to connect multiple quantum computers together to create a distributed quantum computer. This will allow for the solution of problems that are intractable for even the most powerful classical computers.
-*   **Enhanced Sensing:** Quantum networking will make it possible to create a new generation of ultra-sensitive sensors. These sensors could be used for a wide range of applications, from medical imaging to environmental monitoring.
+*   **Crittografia quantistica:** l'esempio più noto è la Quantum Key Distribution (QKD), in cui un tentativo di intercettazione sul canale quantistico disturba i qubit e può essere rilevato. La QKD protegge solo lo scambio delle chiavi: ha comunque bisogno di un canale classico autenticato e non sostituisce la cifratura.
+*   **Calcolo quantistico distribuito:** più computer quantistici potrebbero essere collegati per lavorare come uno solo, per affrontare problemi intrattabili per i computer classici.
+*   **Sensori più sensibili:** sensori quantistici collegati tra loro potrebbero raggiungere una sensibilità maggiore, con usi che vanno dall'imaging medico al monitoraggio ambientale.
 
-## The Challenges of Quantum Networking
+## Le sfide del quantum networking
 
-Quantum networking is still in its early stages of development, and there are a number of challenges that need to be overcome before it can be widely deployed. These challenges include:
+Il quantum networking è ancora in una fase iniziale, e prima di una diffusione su larga scala restano da risolvere diversi problemi:
 
-*   **Building quantum repeaters:** Quantum signals can only travel a short distance before they become too weak to be detected. Quantum repeaters will be needed to extend the range of quantum networks.
-*   **Developing quantum software:** New software will need to be developed to control and manage quantum networks.
-*   **Integrating quantum and classical networks:** Quantum networks will need to be integrated with classical networks in order to be useful.
+*   **Costruire i quantum repeater:** il segnale si indebolisce con la distanza perché lungo il percorso si perdono fotoni. Non si può copiare e amplificare come in una rete classica, perché uno stato quantistico sconosciuto non può essere clonato (teorema di no-cloning). Per estendere la portata servono i quantum repeater.
+*   **Sviluppare software quantistico:** serve nuovo software per controllare e gestire le reti quantistiche.
+*   **Integrare reti quantistiche e classiche:** per essere utili, le reti quantistiche devono funzionare insieme a quelle classiche.
 
-## Conclusion
+## Conclusione
 
-Quantum networking is a new and exciting field that has the potential to revolutionize the way we communicate. It is still in its early stages of development, but it is one that is likely to have a major impact on our lives in the years to come.
+Il quantum networking è un campo di ricerca promettente, ma non è pronto per una diffusione su larga scala, e i repeater sono uno dei principali problemi aperti. Per proteggere i dati dai futuri computer quantistici, il passo da fare oggi è la crittografia post-quantum.

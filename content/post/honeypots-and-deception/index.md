@@ -110,7 +110,7 @@ Il punto critico è **l'isolamento**: l'honeypot deve essere visibile all'attacc
 raggiungere la produzione. Si mette in una VLAN dedicata e si permette solo il traffico in ingresso
 verso le porte esca e l'uscita verso il collector:
 
-```nginx {hl_lines=[7,9,12,14]}
+```nginx {hl_lines=[7,9,11]}
 table inet decoy {
   chain forward {
     type filter hook forward priority 0; policy drop;
@@ -120,10 +120,8 @@ table inet decoy {
     iifname "wan0" ip daddr 10.66.0.10 tcp dport { 22, 23, 80 } accept
     # il decoy può solo loggare verso il collector
     iifname "decoy0" ip daddr 10.20.0.5 tcp dport 5514 accept
-    # tutto il resto dal decoy è bloccato e tracciato
+    # tutto il resto dal decoy, produzione compresa, è bloccato e tracciato
     iifname "decoy0" log prefix "DECOY-EGRESS " counter drop
-    # nessun accesso alla produzione
-    iifname "decoy0" oifname "lan0" drop
   }
 }
 ```

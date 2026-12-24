@@ -1,6 +1,6 @@
 ---
 title: "Zero Trust in pratica: la serie"
-description: "Una serie in 19 capitoli per capire e costruire lo Zero Trust davvero: dai cinque principi NIST all'identità come perimetro, ZTNA, microsegmentazione, mTLS, policy as code e migrazione. Mappa e ordine di lettura."
+description: "Una serie in 19 capitoli per capire e costruire lo Zero Trust davvero: dai cinque principi all'identità come perimetro, ZTNA, microsegmentazione, mTLS, policy as code e migrazione. Mappa e ordine di lettura."
 slug: "zero-trust-la-serie"
 date: 2026-05-12T09:00:00+02:00
 lastmod: 2026-05-12T09:00:00+02:00
@@ -54,7 +54,7 @@ flowchart TD
 ## I capitoli
 
 **Fondamenti**
-- 01 — I cinque principi dello Zero Trust (NIST 800-207)
+- 01 — I cinque principi dello Zero Trust
 - 02 — Oltre il perimetro: perché il modello castello-e-fossato non basta più
 
 **Identità**

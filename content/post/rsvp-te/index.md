@@ -1,8 +1,9 @@
 ---
-title: "A Deep Dive into RSVP-TE"
-description: "A technical exploration of Resource Reservation Protocol - Traffic Engineering (RSVP-TE), a signaling protocol for MPLS traffic engineering."
+title: "RSVP-TE in dettaglio"
+description: "Come il Resource Reservation Protocol - Traffic Engineering (RSVP-TE) segnala i Label Switched Path in una rete MPLS."
 slug: "rsvp-te"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
 tags:
@@ -12,50 +13,50 @@ tags:
 image: "cover.png"
 ---
 
-## Introduction to RSVP-TE
+## Introduzione a RSVP-TE
 
-Resource Reservation Protocol - Traffic Engineering (RSVP-TE) is a signaling protocol for MPLS traffic engineering. It is an extension to the original RSVP protocol, and it is used to establish and maintain Label Switched Paths (LSPs) in an MPLS network.
+Resource Reservation Protocol - Traffic Engineering (RSVP-TE) è un protocollo di segnalazione per il traffic engineering MPLS. Estende il protocollo RSVP originale per creare e mantenere Label Switched Path (LSP) in una rete MPLS.
 
-This article will provide a technical deep dive into RSVP-TE, exploring its architecture, key components, and how it works.
+## Architettura di RSVP-TE
 
-## RSVP-TE Architecture
+I ruoli dei router coinvolti sono tre:
 
-The RSVP-TE architecture is made up of a number of different components:
+*   **Ingress Label Edge Router (LER):** il router all'inizio di un LSP. Calcola il percorso e avvia la creazione dell'LSP.
+*   **Egress Label Edge Router (LER):** il router alla fine di un LSP, dove l'LSP termina.
+*   **Label Switching Router (LSR):** un router intermedio di un LSP. Inoltra il traffico in base alle label MPLS.
 
-*   **Ingress Label Edge Router (LER):** The ingress LER is the router that is at the beginning of an LSP. It is responsible for initiating the LSP setup process.
-*   **Egress Label Edge Router (LER):** The egress LER is the router that is at the end of an LSP. It is responsible for terminating the LSP.
-*   **Label Switching Router (LSR):** The LSR is a router that is in the middle of an LSP. It is responsible for forwarding traffic based on the MPLS labels.
+## Componenti principali di RSVP-TE
 
-## Key Components of RSVP-TE
+I componenti principali di RSVP-TE sono:
 
-The key components of RSVP-TE are:
+*   **Messaggio Path:** inviato dall'ingress LER verso l'egress LER per richiedere la creazione di un LSP. Trasporta oggetti come l'indirizzo di destinazione, i requisiti di banda e il percorso da seguire.
+*   **Messaggio Resv:** inviato in senso inverso dall'egress LER verso l'ingress LER, hop by hop, per riservare le risorse. Trasporta la label assegnata da ciascun hop e la banda riservata.
+*   **Label Switched Path (LSP):** un percorso unidirezionale attraverso la rete MPLS. Il traffico nella direzione opposta richiede un secondo LSP. Le label sono assegnate hop by hop, quindi cambiano lungo il percorso e un LSP non è identificato da una singola label.
 
-*   **Path Message:** The Path message is sent from the ingress LER to the egress LER. It is used to request the setup of an LSP. The Path message contains a number of different objects, such as the LSP's destination address, the LSP's bandwidth requirements, and the LSP's path.
-*   **Resv Message:** The Resv message is sent from the egress LER to the ingress LER. It is used to reserve the resources for the LSP. The Resv message contains a number of different objects, such as the LSP's label and the LSP's bandwidth allocation.
-*   **Label Switched Path (LSP):** An LSP is a path that is established through an MPLS network. It is a unidirectional path, and it is identified by a label.
+RSVP mantiene un soft state: i messaggi Path e Resv vengono rinnovati periodicamente, e una prenotazione non più rinnovata scade.
 
-## How RSVP-TE Works
+## Come funziona RSVP-TE
 
-The following is a step-by-step overview of how RSVP-TE works:
+Prima di qualsiasi segnalazione, l'ingress LER calcola il percorso con CSPF (Constrained Shortest Path First), usando i dati di traffic engineering distribuiti da IS-IS o OSPF. Poi l'LSP viene creato così:
 
-1.  The ingress LER sends a Path message to the egress LER.
-2.  The Path message is forwarded by the LSRs along the path to the egress LER.
-3.  Each LSR along the path examines the Path message and makes a decision about whether or not to admit the LSP.
-4.  If an LSR admits the LSP, it forwards the Path message to the next hop LSR.
-5.  If an LSR does not admit the LSP, it sends a PathErr message back to the ingress LER.
-6.  When the egress LER receives the Path message, it sends a Resv message back to the ingress LER.
-7.  The Resv message is forwarded by the LSRs along the path to the ingress LER.
-8.  Each LSR along the path examines the Resv message and reserves the resources for the LSP.
-9.  When the ingress LER receives the Resv message, the LSP is established.
+1.  L'ingress LER invia un messaggio Path verso l'egress LER.
+2.  Il messaggio Path viene inoltrato dagli LSR lungo il percorso fino all'egress LER.
+3.  Ogni LSR lungo il percorso esamina il messaggio Path. Molti router controllano già qui se la banda è disponibile.
+4.  Se il controllo riesce, l'LSR inoltra il messaggio Path al next hop.
+5.  Se fallisce, l'LSR invia un messaggio PathErr all'ingress LER.
+6.  Quando l'egress LER riceve il messaggio Path, risponde con un messaggio Resv.
+7.  Il messaggio Resv risale hop by hop lo stesso percorso fino all'ingress LER.
+8.  Ogni LSR esegue l'admission control vero e proprio, riserva le risorse per l'LSP e inserisce nel messaggio Resv la label che il vicino upstream dovrà usare.
+9.  Quando l'ingress LER riceve il messaggio Resv, l'LSP è stabilito.
 
-## Benefits of RSVP-TE
+## Vantaggi di RSVP-TE
 
-RSVP-TE provides a number of benefits, including:
+RSVP-TE offre diversi vantaggi:
 
-*   **Traffic Engineering:** RSVP-TE can be used to engineer the traffic in an MPLS network. It can be used to steer traffic around congested links, and it can be used to provide QoS for different types of traffic.
-*   **Fast Reroute (FRR):** RSVP-TE can be used to provide fast reroute for LSPs. FRR is a mechanism that allows an LSP to be quickly rerouted around a failed link or node.
-*   **Constraint-Based Routing:** RSVP-TE can be used to perform constraint-based routing. Constraint-based routing is a mechanism that allows an LSP to be routed based on a set of constraints, such as bandwidth, latency, and jitter.
+*   **Traffic engineering:** il traffico può essere deviato dai link congestionati, e si può riservare banda per tipi di traffico diversi.
+*   **Fast Reroute (FRR):** un LSP può essere reinstradato rapidamente in caso di guasto di un link o di un nodo.
+*   **Constraint-based routing:** un LSP può seguire un percorso che rispetta vincoli come banda o latenza, invece del semplice percorso più breve. L'ingress calcola il percorso e RSVP-TE lo segnala.
 
-## Conclusion
+## Conclusione
 
-RSVP-TE is a signaling protocol for MPLS traffic engineering. It is an extension to the original RSVP protocol, and it is used to establish and maintain Label Switched Paths (LSPs) in an MPLS network. RSVP-TE provides a number of benefits, including traffic engineering, fast reroute, and constraint-based routing. A deep understanding of RSVP-TE is essential for anyone who is responsible for managing an MPLS network.
+RSVP-TE crea LSP lungo percorsi calcolati, con prenotazione della banda e fast reroute. Il prezzo è uno stato per ogni LSP, rinnovato periodicamente, su tutti i router del percorso. Oggi molti operatori preferiscono Segment Routing per le reti nuove, ma RSVP-TE resta utile da conoscere per chi gestisce una rete MPLS.

@@ -1,8 +1,9 @@
 ---
-title: "The Self-Driving Network: An Introduction to Intent-Based Networking"
-description: "A look at how Intent-Based Networking (IBN) is using artificial intelligence and machine learning to create self-driving networks."
+title: "Introduzione all'Intent-Based Networking"
+description: "Come l'Intent-Based Networking (IBN) traduce un intento dichiarato in configurazione e verifica di continuo che la rete lo rispetti."
 slug: "intent-based-networking"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
 tags:
@@ -13,33 +14,34 @@ tags:
 image: "cover.png"
 ---
 
-## The Problem with Traditional Network Management
+## Il problema della gestione di rete tradizionale
 
-Traditional network management is a complex and time-consuming process. Network engineers have to manually configure, manage, and troubleshoot network devices. This is not only inefficient, but it is also prone to human error.
+Nella gestione di rete tradizionale i dispositivi si configurano, si gestiscono e si diagnosticano a mano. È un processo lento e soggetto a errori umani.
 
-## What is Intent-Based Networking?
+## Che cos'è l'Intent-Based Networking?
 
-Intent-Based Networking (IBN) is a new approach to networking that is designed to make it easier to manage complex networks. IBN uses artificial intelligence and machine learning to create self-driving networks that can automatically configure, manage, and troubleshoot themselves.
+L'Intent-Based Networking (IBN) è un approccio che semplifica la gestione di reti complesse. Si dichiara che cosa deve fare la rete, e il sistema traduce questo intento in configurazione e verifica di continuo che la rete faccia ciò che è stato chiesto. La verifica continua è la parte fondamentale. Intelligenza artificiale e machine learning possono aiutare, ma sono opzionali.
 
-## How Does IBN Work?
+## Come funziona l'IBN?
 
-IBN works by allowing network engineers to specify their intent for the network. For example, a network engineer might specify that they want to prioritize video traffic over other types of traffic. The IBN system will then automatically configure the network to meet that intent.
+Il network engineer specifica un intento, per esempio che il traffico video abbia la priorità sugli altri tipi di traffico. Il sistema IBN configura la rete per soddisfare l'intento, poi continua a controllare che il comportamento reale vi corrisponda.
 
-IBN systems are made up of a number of key components, including:
+I componenti principali di un sistema IBN sono:
 
-*   **A single source of truth:** IBN systems have a single source of truth that contains all of the information about the network.
-*   **A policy engine:** IBN systems have a policy engine that is used to define the policies that govern the network.
-*   **A machine learning engine:** IBN systems have a machine learning engine that is used to learn about the network and to make predictions about future behavior.
+*   **Una single source of truth:** contiene le informazioni sulla rete.
+*   **Un policy engine:** definisce le policy che governano la rete.
+*   **La verifica continua:** confronta lo stato della rete con l'intento e rileva ogni scostamento.
+*   **Un motore di machine learning (opzionale):** impara come si comporta la rete e fa previsioni sul comportamento futuro.
 
-## Benefits of IBN
+## Vantaggi dell'IBN
 
-IBN can provide a number of benefits, including:
+L'IBN può offrire:
 
-*   **Reduced Complexity:** IBN can help to reduce the complexity of network management by automating many of the tasks that are currently performed by network engineers.
-*   **Increased Agility:** IBN can help organizations to be more agile by allowing them to quickly and easily make changes to the network.
-*   **Improved Reliability:** IBN can help to improve the reliability of the network by automatically detecting and resolving problems.
-*   **Enhanced Security:** IBN can help to enhance security by providing a single, unified way to manage security across the entire organization.
+*   **Minore complessità:** molte attività svolte a mano vengono automatizzate.
+*   **Maggiore agilità:** le modifiche alla rete sono più rapide e semplici.
+*   **Maggiore affidabilità:** i problemi vengono rilevati automaticamente e, in alcuni casi, risolti automaticamente.
+*   **Più sicurezza:** le policy di sicurezza si gestiscono in modo unico e uniforme in tutta l'organizzazione.
 
-## Conclusion
+## Conclusione
 
-IBN is a new and innovative way to manage complex networks. It offers a number of benefits over the traditional approach, including reduced complexity, increased agility, and improved reliability. As networks continue to become more complex, IBN is likely to become an increasingly popular option for managing them.
+L'IBN sposta il lavoro dalla configurazione dei singoli dispositivi alla dichiarazione di ciò che la rete deve fare. A distinguerlo dalla semplice automazione è il controllo continuo che la rete rispetti l'intento. Il machine learning può supportare questo processo, ma non è indispensabile.

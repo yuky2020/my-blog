@@ -1,8 +1,9 @@
 ---
-title: "A Deep Dive into MPLS L3VPN"
-description: "A technical exploration of MPLS L3VPN, a technology for providing Layer 3 VPN services over an MPLS network."
+title: "MPLS L3VPN in dettaglio"
+description: "Un'analisi tecnica di MPLS L3VPN, la tecnologia che fornisce servizi VPN di livello 3 su una rete MPLS."
 slug: "mpls-l3vpn"
 date: 2026-01-25T10:00:00+02:00
+lastmod: 2026-12-24T18:00:00+01:00
 categories:
     - Networking
 tags:
@@ -13,57 +14,51 @@ tags:
 image: "cover.png"
 ---
 
-## Introduction to MPLS L3VPN
+## Introduzione a MPLS L3VPN
 
-Multiprotocol Label Switching (MPLS) Layer 3 Virtual Private Network (L3VPN) is a technology for providing Layer 3 VPN services over an MPLS network. It is a highly scalable and flexible technology that is used by service providers to provide VPN services to their customers.
+Una Layer 3 Virtual Private Network (L3VPN) su Multiprotocol Label Switching (MPLS) permette a un service provider di collegare le sedi di molti clienti su un'unica rete MPLS condivisa, tenendo separato il routing di ciascun cliente.
 
-This article will provide a technical deep dive into MPLS L3VPN, exploring its architecture, key components, and how it works.
+## Architettura di MPLS L3VPN
 
-## MPLS L3VPN Architecture
+L'architettura prevede tre tipi di router:
 
-The MPLS L3VPN architecture is made up of a number of different components:
+*   **Customer Edge (CE) Router:** si trova nella sede del cliente ed è collegato al router provider edge (PE).
+*   **Provider Edge (PE) Router:** si trova al bordo della rete del service provider ed è collegato ai router CE e ai router provider (P).
+*   **Provider (P) Router:** si trova nel core della rete del service provider. Inoltra il traffico tra i router PE.
 
-*   **Customer Edge (CE) Router:** The CE router is a router that is located at the customer's site. It is connected to the provider edge (PE) router.
-*   **Provider Edge (PE) Router:** The PE router is a router that is located at the edge of the service provider's network. It is connected to the CE router and to the provider (P) routers.
-*   **Provider (P) Router:** The P router is a router that is located in the core of the service provider's network. It is responsible for forwarding traffic between the PE routers.
+## Componenti principali di MPLS L3VPN
 
-## Key Components of MPLS L3VPN
+*   **VRF (Virtual Routing and Forwarding):** una tabella di routing virtuale sul router PE che tiene isolate le informazioni di routing. Una VRF si definisce per sede o per gruppo di connessioni, non necessariamente una per cliente.
+*   **Route Distinguisher (RD):** un valore anteposto alle rotte del cliente per creare rotte VPNv4 univoche, così che due clienti possano usare gli stessi prefissi.
+*   **Route Target (RT):** una extended community BGP che controlla l'importazione e l'esportazione delle rotte tra le VRF.
+*   **MP-BGP (Multiprotocol BGP):** un'estensione di BGP che trasporta informazioni di routing per più address family, come IPv4, IPv6 e VPNv4.
 
-The key components of MPLS L3VPN are:
+## Come funziona MPLS L3VPN
 
-*   **VRF (Virtual Routing and Forwarding):** A VRF is a virtual routing table that is used to isolate the routing information of different customers. Each customer has their own VRF on the PE router.
-*   **Route Distinguisher (RD):** A route distinguisher is a unique value that is used to distinguish the routes of different customers. It is prepended to the customer's routes to create a unique VPNv4 route.
-*   **Route Target (RT):** A route target is a BGP extended community that is used to control the import and export of routes between VRFs.
-*   **MP-BGP (Multiprotocol BGP):** MP-BGP is an extension to BGP that allows it to carry routing information for multiple network layer protocols, such as IPv4, IPv6, and VPNv4.
+Le rotte vengono distribuite in quest'ordine:
 
-## How MPLS L3VPN Works
+1.  Il router CE annuncia le proprie rotte al router PE.
+2.  Il router PE installa le rotte nella VRF associata a quella connessione.
+3.  Il router PE aggiunge un route distinguisher alle rotte per creare rotte VPNv4 univoche.
+4.  Il router PE annuncia le rotte VPNv4, con i relativi route target e una label VPN, agli altri router PE tramite MP-BGP.
+5.  Gli altri router PE importano le rotte VPNv4 nelle VRF i cui route target di importazione corrispondono.
+6.  Gli altri router PE annunciano le rotte ai propri router CE.
 
-The following is a step-by-step overview of how MPLS L3VPN works:
+Quando un cliente invia traffico verso un'altra sede, il pacchetto viene inoltrato così:
 
-1.  The CE router advertises its routes to the PE router.
-2.  The PE router imports the routes into the customer's VRF.
-3.  The PE router adds a route distinguisher to the routes to create unique VPNv4 routes.
-4.  The PE router advertises the VPNv4 routes to the other PE routers using MP-BGP.
-5.  The other PE routers import the VPNv4 routes into the corresponding VRFs.
-6.  The other PE routers advertise the routes to their CE routers.
+1.  Il router CE inoltra il pacchetto al router PE.
+2.  Il router PE di ingresso cerca la destinazione nella VRF per trovare il next hop.
+3.  Il router PE di ingresso aggiunge due label MPLS e inoltra il pacchetto al router P successivo. La label esterna (di trasporto) porta il pacchetto al PE di uscita; quella interna (VPN) seleziona la VRF o l'uscita su quel PE.
+4.  I router P inoltrano il pacchetto guardando solo la label esterna. Spesso è il penultimo router P a rimuoverla (Penultimate Hop Popping, PHP).
+5.  Il router PE di uscita legge e rimuove la label VPN, poi inoltra il pacchetto al router CE.
 
-When a customer sends traffic to a destination in another site, the traffic is forwarded as follows:
+## Vantaggi di MPLS L3VPN
 
-1.  The CE router forwards the traffic to the PE router.
-2.  The PE router performs a lookup in the customer's VRF to find the next hop for the destination.
-3.  The PE router encapsulates the traffic in an MPLS packet and forwards it to the next hop P router.
-4.  The P routers forward the traffic based on the MPLS labels.
-5.  The egress PE router removes the MPLS labels and forwards the traffic to the CE router.
+*   **Scalabilità:** i router P non devono conoscere le rotte dei clienti, quindi lo stesso core può servire molti clienti e molte sedi.
+*   **Flessibilità:** combinando i route target si possono costruire topologie VPN diverse.
+*   **Isolamento:** le rotte e il traffico di ogni cliente restano separati da quelli degli altri. Isolamento però non significa cifratura: le VPN MPLS non cifrano il traffico. Se serve riservatezza, la cifratura va aggiunta sopra.
+*   **Quality of Service (QoS):** il traffico può essere trattato in modo diverso a seconda della classe.
 
-## Benefits of MPLS L3VPN
+## Conclusione
 
-MPLS L3VPN provides a number of benefits, including:
-
-*   **Scalability:** MPLS L3VPN is a very scalable technology. It can support thousands of customers and tens of thousands of sites.
-*   **Flexibility:** MPLS L3VPN is a very flexible technology. It can be used to provide a wide range of VPN services.
-*   **Security:** MPLS L3VPN is a very secure technology. It provides a high degree of isolation between the different customers.
-*   **Quality of Service (QoS):** MPLS L3VPN can be used to provide QoS for the different customers.
-
-## Conclusion
-
-MPLS L3VPN is a technology for providing Layer 3 VPN services over an MPLS network. It is a highly scalable, flexible, and secure technology that is used by service providers to provide VPN services to their customers. A deep understanding of MPLS L3VPN is essential for anyone who is responsible for managing a service provider network.
+MPLS L3VPN separa i clienti con le VRF, distribuisce le loro rotte con MP-BGP e trasporta i pacchetti con due label. Offre isolamento su una rete condivisa, ma non cifratura.

@@ -68,7 +68,7 @@ sequenceDiagram
 
 Tre scambi, tre ruoli:
 
-1. **AS-REQ / AS-REP**: il client prova di conoscere $K_\text{client}$ cifrando un timestamp (*pre-autenticazione*, RFC 6113). Il KDC risponde con il **TGT**, cifrato con la chiave del servizio `krbtgt` che solo il KDC conosce — il client non può né leggerlo né modificarlo.
+1. **AS-REQ / AS-REP**: il client prova di conoscere $K_\text{client}$ cifrando un timestamp (*pre-autenticazione*, RFC 4120). Il KDC risponde con il **TGT**, cifrato con la chiave del servizio `krbtgt` che solo il KDC conosce — il client non può né leggerlo né modificarlo.
 2. **TGS-REQ / TGS-REP**: il client presenta il TGT per chiedere un ticket per un servizio specifico. Non serve ridigitare la password: il TGT dimostra già chi è.
 3. **AP-REQ / AP-REP**: il client presenta il *Service Ticket* al servizio, che lo decifra con la propria chiave e verifica l'*Authenticator* (timestamp cifrato con la session key) per escludere un replay.
 
@@ -90,7 +90,7 @@ TGS-REQ  sname = HTTP/app01.example.local
 
 Il risultato dipende tutto dalla robustezza di $K$. Con RC4-HMAC (enctype 23, oggi deprecato) la chiave è un semplice NT hash della password: niente salt, verifica rapidissima. Con AES256-CTS-HMAC-SHA1-96 (enctype 18) la chiave deriva da PBKDF2 con salt legato al nome del principal: il costo di verifica per candidato sale di ordini di grandezza, e il sale rende inutile una rainbow table condivisa fra account.
 
-Un secondo vettore, simmetrico, è il *AS-REP roasting*: se un account ha la pre-autenticazione disabilitata, l'attaccante ottiene l'AS-REP (cifrato con la chiave dell'**utente**, non del servizio) senza nemmeno conoscere una password valida, perché il primo scambio da RFC 6113 esiste apposta per impedire questo caso.
+Un secondo vettore, simmetrico, è il *AS-REP roasting*: se un account ha la pre-autenticazione disabilitata, l'attaccante ottiene l'AS-REP (cifrato con la chiave dell'**utente**, non del servizio) senza nemmeno conoscere una password valida, mentre la pre-autenticazione esiste apposta per impedire questo caso.
 
 ## La difesa
 
