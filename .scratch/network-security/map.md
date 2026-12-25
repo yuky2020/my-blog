@@ -95,6 +95,7 @@ e il lavoro è in push sul repo.
 - [BFD sotto attacco](../../content/post/bfd-security-authentication/index.md): rilevamento guasti rapido, macchina a stati e T_detect con KaTeX, pacchetto Down forgiato con scapy, GTSM (RFC 5082) con nftables, autenticazione keyed SHA1, timer e dampening, lab FRRouting (2026-12-23).
 - [WireGuard mesh](../../content/post/wireguard-mesh-control-plane/index.md): cryptokey routing e AllowedIPs come identità, numero di tunnel con KaTeX, coordinatore compromesso che sottrae un IP, lista di peer firmata con `ssh-keygen -Y` e serial anti-rollback, nftables nella mesh, lab con soluzione (2026-12-23).
 - [Trasferimenti di zona DNS: AXFR, TSIG e XoT](../../content/post/dns-zone-transfer-axfr-tsig/index.md): AXFR aperto e secondario come anello debole, TSIG con KaTeX, chiave per coppia di server, XoT (RFC 9103), lab con soluzione provato su BIND 9.18 (2026-12-24).
+- [X-Forwarded-For e PROXY protocol](../../content/post/proxy-protocol-x-forwarded-for-spoofing/index.md): indirizzo del client dietro un proxy come dato falsificabile, lettura della lista da destra con KaTeX, bypass di allowlist e rate limit, `set_real_ip_from`, `expect-proxy` di HAProxy, nftables, lab con soluzione provato su nginx 1.24 e HAProxy (2026-12-25).
 
 ## Not yet specified
 
