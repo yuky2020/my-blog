@@ -96,6 +96,7 @@ e il lavoro è in push sul repo.
 - [WireGuard mesh](../../content/post/wireguard-mesh-control-plane/index.md): cryptokey routing e AllowedIPs come identità, numero di tunnel con KaTeX, coordinatore compromesso che sottrae un IP, lista di peer firmata con `ssh-keygen -Y` e serial anti-rollback, nftables nella mesh, lab con soluzione (2026-12-23).
 - [Trasferimenti di zona DNS: AXFR, TSIG e XoT](../../content/post/dns-zone-transfer-axfr-tsig/index.md): AXFR aperto e secondario come anello debole, TSIG con KaTeX, chiave per coppia di server, XoT (RFC 9103), lab con soluzione provato su BIND 9.18 (2026-12-24).
 - [X-Forwarded-For e PROXY protocol](../../content/post/proxy-protocol-x-forwarded-for-spoofing/index.md): indirizzo del client dietro un proxy come dato falsificabile, lettura della lista da destra con KaTeX, bypass di allowlist e rate limit, `set_real_ip_from`, `expect-proxy` di HAProxy, nftables, lab con soluzione provato su nginx 1.24 e HAProxy (2026-12-25).
+- [TunnelVision: DHCP option 121 contro la VPN](../../content/post/tunnelvision-dhcp-option-121-vpn-leak/index.md): CVE-2024-3661, prefisso più lungo e codifica delle rotte con KaTeX, fuga anche con le regole di `wg-quick`, difese con network namespace, policy routing, nftables e `UseRoutes=false`, lab con soluzione; attacco e difese provati con wireguard-go, dnsmasq e dhclient, impostazioni di networkd e NetworkManager non provate (2026-12-28).
 
 ## Not yet specified
 
