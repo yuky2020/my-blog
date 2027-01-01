@@ -102,6 +102,8 @@ e il lavoro è in push sul repo.
 
 - [Terrapin: troncare l'handshake SSH](../../content/post/terrapin-attack-ssh-strict-kex/index.md): prefix truncation sul Binary Packet Protocol (CVE-2023-48795), scarto di sequenza con KaTeX ($\Delta_{\text{seq}}=1-1=0$), iniezione di `SSH_MSG_IGNORE` e cancellazione di `SSH_MSG_EXT_INFO`, perché colpisce solo `chacha20-poly1305` e CBC-EtM, strict key exchange (marcatori `kex-strict-{c,s}-v00@openssh.com`) con reset dei sequence number e rifiuto dei messaggi extra, lab con `ssh -vv`/`ssh-audit` provato su OpenSSH 9.6p1, build Hugo verde v0.133.0 (2026-12-31).
 
+- [NAT slipstreaming: l'ALG che apre le porte](../../content/post/nat-slipstreaming-conntrack-alg/index.md): conntrack helper/ALG (FTP RFC 959, SIP RFC 3261) e il meccanismo delle expectation, probabilità con KaTeX che collassa perché la porta è *scelta* non indovinata, diagramma Mermaid del MitM browser→helper→attaccante, lettura di `/proc/net/nf_conntrack_expect`, difese: `nf_conntrack_helper=0` (default dal kernel 4.7), assegnazione esplicita `ct helper set` legata a host+porta, e `ct state related tcp dport >= 1024` per non aprire verso porte privilegiate, lab in due namespace con soluzione; ruleset nftables (`ct helper`) compilato e caricato pulito in namespace, ma il sysctl `nf_conntrack_helper` e l'expectation end-to-end non riproducibili in questo container (modulo conntrack non caricabile, niente `/lib/modules`), URL RFC/kernel/netfilter reali scelti tra fonti note, build Hugo verde v0.133.0 (2027-01-01).
+
 ## Not yet specified
 
 - **Immagini dentro i post.** Le gallerie richiedono screenshot dei lab (Wireshark, Suricata):
